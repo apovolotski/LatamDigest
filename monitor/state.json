@@ -31888,6 +31888,42 @@
         "Failure annotations remain.",
         "A required job did not pass."
       ]
+    },
+    "46184325396:1": {
+      "id": 46184325396,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-11-28T20:03:05Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "48e6c57f0bae0f6fdd0393cbc1b2206405dc99e3",
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46184325396",
+      "verifiedAt": "2026-11-28T21:51:46.431Z",
+      "jobs": [
+        {
+          "name": "refresh",
+          "conclusion": "failure",
+          "stepMetadataCount": 12
+        }
+      ],
+      "completeLogSha256": "a5a11f910ef82fc372488593d5716ecbf20845b8628beca7c98412fc9b7f2e4c",
+      "completeLogLines": 2459,
+      "jobLogs": [
+        {
+          "id": 141100716080,
+          "name": "refresh",
+          "sha256": "a5a11f910ef82fc372488593d5716ecbf20845b8628beca7c98412fc9b7f2e4c",
+          "lines": 2459
+        }
+      ],
+      "maintenanceKey": "feeds-failed-46183778650-1",
+      "valid": false,
+      "issues": [
+        "Workflow failed; inspect its complete logs and annotations.",
+        "Failure annotations remain.",
+        "A required job did not pass."
+      ]
     }
   },
   "receipts": {
@@ -32549,8 +32585,12 @@
       "due": "2026-11-28T18:17:00.000Z",
       "reason": "failed_run",
       "reservedAt": "2026-11-28T20:02:46.228Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 46184325396,
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46184325396"
     }
   },
   "alerts": {
@@ -32580,9 +32620,9 @@
       ]
     },
     "721b65af67e0f94886f5b774a2b25c544a2acd457a47eaf373047b1951dfe806": {
-      "firstRaisedAt": "2026-11-23T22:14:04.807Z",
+      "firstRaisedAt": "2026-11-28T21:51:46.431Z",
       "problems": [
-        "Refresh Static Feeds remains failed; see run 45260061308."
+        "Refresh Static Feeds remains failed; see run 46184325396."
       ]
     },
     "2afb8b2e6a38c5e9961385aee49c7a8a1510e98480e8fd3c63402ba74a77200e": {
@@ -32592,15 +32632,15 @@
       ]
     }
   },
-  "status": "recovery_pending",
+  "status": "attention_required",
   "latest": {
-    "checkedAt": "2026-11-28T20:02:46.228Z",
+    "checkedAt": "2026-11-28T21:51:46.431Z",
     "workflows": {
       "feeds": {
         "due": "2026-11-28T18:17:00.000Z",
         "state": "active",
         "active": [],
-        "failed": 46183778650
+        "failed": 46184325396
       },
       "backend": {
         "due": "2026-11-28T10:43:00.000Z",
@@ -32610,11 +32650,9 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
-        "key": "feeds-failed-46183778650-1",
-        "kind": "feeds",
-        "due": "2026-11-28T18:17:00.000Z",
-        "reason": "failed_run"
+        "dispatch": false,
+        "reason": "cooldown",
+        "due": "2026-11-28T18:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
@@ -32622,7 +32660,9 @@
         "due": "2026-11-28T10:43:00.000Z"
       }
     },
-    "problems": [],
+    "problems": [
+      "Refresh Static Feeds remains failed; see run 46184325396."
+    ],
     "publication": {
       "commit": "48e6c57f0bae0f6fdd0393cbc1b2206405dc99e3",
       "valid": true,
@@ -32657,8 +32697,10 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-11-28T20:02:46.228Z",
-  "activeAlerts": [],
+  "checkedAt": "2026-11-28T21:51:46.431Z",
+  "activeAlerts": [
+    "721b65af67e0f94886f5b774a2b25c544a2acd457a47eaf373047b1951dfe806"
+  ],
   "repairs": [
     {
       "recordedAt": "2026-10-31T03:27:38Z",
