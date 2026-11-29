@@ -59,8 +59,11 @@ export async function fetchRSS(url, {
           retryAfterMs
         });
       }
-      const xml = await response.text();
-      if (xml.length > 2_000_000 || /<!DOCTYPE/i.test(xml) || XMLValidator.validate(xml) !== true) {
+      const body = await response.text();
+      // Some publishers put a newline before the XML declaration. Ignore
+      // only leading whitespace and still validate the complete document.
+      const xml = body.trimStart();
+      if (body.length > 2_000_000 || /<!DOCTYPE/i.test(xml) || XMLValidator.validate(xml) !== true) {
         throw new FeedRequestError("invalid-rss", { retryable: true });
       }
       const parsed = parser.parse(xml);

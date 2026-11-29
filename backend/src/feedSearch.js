@@ -154,7 +154,7 @@ const topicMatchTerms = {
   "en/sports": "sport*|football*|basketball*|champion*|athlet*|rugby*|futsal|tennis|touchdown*",
   "en/tech": "technolog*|innovat*|telecom*|cyber*|AI|broadband|robot*|5G|6G|data centre|data center|radio spectrum|spectrum management|spectrum week|satellite connectivity",
   "en/culture": "cultural|music*|artist*|cinema*|concert*|documentar*|heritage|literar*|theatr*|carnival*|cuisine|culinary",
-  "en/crime": "criminal*|arrest*|detain*|violent*|homicid*|corrupt*|robber*|fraud*|kidnap*|traffick*|femicide*",
+  "en/crime": "criminal*|arrest*|detain*|violent*|homicid*|corrupt*|robber*|fraud*|kidnap*|traffick*|femicide*|vandalism",
   "en/economy": "econom*|inflation*|export*|unemployment|recession|tariff*|interest rates",
   // The named UN body is international affairs. Bare "un" and generic
   // decolonising curricula/arts are not equivalent evidence.
@@ -415,6 +415,44 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   // Argentina. The city and explicit provincial references are not national
   // Puerto Rican evidence; independent demonyms still preserve diaspora news.
   if (country.id === "PR" && /\bmanito britez\b|\bpuerto rico misiones\b|\b(?:policia|provincia|camara de apelaciones) de misiones\b/.test(geographicTitle)) geographicTitle = geographicTitle.replace(/\bpuerto rico\b/g, " ");
+  // The event organizer's dated report covers the bilateral forum in San
+  // Juan and the governor's participation. Other editions rotate locations.
+  const reviewedSanJuanForum = country.id === "PR" && feed.key === "world" &&
+    article.url === "https://spainusa.org/en/xxix-foro-espana-estados-unidos/" &&
+    normalized(headline) === "xxix united states spain forum";
+  // IzzSo's local match reporting identifies Trinidad and Tobago's
+  // Secondary Schools Football League with its distinctive SSFL Intercol name.
+  // The acronym alone is insufficient; require an actual competition result.
+  const reviewedIntercol = country.id === "TT" && feed.key === "sports" &&
+    /^https:\/\/izzso\.com\/[a-z0-9-]+\/$/.test(article.url) &&
+    /\bssfl (?:intercol|premier)\b/.test(geographicTitle) &&
+    /\b(?:into|wins?|defeats?|beats?)\b.*\b(?:title|finals?)\b/.test(geographicTitle);
+  // These original reports establish the location in their bodies.
+  // The regional publisher or the topic alone cannot supply country evidence.
+  const reviewedRegionalReport =
+    (country.id === "GF" && feed.key === "world" &&
+      article.url === "https://www.franceguyane.fr/regions/guyane/orpaillage-illegal-le-suriname-veut-se-mettre-au-travail-1100229.php" &&
+      normalized(headline) === "orpaillage illegal le suriname veut se mettre au travail") ||
+    (country.id === "TT" && feed.key === "crime" &&
+      article.url === "https://www.cananews.com/two-killed-in-a-shootout-with-police/" &&
+      normalized(headline) === "two killed in a shootout with police") ||
+    (country.id === "TT" && feed.key === "crime" &&
+      article.url === "https://izzso.com/shipment-of-counterfeit-cigarettes-valued-at-over-us2-million-intercepted-by-customs/" &&
+      normalized(headline) === "shipment of counterfeit cigarettes valued at over us 2 million intercepted by customs");
+  // The verified local reporting describes the elected Puerto Rico governor
+  // appointing a committee to replace the island's electricity operator.
+  const reviewedPuertoRicoAppointment = country.id === "PR" && feed.key === "politics" &&
+    /^https:\/\/(?:eyboricua|noticel)\.com\//.test(article.url) &&
+    /\b(?:gonzalez nombrara un comite|gobernadora anuncia proceso)\b/.test(geographicTitle) &&
+    /\b(?:sustituto|sustituir)\b.*\bluma\b/.test(geographicTitle);
+  // This data-centre investment and the accompanying UTE procurement are in
+  // Uruguay's department of Canelones. The place name alone is ambiguous.
+  const reviewedUruguayInvestment = country.id === "UY" && feed.key === "business" &&
+    article.url === "https://www.elobservador.com.uy/nacional/solaria-apuesta-un-primer-centro-datos-canelones-enfocado-almacenamiento-la-nube-y-ute-preve-licitar-parques-eolicos-respaldar-la-demanda-n6065155" &&
+    geographicTitle.startsWith("solaria apuesta por un primer centro de datos en canelones") &&
+    /\bute preve licitar parques eolicos\b/.test(geographicTitle);
+  if (reviewedSanJuanForum || reviewedIntercol || reviewedRegionalReport ||
+      reviewedPuertoRicoAppointment || reviewedUruguayInvestment) return true;
   if (!countryTerms.some(term => matches(geographicTitle, term))) return false;
   if (["top", "latest"].includes(feed.key)) return true;
   // Value added in a quantified company-output report is economic evidence;
@@ -433,6 +471,14 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     ...(topicMatchTerms[`${language}/${feed.key}`] ?? "").split("|").filter(Boolean)
   ]);
   let title = headline;
+  // This is a governor exercising public spending authority in Puerto Rico.
+  // A government title alone does not establish politics coverage.
+  if (country.id === "PR" && feed.key === "politics" &&
+      /\bgobernador[ae]? firma (?:una )?asignacion\b/.test(geographicTitle)) terms.push("firma asignación");
+  // A student debate about the economic impact of sport is not competition
+  // coverage. Its economy placement is evaluated independently.
+  if (country.id === "TT" && feed.key === "sports" &&
+      /^tobago day youth debate \d{4} sports as a business for tobago s economy$/.test(geographicTitle)) return false;
   // A ministerial technology portfolio alone is not a technology story.
   // Independent digital, telecom, software or other technical evidence remains.
   if (feed.key === "tech") title = normalized(title).replace(/\b(?:vice)?ministr[oa] de tecnologias?\b/g, " ");
@@ -441,11 +487,18 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   if (feed.key === "sports" && /\bbase militar\b/.test(normalized(title)))
     title = normalized(title).replace(/\bcampo de futbol\b/g, " ");
   if (feed.key === "culture") {
+    // This pageant franchise dispute is about eligibility records, not
+    // cultural heritage. Keep actual reporting about Guyanese heritage.
+    if (country.id === "GY" &&
+        geographicTitle === "miss universe guyana franchise defends appointee s heritage but offers no records") return false;
     if (/\b(?:divali|diwali) (?:celebration|festival)\b/.test(normalized(title))) terms.push("divali", "diwali");
     // Reviewed concert coverage names both the band and its musical tour.
     // Neither an arbitrary tour nor a band-name mention alone establishes arts.
     if (/\bgorillaz\b/.test(normalized(title)) && /\bthe mountain tour\b/.test(normalized(title))) terms.push("gorillaz");
     title = normalized(title).replace(figurativeCulture, " ").replace(financialOrPreventiveCulture, " ").replace(politicalCulture, " ").replace(booksAsPolicyMetaphor, " ").replace(/\barte de pensar\b/g, " ");
+    // Martial arts are sport. Keep independently named films, exhibitions,
+    // heritage and other arts subjects when a headline discusses both.
+    title = title.replace(/\bmartial arts\b|\bartes marciales\b/g, " ");
     // Financial culture and natural heritage are not independent arts
     // evidence. Preserve museums, arts and cultural heritage elsewhere.
     title = title.replace(/\bcultura fobaproa\b|\bnatural heritage\b|\bpatrimonio natural\b|\bpatrimoine naturel\b|\bnatuurlijk erfgoed\b/g, " ");
@@ -479,18 +532,32 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     // Illicit drug trade alone does not establish commercial reporting.
     // Company, investment or other independent business evidence still can.
     title = title.replace(/\b(?:drug|cocaine|narcotics) trade\b|\bcomercio de (?:drogas|cocaina|narcoticos)\b/g, " ");
+    // The company title in a death notice does not make it business reporting.
+    if (/^(?:murio|muere|fallecio|fallece)\b/.test(title))
+      title = title.replace(/\bempresari[oa]s?\b/g, " ");
+    // This profile's reporting covers named firms, export markets and financing
+    // in French Guiana's startup ecosystem, despite its short headline.
+    if (country.id === "GF" && article.url === "https://www.ewag.fr/articles/le-coeur-de-linnovation-amazonienne/" &&
+        title === "french tech guyane le cœur de l innovation amazonienne") terms.push("French Tech Guyane");
     // French artists "investissent le quartier" occupy an arts space; the
     // verb alone does not establish financial investment or business coverage.
     title = title.replace(/\b((?:artistes|musiciens|comediens) )investissent (?=(?:le|la|les|un|une|des)\b)/g, "$1 ");
     // El Comercio names the newspaper presenting this mural, not trade.
     title = title.replace(/^el comercio(?= presenta mural\b)/, " ");
   }
+  if (country.id === "TT" && feed.key === "economy" &&
+      /\bgovernment makes? (?:\w+ )?withdrawals?\b/.test(normalized(title)) &&
+      /\b(?:hsf|heritage and stabilisation fund)\b/.test(normalized(title))) terms.push("withdrawal", "withdrawals");
   if (feed.key === "economy" && /\bprosecutors?\b/.test(normalized(title))) {
     // An accused company's exporter label alone is not economic reporting.
     // Independent exports, employment, inflation or tariff evidence survives.
     title = normalized(title).replace(/\bexporters?\b/g, " ");
   }
   if (feed.key === "crime") {
+    // Explicit escapes from custody and illicit drug trafficking are criminal
+    // reporting. Bare prison or traffic references still need crime evidence.
+    if (/\b(?:se fuga de (?:una? )?prision|trafico de (?:drogas|cocaina|narcoticos))\b/.test(normalized(title)))
+      terms.push("fuga de", "tráfico de drogas", "tráfico de cocaína", "tráfico de narcóticos");
     // A football club or political party name is not a justice-system
     // reference. Preserve independent criminal reporting about either.
     title = normalized(title).replace(/\bministr[oa] de justicia\b|\bjustice minister\b/g, " ").replace(noncriminalJustice, " ").replace(/\b(?:defensa y justicia|primero justicia)\b/g, " ");
@@ -549,6 +616,9 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     // solely because one of those portfolios bears that name.
     if (/\bassigned additional responsibilities\b/.test(normalized(title)))
       title = normalized(title).replace(/\bforeign affairs minister\b/g, " ");
+    // The OAS-affiliated treaty mechanism is international public policy.
+    // The organization acronym alone does not establish the category.
+    if (/\b(?:oea|oas)\b/.test(normalized(title)) && /\btiar\b/.test(normalized(title))) terms.push("TIAR");
     // Accession to this named international treaty is foreign affairs;
     // merchandise, training courses or a bare acronym are not evidence.
     if (/\bcptpp accession\b|\baccession to (?:the )?cptpp\b/.test(normalized(title))) terms.push("CPTPP");

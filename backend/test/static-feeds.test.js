@@ -178,3 +178,13 @@ test("expired overall refresh budget leaves the prior publication untouched", as
   } }), /deadline exceeded/);
   assert.deepEqual(await snapshot(), before);
 });
+
+test("publisher RSS may prefix the XML declaration with whitespace and still rejects a DTD", async () => {
+ const options = {sleep: async () => {}};
+ const url = new URL("https://publisher.example/feed");
+ const xml = '\n<?xml version="1.0"?><rss version="2.0"><channel><title>Publisher news</title></channel></rss>';
+ const parsed = await fetchRSS(url, {...options, fetchImpl: async () => new Response(xml)});
+ assert.equal(parsed.rss.channel.title, "Publisher news");
+ await assert.rejects(fetchRSS(url, {...options,
+  fetchImpl: async () => new Response('\n<!DOCTYPE rss><rss><channel/></rss>')}), /invalid-rss/);
+});

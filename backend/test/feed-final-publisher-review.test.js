@@ -45,3 +45,39 @@ test('cached recovery cannot restore reviewed misdates or a referee crime placem
   assert.equal(manifest.countries[0].feeds[key].updatedAt,null);
  }
 });
+
+test('verified forum and national school football routes retain country, topic and date boundaries', () => {
+ const forum = article('XXIX UNITED STATES – SPAIN FORUM', 'Fundación Consejo España-Estados Unidos',
+  'https://spainusa.org/en/xxix-foro-espana-estados-unidos/');
+ assert.equal(relevant('PR', 'world', forum), true);
+ assert.equal(relevant('PR', 'business', forum), false);
+ assert.equal(relevant('PR', 'world', {...forum, url: forum.url.replace('/en/', '/es/')}), false);
+ assert.equal(relevant('PR', 'world', {...forum, publishedAt: new Date(Date.now() - 14 * 86400000).toISOString()}), false);
+ const match = article('Naparima And Presentation College Into SSFL Intercol Knockout South Zone Semi-finals', 'IzzSo',
+  'https://izzso.com/naparima-and-presentation-college-into-ssfl-intercol-knockout-south-zone-semi-finals/');
+ assert.equal(relevant('TT', 'sports', match), true);
+ assert.equal(relevant('TT', 'sports', {...match, url: match.url.replace('izzso.com/', 'izzso.com.example/')}), false);
+ assert.equal(relevant('TT', 'sports', {...match, title: 'Intercol 26: entry forms available'}), false);
+});
+
+test('explicit custody, treaty and sovereign-fund reporting retain topic boundaries', () => {
+ assert.equal(relevant('PY', 'crime', article('Se fuga de una prisión paraguaya un hombre buscado en Brasil por tráfico de drogas', 'ABC Color')), true);
+ assert.equal(relevant('PY', 'crime', article('Paraguay presentará programa de control del tráfico de vehículos', 'ABC Color')), false);
+ assert.equal(relevant('UY', 'world', article('Uruguay y Brasil rechazaron en la OEA la convocatoria al TIAR para combatir el crimen organizado', 'La Diaria')), true);
+ assert.equal(relevant('UY', 'world', article('Uruguay presenta galería de fotos en la OEA', 'La Diaria')), false);
+ assert.equal(relevant('TT', 'economy', article('Trinidad and Tobago government makes two withdrawals in excess of US$379.6 million from HSF', 'Caribbean News Agency')), true);
+ assert.equal(relevant('TT', 'economy', article('Trinidad and Tobago government makes two withdrawals', 'Example')), false);
+ assert.equal(relevant('GY', 'culture', article('A rising star in Guyana’s martial arts arena', 'Example')), false);
+ assert.equal(relevant('GY', 'culture', article('Documentary on a rising star in Guyana’s martial arts arena', 'Example')), true);
+ assert.equal(relevant('UY', 'business', article('Muere empresaria uruguaya en un siniestro', 'Example')), false);
+});
+
+test('a debate about the sports economy and a pageant eligibility dispute cannot pad sports or arts', () => {
+ const debate = article('Tobago Day Youth Debate 2026: Sports As A Business For Tobago’s Economy', 'TTT News');
+ assert.equal(relevant('TT', 'sports', debate), false);
+ assert.equal(relevant('TT', 'economy', debate), true);
+ const pageant = article('Miss Universe Guyana franchise defends appointee’s heritage but offers no records', 'News Room Guyana');
+ assert.equal(relevant('GY', 'culture', pageant), false);
+ const genuine = article('Dutch DJ Quintino headlines as Guyana’s SounDown festival returns', 'News Room Guyana');
+ assert.equal(relevant('GY', 'culture', genuine), true);
+});

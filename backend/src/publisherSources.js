@@ -1842,7 +1842,172 @@ export const regionalPublisherFeeds = [
 ];
 
 const sectionPublisherFeeds = {
+  "GY/culture": [
+    {
+      "url": "https://www.hgptv.com/wp-json/wp/v2/posts?search=music",
+      "name": "HGP Nightly News",
+      "hosts": ["www.hgptv.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://newsroom.gy/social/",
+      "name": "News Room Guyana",
+      "hosts": ["newsroom.gy"],
+      "kind": "publisher-index",
+      "articlePathPrefix": "/"
+    },
+    {
+      "url": "https://newsroom.gy/culture/",
+      "name": "News Room Guyana",
+      "hosts": ["newsroom.gy"],
+      "kind": "publisher-index",
+      "articlePathPrefix": "/"
+    }
+  ],
+  "TT/crime": [
+    {
+      "url": "https://izzso.com/wp-json/wp/v2/posts?search=Tobago",
+      "name": "IzzSo",
+      "hosts": ["izzso.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://www.cananews.com/?s=T%26T&feed=rss2",
+      "name": "Caribbean News Agency",
+      "hosts": ["www.cananews.com"]
+    },
+    {
+      "url": "https://www.cananews.com/?s=shootout&feed=rss2",
+      "name": "Caribbean News Agency",
+      "hosts": ["www.cananews.com"]
+    }
+  ],
+  "GF/business": [
+    {
+      "url": "https://www.europe-guyane.fr/feed/",
+      "name": "Europe Guyane",
+      "hosts": ["www.europe-guyane.fr"]
+    },
+    {
+      "url": "https://www.ewag.fr/?s=Guyane&feed=rss2",
+      "name": "EWAG",
+      "hosts": ["www.ewag.fr"]
+    }
+  ],
+  "NI/tech": [
+    {
+      "url": "https://eldiarionica.com/wp-json/wp/v2/posts?search=tecnolog%C3%ADa",
+      "name": "El Diario Nica",
+      "hosts": ["eldiarionica.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PR/business": [
+    {
+      "url": "https://eyboricua.com/wp-json/wp/v2/posts?search=Puerto%20Rico",
+      "name": "Ey Boricua",
+      "hosts": ["eyboricua.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PR/politics": [
+    {
+      "url": "https://noticel.com/wp-json/wp/v2/posts?search=Gobernadora",
+      "name": "NotiCel",
+      "hosts": ["noticel.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://eyboricua.com/wp-json/wp/v2/posts?categories=6726",
+      "name": "Ey Boricua",
+      "hosts": ["eyboricua.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://nelpr.com/wp-json/wp/v2/posts?search=Puerto%20Rico",
+      "name": "Noticias en Línea Puerto Rico",
+      "hosts": ["nelpr.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PR/tech": [
+    {
+      "url": "https://eyboricua.com/wp-json/wp/v2/posts?search=Puerto%20Rico",
+      "name": "Ey Boricua",
+      "hosts": ["eyboricua.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PY/crime": [
+    {
+      "url": "https://formosahoy.com/wp-json/wp/v2/posts?search=paraguayo",
+      "name": "Formosa Hoy",
+      "hosts": ["formosahoy.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://www.abc.com.py/arc/outboundfeeds/rss/category/internacionales/?outputType=xml",
+      "name": "ABC Color",
+      "hosts": ["www.abc.com.py"]
+    },
+    {
+      "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=polic%C3%ADa",
+      "name": "RCC Paraguay",
+      "hosts": ["rcc.com.py"],
+      "kind": "wordpress"
+    }
+  ],
+  "PY/culture": [
+    {
+      "url": "https://www.lanacion.com.py/arc/outboundfeeds/rss/category/la-nacion-del-finde/?outputType=xml",
+      "name": "La Nación Paraguay",
+      "hosts": ["www.lanacion.com.py"],
+      "useCanonicalHttps": true
+    },
+    {
+      "url": "https://www.abc.com.py/arc/outboundfeeds/rss/espectaculos/?outputType=xml",
+      "name": "ABC Color",
+      "hosts": ["www.abc.com.py"]
+    }
+  ],
+  "TT/sports": [
+    {
+      "url": "https://izzso.com/wp-json/wp/v2/posts?search=football",
+      "name": "IzzSo",
+      "hosts": ["izzso.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://www.ttt.live/category/sports/feed/",
+      "name": "TTT News",
+      "hosts": ["www.ttt.live"]
+    }
+  ],
+  "UY/world": [
+    {
+      "url": "https://ladiaria.com.uy/feeds/articulos/",
+      "name": "La Diaria",
+      "hosts": ["ladiaria.com.uy"]
+    }
+  ],
+  "UY/business": [
+    {
+      "url": "https://www.elobservador.com.uy/rss/pages/economia.xml",
+      "name": "El Observador Uruguay",
+      "hosts": ["www.elobservador.com.uy"]
+    },
+    {
+      "url": "https://www.elobservador.com.uy/rss/pages/home.xml",
+      "name": "El Observador Uruguay",
+      "hosts": ["www.elobservador.com.uy"]
+    }
+  ],
   "NI/business": [
+    {
+      "url": "https://www.laprensani.com/economia/feed",
+      "name": "La Prensa Nicaragua",
+      "hosts": ["www.laprensani.com"]
+    },
     {
       "url": "https://eldiarionica.com/wp-json/wp/v2/posts?search=Nicaragua",
       "name": "El Diario Nica",
@@ -1884,6 +2049,12 @@ const sectionPublisherFeeds = {
   ],
   "PY/business": [
     {
+      "url": "https://rcc.com.py/wp-json/wp/v2/posts",
+      "name": "RCC Paraguay",
+      "hosts": ["rcc.com.py"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=Paraguay",
       "name": "RCC Paraguay",
       "hosts": ["rcc.com.py"],
@@ -1915,6 +2086,13 @@ const sectionPublisherFeeds = {
     }
   ],
   "EC/tech": [
+    {
+      "url": "https://www.eluniverso.com/larevista/tecnologia/",
+      "name": "El Universo",
+      "hosts": ["www.eluniverso.com"],
+      "kind": "publisher-index",
+      "articlePathPrefix": "/larevista/tecnologia/"
+    },
     {
       "url": "https://confirmado.net/wp-json/wp/v2/posts?search=Ecuador",
       "name": "Confirmado.net",
@@ -1959,6 +2137,11 @@ const sectionPublisherFeeds = {
   ],
   "PR/world": [
     {
+      "url": "https://spainusa.org/en/feed/",
+      "name": "Fundación Consejo España-Estados Unidos",
+      "hosts": ["spainusa.org"]
+    },
+    {
       "url": "https://armada.mil.do/wp-json/wp/v2/posts?search=Puerto%20Rico",
       "name": "Armada República Dominicana",
       "hosts": ["armada.mil.do"],
@@ -1996,6 +2179,11 @@ const sectionPublisherFeeds = {
   // Institutional reporting is scoped to international affairs; academic
   // elections, course advertisements and jobs do not expand other categories.
   "GF/world": [
+    {
+      "url": "https://www.franceguyane.fr/regions/guyane/rss.xml",
+      "name": "franceguyane.fr",
+      "hosts": ["www.franceguyane.fr"]
+    },
     {
       "url": "https://www.ewag.fr/?s=Guyane&feed=rss2",
       "name": "EWAG",

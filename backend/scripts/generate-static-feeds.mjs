@@ -219,6 +219,7 @@ function publisherText(value) {
 export async function fetchPublisherArticles(country, feed, options = {}) {
   options = { ...options, requestContext: options.requestContext ?? createFeedRequestContext() };
   const selected = new Map();
+  const seenHeadlines = new Set();
   const minimumPublishers = Math.max(1, Math.min(3, Number(options.minimumPublishers) || 2));
   // Keep searching past technically current but nearly expiring stories.
   // This discovery target never extends publication or cache age limits.
@@ -261,7 +262,12 @@ export async function fetchPublisherArticles(country, feed, options = {}) {
         const link = publisherText(item?.link);
         if (!isWebURL(link)) continue;
         const url = new URL(link);
-        if (url.protocol !== "https:" || !source.hosts.includes(url.hostname) || url.username || url.password || url.port) continue;
+        // The publisher emits its own canonical paths with an HTTP prefix.
+        // Resolve the HTTPS equivalent before any request and still require
+        // the configured host and article's original title and date below.
+        if (!source.hosts.includes(url.hostname) || url.username || url.password || url.port) continue;
+        if (source.useCanonicalHttps && url.protocol === "http:") url.protocol = "https:";
+        if (url.protocol !== "https:") continue;
         // The publishers append campaign parameters to every feed link. Remove
         // only those known tracking parameters before computing the stable ID.
         for (const key of [...url.searchParams.keys()]) if (key.startsWith("utm_")) url.searchParams.delete(key);
@@ -276,8 +282,17 @@ export async function fetchPublisherArticles(country, feed, options = {}) {
           (selected.size < 3 || !hasPublisher(source)); start += 3) {
         const checked = await Promise.all(candidates.slice(start, start + 3).map(article =>
           (options.verifyPublisherArticle ?? verifyPublisherArticle)(article, source, options)));
-        for (const article of checked) if (article && isRelevantArticle(article, country, feed,
-          { lookbackDays: MAX_PUBLICATION_AGE_MS / 86_400_000 })) selected.set(article.id, article);
+        for (const article of checked) {
+          if (!article || !isRelevantArticle(article, country, feed,
+              { lookbackDays: MAX_PUBLICATION_AGE_MS / 86_400_000 })) continue;
+          // A syndicated headline at several URLs is one piece of coverage.
+          // Keep the first verified article and preserve its URL-derived ID.
+          const headline = article.title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+            .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+          if (selected.has(article.id) || seenHeadlines.has(headline)) continue;
+          selected.set(article.id, article);
+          seenHeadlines.add(headline);
+        }
       }
     }
   }

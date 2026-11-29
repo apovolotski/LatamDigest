@@ -7,13 +7,13 @@ const date=days=>new Date(Date.now()-days*86400000).toISOString(),instant=async(
 const source={url:'https://publisher.example/news.xml',name:'Publisher',hosts:['publisher.example']};
 const sitemap=(body,p='news')=>`<urlset xmlns:${p}="http://www.google.com/schemas/sitemap-news/0.9">${body}</urlset>`;
 const entry=(title='Brazil technology research',pub=date(2),url='https://publisher.example/story',p='news')=>`<url><loc>${url}</loc><lastmod>${date(0)}</lastmod><${p}:news><${p}:title>${title}</${p}:title><${p}:publication_date>${pub}</${p}:publication_date></${p}:news></url>`;
-const xml=(host,n=3)=>`<rss><channel>${Array.from({length:n},(_,i)=>`<item><title>Brazil technology research ${i}</title><link>https://${host}/story/${i}</link><pubDate>${date(1)}</pubDate></item>`).join('')}</channel></rss>`;
+const xml=(host,n=3,subject="research")=>`<rss><channel>${Array.from({length:n},(_,i)=>`<item><title>Brazil technology ${subject} ${i}</title><link>https://${host}/story/${i}</link><pubDate>${date(1)}</pubDate></item>`).join('')}</channel></rss>`;
 
 test('publisher recovery continues beyond three stories from one publisher to an independent publisher',async()=>{
  const calls=[],c={id:'BR',name:'Brazil'},f=feedConfigs.find(f=>f.key==='tech');
  const articles=await fetchPublisherArticles(c,f,{sleep:instant,verifyPublisherArticle:async a=>a,fetchImpl:async u=>{
   calls.push(u.hostname);if(u.hostname==='agenciabrasil.ebc.com.br')return new Response(xml(u.hostname));
-  if(u.hostname==='g1.globo.com')return new Response(xml(u.hostname,1));return new Response(xml('invalid.example',0));
+  if(u.hostname==='g1.globo.com')return new Response(xml(u.hostname,1,'investment'));return new Response(xml('invalid.example',0));
  }});
  assert.ok(calls.includes('g1.globo.com'));assert.equal(new Set(articles.map(a=>a.sourceName)).size,2);assert.equal(articles.length,4);
 });
@@ -24,7 +24,7 @@ test('one unavailable publisher does not prevent the next independent backup and
   const a=await fetchPublisherArticles(c,f,{sleep:instant,verifyPublisherArticle:async a=>a,fetchImpl:async u=>{
    if(u.hostname==='agenciabrasil.ebc.com.br')return new Response(xml(u.hostname,onlyOne?1:3));
    if(u.hostname==='g1.globo.com')return new Response('unavailable',{status:503});
-   if(!onlyOne&&u.hostname==='www.brasildefato.com.br'&&u.pathname==='/feed/')return new Response(xml(u.hostname,1));
+   if(!onlyOne&&u.hostname==='www.brasildefato.com.br'&&u.pathname==='/feed/')return new Response(xml(u.hostname,1,'training'));
    return new Response(xml('invalid.example',0));
   }});assert.equal(a.length,onlyOne?1:4);assert.equal(new Set(a.map(x=>x.sourceName)).size,onlyOne?1:2);
  }
@@ -153,4 +153,17 @@ test('new sitemap discovery cannot refresh an article whose original publisher p
 test('a professional-order presidency needs independent political evidence for politics placement',()=>{
  assert.equal(relevance('GF','politics',"En Guyane, Naïké Bouchaut achève sa présidence de l'Ordre des experts-comptables sur un bilan tourné vers le développement économique du territoire"),false);
  assert.equal(relevance('GF','politics',"En Guyane, la présidence de l'Ordre des experts-comptables rencontre le ministre"),true);
+});
+
+test('News Room Guyana cards keep the first dated headline and reject navigation and other hosts', () => {
+ const source = {url: 'https://newsroom.gy/social/', name: 'News Room Guyana',
+  hosts: ['newsroom.gy'], articlePathPrefix: '/'};
+ const html = '<a class="h5 news-list-title" href="/2026/11/28/guyanese-music">No article trailing slash</a>' +
+  '<a class="h5 news-list-title" href="/2026/11/28/guyanese-music/">Guyanese music festival</a>' +
+  '<a class="h5 news-list-title" href="/social/">Section</a>' +
+  '<a class="h5 news-list-title" href="//external.example/2026/11/28/guyanese-music/">Other site</a>' +
+  '<a href="/incomplete">';
+ assert.deepEqual(publisherIndexLinks(html, source), [
+  {title: 'Guyanese music festival', url: 'https://newsroom.gy/2026/11/28/guyanese-music/'}
+ ]);
 });

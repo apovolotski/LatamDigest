@@ -24,3 +24,33 @@ test('default discovery continues past two nearly expired publishers while prese
  const limited=await fetchPublisherArticles(country,feed,{fetchImpl:network(false),sleep:async()=>{}});
  assert.equal(limited.length,3);assert.ok(limited.every(a=>a.publishedAt===oldDate));
 });
+
+test('syndicated headline aliases cannot satisfy independent coverage', async t => {
+ const previous = countryPublisherFeeds.MX;
+ const regional = [...regionalPublisherFeeds];
+ t.after(() => {
+  countryPublisherFeeds.MX = previous;
+  regionalPublisherFeeds.splice(0, regionalPublisherFeeds.length, ...regional);
+ });
+ const dates = new Date(Date.now() - 86400000).toISOString();
+ const articles = [
+  ['first.example', 'México: empresas amplían sus operaciones', 'original'],
+  ['first.example', 'México: empresas anuncian nuevos contratos', 'contracts'],
+  ['syndicate.example', 'Mexico — empresas amplían sus operaciones', 'copy'],
+  ['independent.example', 'México: una empresa invertirá en una fábrica', 'factory']
+ ].map(([host, title, slug]) => ({host, title, url: `https://${host}/${slug}`}));
+ countryPublisherFeeds.MX = ['first.example', 'syndicate.example', 'missing.example', 'independent.example']
+  .map(host => ({url: `https://${host}/feed`, name: host, hosts: [host]}));
+ regionalPublisherFeeds.length = 0;
+ const feed = feedConfigs.find(f => f.key === 'business');
+ const fetchImpl = async url => {
+  const article = articles.find(a => a.url === url.href);
+  if (article) return new Response(`<meta property="og:title" content="${article.title}"><meta property="article:published_time" content="${dates}">`);
+  const entries = articles.filter(a => a.host === url.hostname)
+   .map(a => `<item><title>${a.title}</title><link>${a.url}</link><pubDate>${dates}</pubDate></item>`);
+  return new Response(`<rss><channel>${entries.join('')}</channel></rss>`);
+ };
+ const result = await fetchPublisherArticles({id: 'MX', name: 'Mexico'}, feed, {fetchImpl});
+ assert.deepEqual(result.map(a => a.url), [articles[0].url, articles[1].url, articles[3].url]);
+ assert.deepEqual(result.coverage.publishers, ['first.example', 'independent.example']);
+});

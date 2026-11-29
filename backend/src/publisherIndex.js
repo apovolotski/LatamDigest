@@ -21,14 +21,22 @@ export function publisherIndexLinks(html,source){
   ? [...html.matchAll(/<div\b[^>]*class="article-title"[^>]*>([\s\S]*?)<\/div>/gi)]
    .flatMap(m => [...m[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)])
    .map(m => `<a ${m[1]}><h3>${m[2]}</h3></a>`).join('') : '';
- for(const m of (html + headingLinks + mostRead + cardTitles).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+ const newsroomIndex = source.hosts.length === 1 && source.hosts[0] === 'newsroom.gy' && source.articlePathPrefix === '/';
+ const newsroomCards = newsroomIndex
+  ? [...html.matchAll(/<a\b([^>]*\bclass="h5 news-list-title"[^>]*)>([\s\S]*?)<\/a>/gi)]
+    .map(m => '<a ' + m[1] + '><h3>' + m[2] + '</h3></a>').join('') : '';
+ for (const m of [html, headingLinks, mostRead, cardTitles, newsroomCards]
+  .flatMap(section => [...section.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)])) {
   const href=/\bhref="([^"]+)"/i.exec(m[1])?.[1],heading=/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i.exec(m[2])?.[1];
   if(!href||!heading)continue;
   let url;try{url=new URL(href,source.url);}catch{continue;}
   const slug=url.pathname.slice(source.articlePathPrefix.length);
-  const safeSlug = /^[a-z0-9-]+$/.test(slug) ||
-   (source.hosts.length === 1 && source.hosts[0] === 'www.lanacion.com.py' && source.articlePathPrefix === '/politica/' &&
-    /^\d{4}\/(?:0[1-9]|1[0-2])\/(?:0[1-9]|[12]\d|3[01])\/[a-z0-9-]+\/$/.test(slug));
+  const datedSlug = /^\d{4}\/(?:0[1-9]|1[0-2])\/(?:0[1-9]|[12]\d|3[01])\/[a-z0-9-]+\/$/.test(slug);
+  const safeSlug = newsroomIndex ? datedSlug : /^[a-z0-9-]+$/.test(slug) ||
+   (source.hosts.length === 1 && source.hosts[0] === 'www.eluniverso.com' &&
+    source.articlePathPrefix === '/larevista/tecnologia/' && /^[a-z0-9-]+-nota\/$/.test(slug)) ||
+   (source.hosts.length === 1 && source.hosts[0] === 'www.lanacion.com.py' &&
+    source.articlePathPrefix === '/politica/' && datedSlug);
   if(url.protocol!=='https:'||!source.hosts.includes(url.hostname)||url.username||url.password||url.port||url.search||url.hash||!url.pathname.startsWith(source.articlePathPrefix)||!slug||!safeSlug||seen.has(url.href))continue;
   const title=heading.replace(/<[^>]+>/g,'').trim();if(!title)continue;
   seen.add(url.href);found.push({title,url:url.href});if(found.length===40)break;
