@@ -10,7 +10,7 @@ import { FeedRequestError, UpstreamUnavailableError, feedFailureLabel, fetchRSS 
 import { feedConfigs, searchPlans, isRelevantArticle } from "../src/feedSearch.js";
 import { verifyPublisherArticle } from "../src/publisherArticle.js";
 import { publisherSourcesFor } from "../src/publisherSources.js";
-import { allowsUnavailableFeed, MAX_CACHE_AGE_MS, MAX_PUBLICATION_AGE_MS } from "../src/feedFreshness.js";
+import { allowsUnavailableFeed, BACKUP_DISCOVERY_HEADROOM_HOURS, MAX_CACHE_AGE_MS, MAX_PUBLICATION_AGE_MS } from "../src/feedFreshness.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -178,7 +178,10 @@ export async function fetchArticlesForFeed(country, feedConfig, options = {}) {
     if (deduped.size >= 3 || feedConfig.query) break;
   }
   const publishers = new Set();
-  if (!feedConfig.query && deduped.size < 3) {
+  const latestBackupDeadline = Date.now() + BACKUP_DISCOVERY_HEADROOM_HOURS * 3600_000;
+  const hasStoryWithHeadroom = [...deduped.values()].some(article =>
+    Date.parse(article.publishedAt) + MAX_PUBLICATION_AGE_MS >= latestBackupDeadline);
+  if (!feedConfig.query && (deduped.size < 3 || !hasStoryWithHeadroom)) {
     const fallback = await (options?.fetchPublisher ?? fetchPublisherArticles)(country, feedConfig, options);
     for (const article of fallback) {
       const key = `${article.title.toLowerCase()}|${article.sourceName.toLowerCase()}`;
@@ -219,7 +222,7 @@ export async function fetchPublisherArticles(country, feed, options = {}) {
   const minimumPublishers = Math.max(1, Math.min(3, Number(options.minimumPublishers) || 2));
   // Keep searching past technically current but nearly expiring stories.
   // This discovery target never extends publication or cache age limits.
-  const minimumHeadroomHours = Math.max(0, Math.min(72, Number(options.minimumHeadroomHours ?? 48) || 0));
+  const minimumHeadroomHours = Math.max(0, Math.min(72, Number(options.minimumHeadroomHours ?? BACKUP_DISCOVERY_HEADROOM_HOURS) || 0));
   const hasHeadroom = article => Date.parse(article.publishedAt) + MAX_PUBLICATION_AGE_MS - Date.now() >= minimumHeadroomHours * 3600000;
   const hasPublisher = source => [...selected.values()].some(a => a.sourceName === source.name && hasHeadroom(a));
   const enough = () => selected.size >= 3 && new Set([...selected.values()].filter(hasHeadroom).map(a => a.sourceName)).size >= minimumPublishers;

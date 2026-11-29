@@ -334,6 +334,9 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   // reports from Voetbalzone, including reporting about this same fixture.
   if (normalized(article.sourceName ?? "") === "voetbalzone" &&
       normalized(article.title) === "litouwen v suriname") return false;
+  // AS Chile's fixture dashboard is a reusable score and statistics page.
+  if (normalized(article.sourceName ?? "") === "as chile" &&
+      /\bestadisticas previas y datos en directo liga chilena \d{4}$/.test(normalized(article.title))) return false;
   // Broadcaster replay catalogues are collections, not individual reports.
   // Dated news broadcasts and reporting about programmes remain eligible.
   if (["outre mer la 1ere", "france tv"].includes(normalized(article.sourceName ?? "")) &&
@@ -400,7 +403,10 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   // Guyane; its Spanish original and French body identify the republic.
   const reviewedGuyanaVisit = normalized(article.sourceName ?? "") === "cibercuba" &&
     /\bjudith gonzalez\b/.test(geographicTitle) && /\bguyane\b/.test(geographicTitle);
-  if (country.id === "GF" && (/\b(?:irfaan ali|georgetown|guyane britannique|guyana)\b/.test(geographicTitle) || reviewedGuyanaVisit) &&
+  // ExxonMobil locates the Uaru project in Guyana's Stabroek block. Its
+  // translated production headline cannot establish French Guiana coverage.
+  const guyanaOilProject = /\bexxon(?:mobil)?\b/.test(geographicTitle) && /\buaru\b/.test(geographicTitle);
+  if (country.id === "GF" && (/\b(?:irfaan ali|georgetown|guyane britannique|guyana)\b/.test(geographicTitle) || reviewedGuyanaVisit || guyanaOilProject) &&
       !/\b(?:guyane francaise|french guian\w*|cayenne|kourou|macouria|matoury|saint laurent du maroni|guyane et (?:le )?guyana|guyana et (?:la )?guyane)\b/.test(geographicTitle)) return false;
   // Puerto Rico is also a resort in Mogán, Gran Canaria. Keep independent
   // Puerto Rican/diaspora evidence rather than treating that resort as a nation.
@@ -417,6 +423,10 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
       /\bentreprises?\b/.test(normalized(headline)) &&
       /\b(?:millions?|milliards?) d euros\b/.test(normalized(headline))) return true;
   if (feed.key === "tech" && /world wide technology championship/i.test(article.title)) return false;
+  // The reviewed El Futbolero article predicts football results using AI.
+  // Its subject is the team and tournament, rather than AI development.
+  if (feed.key === "tech" && normalized(article.sourceName ?? "") === "el futbolero ecuador" &&
+      normalized(article.title) === "hasta donde llegara la seleccion ecuatoriana en el mundial sub 17 segun la ia") return false;
   const languages = [...new Set([localLanguage, "en"])];
   const terms = languages.flatMap(language => [
     ...topics[language][feed.key].split("|"),
@@ -510,6 +520,18 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     title = title.replace(/\bcongreso (?:mundial de ingenieros agronomos|de extension universitaria)\b/g, " ");
   }
   if (feed.key === "world") {
+    // EWAG reports on a cross-border network linking French Guiana, Brazil,
+    // Guyana and Suriname, with plans for a memorandum. Amazonia by itself
+    // does not establish international cooperation.
+    if (country.id === "GF" &&
+        article.url === "https://www.ewag.fr/articles/bioeconomie-la-guyane-joue-collectif-en-amazonie/" &&
+        normalized(title) === "bioeconomie la guyane joue collectif en amazonie") terms.push("bioéconomie");
+    // Negotiations by a Trinidadian delegation with Venezuela on existing
+    // energy accords are bilateral affairs, unlike domestic energy news.
+    if (country.id === "TT" &&
+        /\bdelegacion de trinidad y tobago\b/.test(normalized(title)) &&
+        /\bvenezuela\b/.test(normalized(title)) &&
+        /\bacuerdos energeticos\b/.test(normalized(title))) terms.push("acuerdos energéticos");
     // A proposed electricity project between Puerto Rico and the Dominican
     // Republic is cross-border affairs. Require both participants and the
     // explicit project context, rather than a place name or energy alone.

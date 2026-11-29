@@ -3,7 +3,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createFeedRequestContext, fetchPublisherArticles} from './generate-static-feeds.mjs';
 import {feedConfigs} from '../src/feedSearch.js';
-import {MAX_PUBLICATION_AGE_MS} from '../src/feedFreshness.js';
+import {BACKUP_DISCOVERY_HEADROOM_HOURS, MAX_PUBLICATION_AGE_MS} from '../src/feedFreshness.js';
 import {publisherSourcesFor} from '../src/publisherSources.js';
 
 // Readiness is deliberately stricter than publication. A sparse but relevant
@@ -16,7 +16,7 @@ export function publisherReadiness(articles, now = Date.now()) {
   const reasons = [];
   if (articles.length < 3) reasons.push('fewer_than_three_articles');
   if (publishers.length < 2) reasons.push('fewer_than_two_publishers');
-  if (headroom.filter(publisher => publisher.hours >= 48).length < 2)
+  if (headroom.filter(publisher => publisher.hours >= BACKUP_DISCOVERY_HEADROOM_HOURS).length < 2)
     reasons.push('less_than_two_publishers_with_48h_headroom');
   return {verifiedPublishers: publishers, headroom, thin: reasons.length > 0, reasons};
 }
@@ -36,7 +36,7 @@ export async function auditPublisherCoverage(options = {}) {
       for (const feed of feeds) {
         signal.throwIfAborted();
         const articles = await (options.fetchPublisherArticles ?? fetchPublisherArticles)(country, feed,
-          {requestContext, signal, minimumPublishers: 2, minimumHeadroomHours: 48, fetchImpl: options.fetchImpl});
+          {requestContext, signal, minimumPublishers: 2, minimumHeadroomHours: BACKUP_DISCOVERY_HEADROOM_HOURS, fetchImpl: options.fetchImpl});
         const key = `${country.id}/${feed.key}`;
         const readiness = publisherReadiness(articles);
         report.rows.push({country: country.id, feed: feed.key, checkedAt: new Date().toISOString(),

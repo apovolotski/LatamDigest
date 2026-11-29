@@ -1842,6 +1842,121 @@ export const regionalPublisherFeeds = [
 ];
 
 const sectionPublisherFeeds = {
+  "NI/business": [
+    {
+      "url": "https://eldiarionica.com/wp-json/wp/v2/posts?search=Nicaragua",
+      "name": "El Diario Nica",
+      "hosts": ["eldiarionica.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "NI/sports": [
+    {
+      "url": "https://eldiarionica.com/wp-json/wp/v2/posts?search=Nicaragua",
+      "name": "El Diario Nica",
+      "hosts": ["eldiarionica.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PA/culture": [
+    {
+      "url": "https://micultura.gob.pa/wp-json/wp/v2/posts?search=Panam%C3%A1",
+      "name": "Ministerio de Cultura de Panamá",
+      "hosts": ["micultura.gob.pa"],
+      "kind": "wordpress"
+    }
+  ],
+  "SR/tech": [
+    {
+      "url": "https://www.gfcnieuws.com/wp-json/wp/v2/posts?search=Suriname",
+      "name": "GFC Nieuws",
+      "hosts": ["www.gfcnieuws.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PY/sports": [
+    {
+      "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=Paraguay",
+      "name": "RCC Paraguay",
+      "hosts": ["rcc.com.py"],
+      "kind": "wordpress"
+    }
+  ],
+  "PY/business": [
+    {
+      "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=Paraguay",
+      "name": "RCC Paraguay",
+      "hosts": ["rcc.com.py"],
+      "kind": "wordpress"
+    }
+  ],
+  "PY/world": [
+    {
+      "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=Paraguay",
+      "name": "RCC Paraguay",
+      "hosts": ["rcc.com.py"],
+      "kind": "wordpress"
+    }
+  ],
+  "HN/culture": [
+    {
+      "url": "https://criterio.hn/wp-json/wp/v2/posts?search=Honduras",
+      "name": "Criterio.hn",
+      "hosts": ["criterio.hn"],
+      "kind": "wordpress"
+    }
+  ],
+  "GF/crime": [
+    {
+      "url": "https://infooutremer.fr/wp-json/wp/v2/posts?search=Guyane",
+      "name": "Info Outre-mer",
+      "hosts": ["infooutremer.fr"],
+      "kind": "wordpress"
+    }
+  ],
+  "EC/tech": [
+    {
+      "url": "https://confirmado.net/wp-json/wp/v2/posts?search=Ecuador",
+      "name": "Confirmado.net",
+      "hosts": ["confirmado.net"],
+      "kind": "wordpress"
+    }
+  ],
+  "EC/world": [
+    {
+      "url": "https://www.camae.org/wp-json/wp/v2/posts?search=Ecuador",
+      "name": "Cámara Marítima del Ecuador",
+      "hosts": ["www.camae.org"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://confirmado.net/wp-json/wp/v2/posts?search=Ecuador",
+      "name": "Confirmado.net",
+      "hosts": ["confirmado.net"],
+      "kind": "wordpress"
+    }
+  ],
+  "CL/sports": [
+    {
+      "url": "https://www.adnradio.cl/arc/outboundfeeds/rss/category/deportes/?outputType=xml",
+      "name": "ADN Radio",
+      "hosts": ["www.adnradio.cl"]
+    },
+    {
+      "url": "https://www.elperiodista.cl/wp-json/wp/v2/posts?search=Chile",
+      "name": "El Periodista",
+      "hosts": ["www.elperiodista.cl"],
+      "kind": "wordpress"
+    }
+  ],
+  "AR/tech": [
+    {
+      "url": "https://www.iproup.com/sitemap-news.xml",
+      "name": "iProUP",
+      "hosts": ["www.iproup.com"],
+      "kind": "news-sitemap"
+    }
+  ],
   "PR/world": [
     {
       "url": "https://armada.mil.do/wp-json/wp/v2/posts?search=Puerto%20Rico",
@@ -1865,6 +1980,12 @@ const sectionPublisherFeeds = {
   ],
   "TT/world": [
     {
+      "url": "https://elcooperante.com/wp-json/wp/v2/posts?search=Trinidad",
+      "name": "El Cooperante",
+      "hosts": ["elcooperante.com"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://www.caribbeannationalweekly.com/categories/trinidad-tobago-news",
       "name": "Caribbean National Weekly",
       "hosts": ["www.caribbeannationalweekly.com"],
@@ -1875,6 +1996,11 @@ const sectionPublisherFeeds = {
   // Institutional reporting is scoped to international affairs; academic
   // elections, course advertisements and jobs do not expand other categories.
   "GF/world": [
+    {
+      "url": "https://www.ewag.fr/?s=Guyane&feed=rss2",
+      "name": "EWAG",
+      "hosts": ["www.ewag.fr"]
+    },
     {
       "url": "https://www.univ-guyane.fr/wp-json/wp/v2/posts",
       "name": "Université de Guyane",
