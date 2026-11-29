@@ -7,8 +7,13 @@ on:
         description: Verify hosted dispatch of both real workflows without changing feed timestamps or validation
         type: boolean
         default: false
+      independent_coverage_only:
+        description: Run the independent publisher audit without running the recovery controller
+        type: boolean
+        default: false
   schedule:
     - cron: "37 * * * *"
+    - cron: "7 1,7,13,19 * * *"
   workflow_run:
     workflows: [Backend Checks, Refresh Static Feeds]
     types: [completed]
@@ -19,26 +24,28 @@ on:
       - .github/workflows/hosted-maintenance.yml
       - backend/src/watchdogPolicy.js
       - backend/scripts/hosted-watchdog.mjs
+      - backend/scripts/audit-publisher-coverage.mjs
       - backend/test/maintenance/**
       - backend/monitor-seed.json
 
 permissions:
   contents: read
 
-concurrency:
-  group: hosted-maintenance
-  cancel-in-progress: false
-
 jobs:
   monitor:
     if: >-
       github.repository == 'apovolotski/LatamDigest' &&
+      (github.event_name != 'schedule' || github.event.schedule == '37 * * * *') &&
+      (github.event_name != 'workflow_dispatch' || !inputs.independent_coverage_only) &&
       (github.event_name != 'workflow_run' ||
         (github.event.workflow_run.head_repository.full_name == github.repository &&
          github.event.workflow_run.head_branch == 'main' &&
          github.event.workflow_run.event != 'pull_request'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    concurrency:
+      group: hosted-maintenance
+      cancel-in-progress: false
     permissions:
       contents: write
       actions: write
@@ -76,4 +83,47 @@ jobs:
           name: hosted-monitor-${{ github.run_id }}-${{ github.run_attempt }}
           path: watchdog-evidence
           if-no-files-found: ignore
+          retention-days: 30
+
+  independent-coverage:
+    if: >-
+      github.repository == 'apovolotski/LatamDigest' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' && github.event.schedule == '7 1,7,13,19 * * *') ||
+        (github.event_name == 'workflow_dispatch' && inputs.independent_coverage_only))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    concurrency:
+      group: hosted-independent-coverage
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install only isolated RSS dependencies
+        run: npm ci --workspace=@latam-digest/static-feeds --include-workspace-root=false --ignore-scripts
+      - name: Verify isolated dependencies
+        run: |
+          node scripts/check-static-dependencies.mjs
+          npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false
+      - name: Check all 240 feeds without Google News or stored stories
+        run: node scripts/audit-publisher-coverage.mjs --hosted --output ../watchdog-evidence/independent-coverage.json
+      - name: Retain independent coverage report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, Node 24
+        with:
+          name: independent-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: watchdog-evidence/independent-coverage.json
+          if-no-files-found: warn
           retention-days: 30
