@@ -1842,6 +1842,19 @@ export const regionalPublisherFeeds = [
 ];
 
 const sectionPublisherFeeds = {
+  "PR/world": [
+    {
+      "url": "https://armada.mil.do/wp-json/wp/v2/posts?search=Puerto%20Rico",
+      "name": "Armada República Dominicana",
+      "hosts": ["armada.mil.do"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://ehplus.do/?s=Puerto%20Rico&feed=rss2",
+      "name": "EH+ News",
+      "hosts": ["ehplus.do"]
+    }
+  ],
   "TT/culture": [
     {
       "url": "https://icdn.today/wp-json/wp/v2/posts?search=Trinidad",

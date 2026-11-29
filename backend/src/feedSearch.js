@@ -510,6 +510,12 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     title = title.replace(/\bcongreso (?:mundial de ingenieros agronomos|de extension universitaria)\b/g, " ");
   }
   if (feed.key === "world") {
+    // A proposed electricity project between Puerto Rico and the Dominican
+    // Republic is cross-border affairs. Require both participants and the
+    // explicit project context, rather than a place name or energy alone.
+    if (country.id === "PR" &&
+        /\bproyecto electrico (?:con|entre) puerto rico\b/.test(normalized(title)) &&
+        /\b(?:republica dominicana|rd)\b/.test(normalized(title))) terms.push("proyecto eléctrico");
     // Reviewed headline identifies Argentina's president travelling to
     // Paraguay for a meeting with its president: explicit bilateral diplomacy.
     if (/\bjavier milei visitara paraguay y se reunira con el presidente pedro alliana\b/.test(normalized(title))) terms.push("javier milei");
