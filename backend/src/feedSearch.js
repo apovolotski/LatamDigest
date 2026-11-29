@@ -451,6 +451,32 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     article.url === "https://www.elobservador.com.uy/nacional/solaria-apuesta-un-primer-centro-datos-canelones-enfocado-almacenamiento-la-nube-y-ute-preve-licitar-parques-eolicos-respaldar-la-demanda-n6065155" &&
     geographicTitle.startsWith("solaria apuesta por un primer centro de datos en canelones") &&
     /\bute preve licitar parques eolicos\b/.test(geographicTitle);
+  // These original reports document the Paraguayan position on regional
+  // state negotiations and an Argentine-Paraguayan navigation dispute.
+  const reviewedParaguayDiplomacy = country.id === "PY" && feed.key === "world" && (
+    (article.url === "https://www.lanacion.com.py/politica/2026/11/28/cancilleria-coordina-posicion-nacional-de-cara-a-la-cumbre-del-mercosur/" &&
+      geographicTitle === "cancilleria coordina posicion nacional de cara a la cumbre del mercosur") ||
+    (article.url === "https://formosahoy.com/2026/11/25/paraguay-defendio-obras-rio-bermejo-riesgo-inundacion-formosa/" &&
+      geographicTitle === "paraguay defendio las obras en el rio bermejo y aseguro que no representan un riesgo de inundacion para formosa")
+  );
+  // The LBPRC path identifies Puerto Rico's professional baseball league.
+  // Require baseball or a match result in the headline in addition to the path.
+  const reviewedPuertoRicoBaseball = country.id === "PR" && feed.key === "sports" &&
+    /^https:\/\/worldbaseballnews\.org\/news\/lbprc\/[a-z0-9-]+\/$/.test(article.url) &&
+    /\b(?:rbis?|innings?|home runs?|sweeps?)\b/.test(geographicTitle);
+  const reviewedFibaResult = country.id === "PR" && feed.key === "sports" &&
+    article.url === "https://eyboricua.com/puerto-rico-vence-panama-99-76-clasificatorio-fiba-2027/" &&
+    geographicTitle === "puerto rico vence 99 76 a panama y sigue en carrera por el mundial";
+  // Panama en Directo's program name cannot localize unrelated reporting.
+  // This original article explicitly discusses the Panamanian National
+  // Assembly and the country's mining policy.
+  if (country.id === "PA" && normalized(article.sourceName ?? "") === "panama en directo") {
+    if (feed.key === "politics" &&
+        article.url === "https://panamaendirecto.com/analisis-comentarios-panama-directo-viernes-mina-alianza-legislativa/" &&
+        geographicTitle === "panama en directo mina politica y el desgaste de una alianza legislativa sin rumbo claro") return true;
+    geographicTitle = geographicTitle.replace(/\bpanama en directo\b/g, " ");
+  }
+  if (reviewedParaguayDiplomacy || reviewedPuertoRicoBaseball || reviewedFibaResult) return true;
   if (reviewedSanJuanForum || reviewedIntercol || reviewedRegionalReport ||
       reviewedPuertoRicoAppointment || reviewedUruguayInvestment) return true;
   if (!countryTerms.some(term => matches(geographicTitle, term))) return false;
@@ -475,6 +501,8 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   // A government title alone does not establish politics coverage.
   if (country.id === "PR" && feed.key === "politics" &&
       /\bgobernador[ae]? firma (?:una )?asignacion\b/.test(geographicTitle)) terms.push("firma asignación");
+  // The Enactus World Cup is a university entrepreneurship competition.
+  if (feed.key === "sports" && /^enactus puerto rico se corona campeon de la copa mundial 2026 en brasil$/.test(geographicTitle)) return false;
   // A student debate about the economic impact of sport is not competition
   // coverage. Its economy placement is evaluated independently.
   if (country.id === "TT" && feed.key === "sports" &&
@@ -496,6 +524,8 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     // Neither an arbitrary tour nor a band-name mention alone establishes arts.
     if (/\bgorillaz\b/.test(normalized(title)) && /\bthe mountain tour\b/.test(normalized(title))) terms.push("gorillaz");
     title = normalized(title).replace(figurativeCulture, " ").replace(financialOrPreventiveCulture, " ").replace(politicalCulture, " ").replace(booksAsPolicyMetaphor, " ").replace(/\barte de pensar\b/g, " ");
+    // Artistic gymnastics names a sport, independent of its adjective.
+    title = title.replace(/\bgimnasia artistica\b|\bartistic gymnastics\b/g, " ");
     // Martial arts are sport. Keep independently named films, exhibitions,
     // heritage and other arts subjects when a headline discusses both.
     title = title.replace(/\bmartial arts\b|\bartes marciales\b/g, " ");
@@ -605,6 +635,10 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     if (country.id === "PR" &&
         /\bproyecto electrico (?:con|entre) puerto rico\b/.test(normalized(title)) &&
         /\b(?:republica dominicana|rd)\b/.test(normalized(title))) terms.push("proyecto eléctrico");
+    // A book launch doesn't establish diplomacy merely because a foreign
+    // ministry attended. Its cultural placement is evaluated independently.
+    if (country.id === "PA" && article.url === "https://mire.gob.pa/cancilleria-participa-en-presentacion-de-obra-los-griegos-en-panama/" &&
+        normalized(title) === "cancilleria participa en presentacion de obra los griegos en panama") return false;
     // Reviewed headline identifies Argentina's president travelling to
     // Paraguay for a meeting with its president: explicit bilateral diplomacy.
     if (/\bjavier milei visitara paraguay y se reunira con el presidente pedro alliana\b/.test(normalized(title))) terms.push("javier milei");

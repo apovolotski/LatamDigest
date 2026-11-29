@@ -81,3 +81,47 @@ test('a debate about the sports economy and a pageant eligibility dispute cannot
  const genuine = article('Dutch DJ Quintino headlines as Guyana’s SounDown festival returns', 'News Room Guyana');
  assert.equal(relevant('GY', 'culture', genuine), true);
 });
+
+test('Puerto Rico sports backups require a verified match or league and actual baseball evidence', () => {
+ const game = article('Puerto Rico vence 99-76 a Panamá y sigue en carrera por el Mundial', 'Ey Boricua',
+  'https://eyboricua.com/puerto-rico-vence-panama-99-76-clasificatorio-fiba-2027/');
+ assert.equal(relevant('PR', 'sports', game), true);
+ assert.equal(relevant('PR', 'sports', {...game, url: 'https://eyboricua.com/another-world-cup/'}), false);
+ const league = article('Leones de Ponce Sweep Santurce, Take Sole Possession of LBPRC Lead', 'World Baseball News',
+  'https://worldbaseballnews.org/news/lbprc/leones-ponce-sweep-santurce-lbprc-lead/');
+ assert.equal(relevant('PR', 'sports', league), true);
+ assert.equal(relevant('PR', 'sports', {...league, url: league.url.replace('/lbprc/', '/international/')}), false);
+ assert.equal(relevant('PR', 'sports', {...league, title: 'League moves its media office'}), false);
+ assert.equal(relevant('PR', 'sports', {
+  ...league, publishedAt: new Date(Date.now() - 14 * 86400000).toISOString()
+ }), false);
+ assert.equal(relevant('PR', 'sports', article(
+  'Enactus Puerto Rico se corona campeón de la Copa Mundial 2026 en Brasil', 'NotiCel')), false);
+});
+
+test('Panama backup accepts reviewed policy reporting without mistaking publisher branding for geography', () => {
+ const policy = article('Panamá en Directo: Mina, política y el desgaste de una alianza legislativa sin rumbo claro', 'Panamá en Directo',
+  'https://panamaendirecto.com/analisis-comentarios-panama-directo-viernes-mina-alianza-legislativa/');
+ assert.equal(relevant('PA', 'politics', policy), true);
+ assert.equal(relevant('PA', 'politics', {...policy, url: 'https://panamaendirecto.com/another-show/'}), false);
+ assert.equal(relevant('PA', 'politics', {...policy, title: 'Panamá en Directo: elecciones en España'}), false);
+ assert.equal(relevant('PA', 'culture', article(
+  'Panamá conquista medalla de bronce en el Sudamericano de Gimnasia Artística en Bolivia', 'La Estrella de Panamá')), false);
+ assert.equal(relevant('PA', 'culture', article('Panamá presenta un documental sobre la gimnasia artística', 'La Estrella de Panamá')), true);
+ assert.equal(relevant('PA', 'world', article('Cancillería participa en presentación de obra Los griegos en Panamá', 'Cancillería de Panamá',
+  'https://mire.gob.pa/cancilleria-participa-en-presentacion-de-obra-los-griegos-en-panama/')), false);
+});
+
+test('Paraguay world recognizes the reviewed Mercosur and bilateral navigation reports only at their originals', () => {
+ const reports = [
+  article('Cancillería coordina posición nacional de cara a la Cumbre del Mercosur', 'La Nación Paraguay',
+   'https://www.lanacion.com.py/politica/2026/11/28/cancilleria-coordina-posicion-nacional-de-cara-a-la-cumbre-del-mercosur/'),
+  article('Paraguay defendió las obras en el río Bermejo y aseguró que no representan un riesgo de inundación para Formosa', 'Formosa Hoy',
+   'https://formosahoy.com/2026/11/25/paraguay-defendio-obras-rio-bermejo-riesgo-inundacion-formosa/')
+ ];
+ for (const original of reports) {
+  assert.equal(relevant('PY', 'world', original), true);
+  assert.equal(relevant('PY', 'world', {...original, url: 'https://example.com/other'}), false);
+  assert.equal(relevant('PY', 'world', {...original, title: 'Paraguay realiza un concurso de pesca en el Bermejo'}), false);
+ }
+});

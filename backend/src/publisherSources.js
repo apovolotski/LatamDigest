@@ -1842,6 +1842,75 @@ export const regionalPublisherFeeds = [
 ];
 
 const sectionPublisherFeeds = {
+  "PR/sports": [
+    {
+      "url": "https://eyboricua.com/wp-json/wp/v2/posts?search=baloncesto",
+      "name": "Ey Boricua",
+      "hosts": ["eyboricua.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://worldbaseballnews.org/wp-json/wp/v2/posts?search=LBPRC",
+      "name": "World Baseball News",
+      "hosts": ["worldbaseballnews.org"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://worldbaseballnews.org/wp-json/wp/v2/posts?search=Puerto%20Rico",
+      "name": "World Baseball News",
+      "hosts": ["worldbaseballnews.org"],
+      "kind": "wordpress"
+    }
+  ],
+  "PA/politics": [
+    {
+      "url": "https://panamaendirecto.com/wp-json/wp/v2/posts?search=Panam%C3%A1",
+      "name": "Panamá en Directo",
+      "hosts": ["panamaendirecto.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "SR/economy": [
+    {
+      "url": "https://www.srherald.com/wp-json/wp/v2/posts?search=economische",
+      "name": "Suriname Herald",
+      "hosts": ["www.srherald.com"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://abcsuriname.com/wp-json/wp/v2/posts?search=Suriname",
+      "name": "ABC Suriname",
+      "hosts": ["abcsuriname.com"],
+      "kind": "wordpress"
+    }
+  ],
+  "PA/world": [
+    {
+      "url": "https://www.prensa.com/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+      "name": "La Prensa Panamá",
+      "hosts": ["www.prensa.com"]
+    },
+    {
+      "url": "https://mire.gob.pa/wp-json/wp/v2/posts?search=Panam%C3%A1",
+      "name": "Cancillería de Panamá",
+      "hosts": ["mire.gob.pa"],
+      "kind": "wordpress"
+    }
+  ],
+  "DO/business": [
+    {
+      "url": "https://rccnoticias.com.do/wp-json/wp/v2/posts?search=industria",
+      "name": "RCC Noticias",
+      "hosts": ["rccnoticias.com.do"],
+      "kind": "wordpress"
+    },
+    {
+      "url": "https://eldinero.com.do/wp-json/wp/v2/posts?search=dominicana",
+      "name": "elDinero",
+      "hosts": ["eldinero.com.do"],
+      "kind": "wordpress"
+    }
+  ],
   "GY/culture": [
     {
       "url": "https://www.hgptv.com/wp-json/wp/v2/posts?search=music",
@@ -2004,6 +2073,12 @@ const sectionPublisherFeeds = {
   ],
   "NI/business": [
     {
+      "url": "https://www.diariobarricada.com/wp-json/wp/v2/posts?search=comercio",
+      "name": "Barricada",
+      "hosts": ["www.diariobarricada.com"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://www.laprensani.com/economia/feed",
       "name": "La Prensa Nicaragua",
       "hosts": ["www.laprensani.com"]
@@ -2017,6 +2092,17 @@ const sectionPublisherFeeds = {
   ],
   "NI/sports": [
     {
+      "url": "https://www.laprensani.com/deportes/feed",
+      "name": "La Prensa Nicaragua",
+      "hosts": ["www.laprensani.com"]
+    },
+    {
+      "url": "https://www.diariobarricada.com/wp-json/wp/v2/posts?search=Premier",
+      "name": "Barricada",
+      "hosts": ["www.diariobarricada.com"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://eldiarionica.com/wp-json/wp/v2/posts?search=Nicaragua",
       "name": "El Diario Nica",
       "hosts": ["eldiarionica.com"],
@@ -2024,6 +2110,16 @@ const sectionPublisherFeeds = {
     }
   ],
   "PA/culture": [
+    {
+      "url": "https://www.laestrella.com.pa/rss/vida-y-cultura.xml",
+      "name": "La Estrella de Panamá",
+      "hosts": ["www.laestrella.com.pa"]
+    },
+    {
+      "url": "https://www.prensa.com/arc/outboundfeeds/rss/category/vivir/?outputType=xml",
+      "name": "La Prensa Panamá",
+      "hosts": ["www.prensa.com"]
+    },
     {
       "url": "https://micultura.gob.pa/wp-json/wp/v2/posts?search=Panam%C3%A1",
       "name": "Ministerio de Cultura de Panamá",
@@ -2049,6 +2145,12 @@ const sectionPublisherFeeds = {
   ],
   "PY/business": [
     {
+      "url": "https://www.lanacion.com.py/arc/outboundfeeds/rss/category/negocios/?outputType=xml",
+      "name": "La Nación Paraguay",
+      "hosts": ["www.lanacion.com.py"],
+      "useCanonicalHttps": true
+    },
+    {
       "url": "https://rcc.com.py/wp-json/wp/v2/posts",
       "name": "RCC Paraguay",
       "hosts": ["rcc.com.py"],
@@ -2063,6 +2165,18 @@ const sectionPublisherFeeds = {
   ],
   "PY/world": [
     {
+      "url": "https://www.lanacion.com.py/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+      "name": "La Nación Paraguay",
+      "hosts": ["www.lanacion.com.py"],
+      "useCanonicalHttps": true
+    },
+    {
+      "url": "https://formosahoy.com/wp-json/wp/v2/posts?search=Paraguay",
+      "name": "Formosa Hoy",
+      "hosts": ["formosahoy.com"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://rcc.com.py/wp-json/wp/v2/posts?search=Paraguay",
       "name": "RCC Paraguay",
       "hosts": ["rcc.com.py"],
@@ -2070,6 +2184,12 @@ const sectionPublisherFeeds = {
     }
   ],
   "HN/culture": [
+    {
+      "url": "https://www.latribuna.hn/wp-json/wp/v2/posts?search=cultura",
+      "name": "La Tribuna Honduras",
+      "hosts": ["www.latribuna.hn"],
+      "kind": "wordpress"
+    },
     {
       "url": "https://criterio.hn/wp-json/wp/v2/posts?search=Honduras",
       "name": "Criterio.hn",
