@@ -32642,12 +32642,12 @@
       ]
     }
   },
-  "status": "attention_required",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-11-28T21:51:46.431Z",
+    "checkedAt": "2026-11-29T03:12:19.438Z",
     "workflows": {
       "feeds": {
-        "due": "2026-11-28T18:17:00.000Z",
+        "due": "2026-11-29T00:17:00.000Z",
         "state": "active",
         "active": [],
         "failed": 46184325396
@@ -32660,9 +32660,11 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": false,
-        "reason": "cooldown",
-        "due": "2026-11-28T18:17:00.000Z"
+        "dispatch": true,
+        "key": "feeds-failed-46184325396-1",
+        "kind": "feeds",
+        "due": "2026-11-29T00:17:00.000Z",
+        "reason": "failed_run"
       },
       "backend": {
         "dispatch": false,
@@ -32670,9 +32672,7 @@
         "due": "2026-11-28T10:43:00.000Z"
       }
     },
-    "problems": [
-      "Refresh Static Feeds remains failed; see run 46184325396."
-    ],
+    "problems": [],
     "publication": {
       "commit": "48e6c57f0bae0f6fdd0393cbc1b2206405dc99e3",
       "valid": true,
@@ -32707,7 +32707,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-11-28T21:51:46.431Z",
+  "checkedAt": "2026-11-29T03:12:19.438Z",
   "activeAlerts": [
     "721b65af67e0f94886f5b774a2b25c544a2acd457a47eaf373047b1951dfe806"
   ],
