@@ -1,14 +1,5 @@
 [
   {
-    "id": "5ce03f34-defa-f04c-03ea-4d294eb7c35a",
-    "title": "La Fsfb y el Gobierno de El Salvador firmaron un acuerdo para ampliar el acceso a la salud",
-    "snippet": "Politics coverage for El Salvador via LaRepublica.co on Google News. Curated from recent politics reporting.",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSXY5Mk9nRkJ5MGFVcm14bFRlOEFxcGJ5bF9OTUhHLWJCWDdNWjMyN0ZTM2NGanVpbm9OUWpqcDFoSFlLVVRSZ2JNbVJIUzBRUFpubnV3UWxPRHZSMWV5R2t0a3huNC1Za0FNX3pMMXd6V0pmejFpcWVJU1JZaEgwRkZ5U1lRZTJUdkxZUmEyRzlkeGdnOUFQZTRwMlJOT2NuazhXSEFIYzVaS2tzcjRPejZ2YjF4eGplT3N1a2liR1dlZ084NWoxaGxaMDlnR0HSAc8BQVVfeXFMUDhlODhlWGw3SGFqa2libC1uOXBjVUhMcWM1UE92eVFpTklvbDFlM3c2X1lxSk1DM3hFU1hNMklkemJWajN1V05TTFEyVld0Rl9pTHV3cjZPQmFrVmRzN0d0MFZuSnRDVW84UTZ0T0VTSzBzbmJJVEZ1Ym91UWlTVDZYVG9wTEw1SzZ3cDVXaFlIX0lqQ25sTExCRU1nMDFOWE83aE4tWk5HRHp4TFQ1d1dnckdabHFCZTdScUtnNGJBTG9MbGdPc0tNTlJfY3pz?oc=5",
-    "sourceName": "LaRepublica.co",
-    "sourceLogoURL": null,
-    "publishedAt": "2026-11-27T23:12:04.000Z"
-  },
-  {
     "id": "50323489-8f44-a80d-0dd0-5ea02d671378",
     "title": "Molotov vuelve a El Salvador, donde el Gobierno prohibió su concierto en 2003",
     "snippet": "Politics coverage for El Salvador via elsalvador.com on Google News. Curated from recent politics reporting.",
@@ -25,6 +16,15 @@
     "sourceName": "Infobae",
     "sourceLogoURL": null,
     "publishedAt": "2026-11-27T21:27:00.000Z"
+  },
+  {
+    "id": "f9f58abc-9d4d-4cb1-b33a-616981f864c2",
+    "title": "El Salvador recibe 3,800 de los 9,400 equipos para transmisión de escrutinio en elecciones 2027",
+    "snippet": "Politics coverage for El Salvador via Diario El Mundo on Google News. Curated from recent politics reporting.",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZWxpQnZNaUw0OGktNWNuWlRZOWdUOGdOVVpPSl9qWS1YN3pRMHJlamV6R0JocEtxNkF0ZGo3U1cwSWdFUDVMMXJfWUljTnhSRFpETllqZmhGOWItSkd0TlNhNzB0R1RGOU5GenByc0cxb3ZERnEyc2ZzNVVIeFF0SzZFUl8zdGpoZWQxN0tfOGd2cEhHSklYRFo1cVVTbUV1Sl9EMEtmLVRWTFRTeEFJUzFERkNIczJOclRpNXE5cHdaa0E1amcw0gHSAUFVX3lxTFBVMVE3X0lwYU9ZbTd3WHUxTEJUYjdKMVE3cFBsZHpOaC0xd3NxTkdOczJaQkU5amgzR1VVUVZaVU5kMEtnREZ4WV81aTY0SXp0NFhlUE5weDBoaXdOMXc1bzY3SHdodWRXZGUtcGVmcFJ5OHJpRmFEUTdWR0FPX3ZvSWprTEV4RndiZVJZRTNMQWtIZG05dExDalk1RFoyU3RKRkRRcG9xYWU0aGRUc1hkUFpKcXB1eVc0T0IwbzRVQzZBZDA4LWtKaWhXcHVxU3Rldw?oc=5",
+    "sourceName": "Diario El Mundo",
+    "sourceLogoURL": null,
+    "publishedAt": "2026-11-27T19:13:07.000Z"
   },
   {
     "id": "aded9bbb-f6fe-246d-87b4-95c9ecebb840",
@@ -52,15 +52,6 @@
     "sourceName": "Infobae",
     "sourceLogoURL": null,
     "publishedAt": "2026-11-26T03:43:58.000Z"
-  },
-  {
-    "id": "7ab1bcbb-b290-76df-06a8-de712349b88e",
-    "title": "Tropas salvadoreñas permanecerán en Haití hasta octubre de 2027, según gobierno haitiano",
-    "snippet": "Politics coverage for El Salvador via Diario El Mundo on Google News. Curated from recent politics reporting.",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSGhPWGlGbUNxMzdBZ1VNS1RQRURBUkd0U3dwVU5rWURKcUpzaHIzcEUyNEU4a3U1b3NGZnVqM0MyWTY1MFZtY21raXpvVFNDSjBlT0N3cXMyVmFwcEdpRlg0a1FFTkJFQ0U5WUdRQXJIRnlWUlJFZE9qV093NW45RGxLVUd0VEY3SjA5dW92WTZEZG1DRkpVMzZIWkVXT0tHUHl4aUpFLXdRcEpUYk9kZDFKRjB0ekE2cl9takFjUdIBygFBVV95cUxNSHhpUG01Vno1bFBYdW9ya053a1AyUVB2N29nb0xNTkdrcktSVFRpVTB0NXM4Ynk0a1JkeGgxZm1BekZfaWdXUVY3YjJjc2pHUm9wSnZQempzWHF0SkRDeC1INkdJRHZSQlo5aHplMFR0d1RMU1BPUmR2QmFXUy1vZGEzY2t2OEJTT290TzlWUTREMWlSTGkyYXlCVkY2VHdBaVUzblAtcmppQ2NueTlvZ3Y0RTBrVXIzLVh4eUo2X0o1TWRFZ1k0WXNB?oc=5",
-    "sourceName": "Diario El Mundo",
-    "sourceLogoURL": null,
-    "publishedAt": "2026-11-25T20:08:30.000Z"
   },
   {
     "id": "8c1161be-f2d4-ad29-6a1c-f1f4b687efd2",
@@ -106,5 +97,14 @@
     "sourceName": "Infobae",
     "sourceLogoURL": null,
     "publishedAt": "2026-11-25T00:01:00.000Z"
+  },
+  {
+    "id": "e426ae4a-52ad-94a8-9c44-8a9164c3788d",
+    "title": "Primer ministro de Haití responde a Amnistía Internacional por despliegue salvadoreño",
+    "snippet": "Politics coverage for El Salvador via elsalvador.com on Google News. Curated from recent politics reporting.",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdVdEc1hVSF9zeUVtWFpWV0Zwd0xqamNFdW9YZnA5Nm9uM2tnQjZGaUdBeHBDQ0M2bU1Ya0t5ZlBaOUdzTlJ1SURIZVpTYkYtMkNfZFhYaHBQQVNvNEdHTFNDUHlCNjBvTm9Cd1JMd0drbmRqUms3RTczdXJQOUpNUlY1Zzl0eHhVcm4tWnc0eGFkNUR2V2hJaWszMlc1X3ZfeXpXU2VJQQ?oc=5",
+    "sourceName": "elsalvador.com",
+    "sourceLogoURL": null,
+    "publishedAt": "2026-11-24T22:44:45.000Z"
   }
 ]
