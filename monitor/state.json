@@ -31924,6 +31924,160 @@
         "Failure annotations remain.",
         "A required job did not pass."
       ]
+    },
+    "46219302555:1": {
+      "id": 46219302555,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-11-29T03:12:37Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "48e6c57f0bae0f6fdd0393cbc1b2206405dc99e3",
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46219302555",
+      "verifiedAt": "2026-11-29T04:31:27.844Z",
+      "jobs": [
+        {
+          "name": "refresh",
+          "conclusion": "failure",
+          "stepMetadataCount": 12
+        }
+      ],
+      "completeLogSha256": "17ed2bd837e3468be726c034c05eeeeaf5b98cafdd948270ab3624fbc645afbc",
+      "completeLogLines": 2459,
+      "jobLogs": [
+        {
+          "id": 141210260470,
+          "name": "refresh",
+          "sha256": "17ed2bd837e3468be726c034c05eeeeaf5b98cafdd948270ab3624fbc645afbc",
+          "lines": 2459
+        }
+      ],
+      "maintenanceKey": "feeds-failed-46184325396-1",
+      "valid": false,
+      "issues": [
+        "Workflow failed; inspect its complete logs and annotations.",
+        "Failure annotations remain.",
+        "A required job did not pass."
+      ]
+    },
+    "46225073792:1": {
+      "id": 46225073792,
+      "attempt": 1,
+      "event": "push",
+      "createdAt": "2026-11-29T04:30:13Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "9db780e155433a16d799e42529095754df4e6e63",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46225073792",
+      "verifiedAt": "2026-11-29T04:31:27.844Z",
+      "jobs": [
+        {
+          "name": "check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "static-feeds",
+          "conclusion": "success",
+          "stepMetadataCount": 11
+        },
+        {
+          "name": "publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "308dd316cfd1a10d863bd7bd01d81999c746769056a26200c68769e4bf7258a9",
+      "completeLogLines": 4988,
+      "jobLogs": [
+        {
+          "id": 141228177781,
+          "name": "check",
+          "sha256": "1ef0ad3194a0cbeac4bf47958cadcd695c6fb69dfa234b5d7dcbf1fcb2fd850a",
+          "lines": 2557
+        },
+        {
+          "id": 141228267329,
+          "name": "static-feeds",
+          "sha256": "6b0ccbbdaf8ee23a173ecea99df31d04e5141ae513809fe8c91e9719115b43c1",
+          "lines": 2430
+        }
+      ],
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "check": 363,
+        "static-feeds": 347
+      },
+      "testEvidence": {
+        "check:10": {
+          "jobId": 141228177781,
+          "stepNumber": 10,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "1ef0ad3194a0cbeac4bf47958cadcd695c6fb69dfa234b5d7dcbf1fcb2fd850a",
+          "jobLogLines": 2557,
+          "command": "npm test",
+          "minimum": 161,
+          "summary": {
+            "tests": 363,
+            "pass": 363,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "static-feeds:7": {
+          "jobId": 141228267329,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "6b0ccbbdaf8ee23a173ecea99df31d04e5141ae513809fe8c91e9719115b43c1",
+          "jobLogLines": 2430,
+          "command": "npm test --workspace=@latam-digest/static-feeds",
+          "minimum": 145,
+          "summary": {
+            "tests": 347,
+            "pass": 347,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        "static-feeds:6": {
+          "jobId": 141228267329,
+          "stepNumber": 6,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "6b0ccbbdaf8ee23a173ecea99df31d04e5141ae513809fe8c91e9719115b43c1",
+          "jobLogLines": 2430,
+          "command": "npm run check --workspace=@latam-digest/static-feeds",
+          "isolation": true
+        }
+      },
+      "audits": {
+        "check": 0,
+        "static-feeds": 0
+      },
+      "auditEvidence": {
+        "check": {
+          "jobId": 141228177781,
+          "stepNumber": 11,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "1ef0ad3194a0cbeac4bf47958cadcd695c6fb69dfa234b5d7dcbf1fcb2fd850a",
+          "jobLogLines": 2557,
+          "command": "npm audit --omit=dev"
+        },
+        "static-feeds": {
+          "jobId": 141228267329,
+          "stepNumber": 8,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "6b0ccbbdaf8ee23a173ecea99df31d04e5141ae513809fe8c91e9719115b43c1",
+          "jobLogLines": 2430,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      }
     }
   },
   "receipts": {
@@ -32599,8 +32753,12 @@
       "due": "2026-11-29T00:17:00.000Z",
       "reason": "failed_run",
       "reservedAt": "2026-11-29T03:12:19.438Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 46219302555,
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46219302555"
     }
   },
   "alerts": {
@@ -32642,15 +32800,15 @@
       ]
     }
   },
-  "status": "recovery_pending",
+  "status": "attention_required",
   "latest": {
-    "checkedAt": "2026-11-29T03:12:19.438Z",
+    "checkedAt": "2026-11-29T04:31:27.844Z",
     "workflows": {
       "feeds": {
         "due": "2026-11-29T00:17:00.000Z",
         "state": "active",
         "active": [],
-        "failed": 46184325396
+        "failed": 46219302555
       },
       "backend": {
         "due": "2026-11-28T10:43:00.000Z",
@@ -32660,11 +32818,9 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
-        "key": "feeds-failed-46184325396-1",
-        "kind": "feeds",
-        "due": "2026-11-29T00:17:00.000Z",
-        "reason": "failed_run"
+        "dispatch": false,
+        "reason": "cooldown",
+        "due": "2026-11-29T00:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
@@ -32672,7 +32828,9 @@
         "due": "2026-11-28T10:43:00.000Z"
       }
     },
-    "problems": [],
+    "problems": [
+      "Refresh Static Feeds remains failed; see run 46219302555."
+    ],
     "publication": {
       "commit": "48e6c57f0bae0f6fdd0393cbc1b2206405dc99e3",
       "valid": true,
@@ -32707,7 +32865,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-11-29T03:12:19.438Z",
+  "checkedAt": "2026-11-29T04:31:27.844Z",
   "activeAlerts": [
     "721b65af67e0f94886f5b774a2b25c544a2acd457a47eaf373047b1951dfe806"
   ],
