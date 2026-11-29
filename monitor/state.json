@@ -32591,6 +32591,15 @@
       "attempt": 1,
       "conclusion": "failure",
       "url": "https://github.com/apovolotski/LatamDigest/actions/runs/46184325396"
+    },
+    "feeds-failed-46184325396-1": {
+      "dispatch": true,
+      "key": "feeds-failed-46184325396-1",
+      "kind": "feeds",
+      "due": "2026-11-29T00:17:00.000Z",
+      "reason": "failed_run",
+      "reservedAt": "2026-11-29T03:12:19.438Z",
+      "status": "reserved"
     }
   },
   "alerts": {
