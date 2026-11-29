@@ -34300,15 +34300,15 @@
   },
   "status": "healthy",
   "latest": {
-    "checkedAt": "2026-11-29T07:22:30.028Z",
+    "checkedAt": "2026-11-29T12:28:17.811Z",
     "workflows": {
       "feeds": {
-        "due": "2026-11-29T06:17:00.000Z",
+        "due": "2026-11-29T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-11-28T10:43:00.000Z",
+        "due": "2026-11-29T10:43:00.000Z",
         "state": "active",
         "active": []
       }
@@ -34317,12 +34317,12 @@
       "feeds": {
         "dispatch": false,
         "reason": "schedule_grace",
-        "due": "2026-11-29T06:17:00.000Z"
+        "due": "2026-11-29T12:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-11-28T10:43:00.000Z"
+        "reason": "cooldown",
+        "due": "2026-11-29T10:43:00.000Z"
       }
     },
     "problems": [],
@@ -34359,7 +34359,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-11-29T07:22:30.028Z",
+  "checkedAt": "2026-11-29T12:28:17.811Z",
   "activeAlerts": [],
   "repairs": [
     {
