@@ -34810,7 +34810,8 @@
       "due": "2026-11-30T18:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-11-30T23:42:24.499Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
