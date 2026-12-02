@@ -56,3 +56,22 @@ test("concurrent backend changes require fresh validation and cannot be overwrit
   assert.equal(f.git("--git-dir", f.remote, "rev-parse", "main"), head);
   assert.equal(f.git("--git-dir", f.remote, "show", "main:backend/source.js"), "new-owner-work");
 });
+
+test("a second validation of the same patch accepts the exact lockfile already published", async t => {
+  const f = await fixture(t);
+  assert.equal(f.publish().status, 0);
+  const head = f.git("--git-dir", f.remote, "rev-parse", "main");
+  const duplicate = f.publish();
+  assert.equal(duplicate.status, 0, duplicate.stderr);
+  assert.match(duplicate.stdout, /Verified security lockfile already matches main/);
+  assert.equal(f.git("--git-dir", f.remote, "rev-parse", "main"), head);
+});
+
+test("a concurrently published different lockfile still requires revalidation", async t => {
+  const f = await fixture(t);
+  await fs.writeFile(path.join(f.cwd, "backend/package-lock.json"), "another-lock\n");
+  f.git("-C", f.cwd, "commit", "-am", "Concurrent dependency update");
+  f.git("-C", f.cwd, "push", "origin", "main");
+  assert.notEqual(f.publish().status, 0);
+  assert.equal(f.git("--git-dir", f.remote, "show", "main:backend/package-lock.json"), "another-lock");
+});

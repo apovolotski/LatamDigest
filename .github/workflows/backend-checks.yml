@@ -1,4 +1,5 @@
 name: Backend Checks
+run-name: ${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) && 'Backend Security Preflight' || 'Backend Checks' }}
 
 on:
   workflow_dispatch:
@@ -7,6 +8,10 @@ on:
         description: Hosted monitor dispatch receipt
         type: string
         default: ""
+      security_preflight:
+        description: Scan main for compatible security updates and run both validation jobs if a patch is needed
+        type: boolean
+        default: false
       verify_maintenance:
         description: Exercise security repair with vulnerable lockfile metadata; no vulnerable package is installed or published
         type: boolean
@@ -18,18 +23,23 @@ on:
     paths: ["backend/**", ".github/workflows/backend-checks.yml"]
   schedule:
     - cron: "43 10 * * *"
+    # Scan ahead of the feed refresh and hourly controller, even when the daily check is delayed.
+    - cron: "2,32 * * * *"
 
 permissions:
   contents: read
 
 concurrency:
-  group: backend-checks-${{ github.event.pull_request.number || github.ref }}
+  group: backend-checks-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) && 'security' || 'regular' }}
   cancel-in-progress: false
 
 jobs:
   check:
+    if: ${{ !(github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) || (github.repository == 'apovolotski/LatamDigest' && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SECURITY_PREFLIGHT: ${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) }}
     outputs:
       has_updates: ${{ steps.maintenance.outputs.has-updates || 'false' }}
       lock_sha256: ${{ steps.maintenance.outputs.lock-sha256 }}
@@ -63,10 +73,15 @@ jobs:
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: npm run maintain:security
       - run: npm ci --ignore-scripts
+        if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - run: npm run check
+        if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - run: npm run check:watchdog && npm run test:watchdog
+        if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - run: npm test
+        if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - run: npm audit --omit=dev
+        if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - name: Preserve exact validated lockfile
         if: steps.maintenance.outputs.has-updates == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, Node 24
@@ -78,7 +93,7 @@ jobs:
 
   static-feeds:
     needs: check
-    if: always()
+    if: ${{ always() && (!(github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) || needs.check.outputs.has_updates == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -109,6 +124,9 @@ jobs:
     if: needs.check.result == 'success' && needs.static-feeds.result == 'success' && needs.check.outputs.has_updates == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
+    concurrency:
+      group: backend-security-publication
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

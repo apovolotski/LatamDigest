@@ -44,10 +44,18 @@ test("dispatch receipts do not change workflow names used by completion triggers
   assert.equal(receiptFromLogs('timestamp Maintenance receipt: probe-123-feeds\n'), 'probe-123-feeds');
   assert.equal(receiptFromLogs('normal scheduled run without a receipt'), undefined);
   assert.throws(() => receiptFromLogs('Maintenance receipt: one\nMaintenance receipt: two\n'), /Conflicting/);
-  for (const name of ['backend-checks.yml', 'refresh-static-feeds.yml']) {
-    const source = await fs.readFile(new URL('../../../.github/workflows/'+name, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /^run-name:/m);
+  for (const [file, name] of [["backend-checks", "Backend Checks"], ["refresh-static-feeds", "Refresh Static Feeds"]]) {
+    const source = await fs.readFile(new URL(`../../../.github/workflows/${file}.yml`, import.meta.url), "utf8");
+    assert.ok(source.startsWith(`name: ${name}\n`));
     assert.match(source, /Record hosted monitor receipt/);
+    const title = source.match(/^run-name: (.+)$/m)?.[1];
+    if (file === "backend-checks") {
+      assert.ok(title.includes("&& 'Backend Security Preflight' || 'Backend Checks'"));
+      assert.doesNotMatch(title, /maintenance_key|pull_request|head_commit/);
+      assert.match(source, /cron: "2,32 \* \* \* \*"/);
+    } else {
+      assert.equal(title, undefined);
+    }
   }
 });
 
@@ -337,4 +345,22 @@ test("health counts a permitted unavailable feed separately and rejects a forged
   fixture.health.unavailableFeeds = 1;
   country.id = "PR";
   assert.equal(validateHealth(fixture).valid, false);
+});
+
+test("backend run discovery retains the full date window and excludes only trusted preflight events from daily CI", async () => {
+  const repository = "apovolotski/LatamDigest";
+  const api = new GitHub({ repository, token: "test-only" });
+  const scheduled = { ...success("2026-10-28T10:43:00Z"), id: 41 };
+  const push = { ...scheduled, id: 42, event: "push", display_title: "Backend Security Preflight" };
+  const probe = { ...scheduled, id: 43, display_title: "Backend Security Preflight" };
+  const manualProbe = { ...probe, id: 44, event: "workflow_dispatch", status: "in_progress" };
+  const requests = [];
+  api.pages = async endpoint => {
+    const range = new URL(endpoint, "https://example.test").searchParams.get("created");
+    requests.push(range);
+    return range.startsWith(">=") ? [manualProbe, probe, scheduled] : [scheduled, push];
+  };
+  assert.deepEqual((await api.runs("backend")).map(run => run.id), [41, 42]);
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].slice(2), requests[1].split("..")[1]);
 });

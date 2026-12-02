@@ -22,7 +22,16 @@ for attempt in 1 2 3; do
   git fetch --quiet origin main
   # Feed publications may advance main while validation runs. Changes to tested
   # backend code, manifests or the workflow require a fresh validation instead.
-  if ! git diff --quiet "$SOURCE_REVISION" origin/main -- backend .github/workflows/backend-checks.yml; then
+  if ! git diff --quiet "$SOURCE_REVISION" origin/main -- backend .github/workflows/backend-checks.yml \
+      ':(exclude)backend/package-lock.json'; then
+    echo 'Backend changed after validation; refusing to publish an untested security update.' >&2
+    exit 1
+  fi
+  if cmp -s "$LOCK_FILE" <(git show origin/main:backend/package-lock.json); then
+    echo 'Verified security lockfile already matches main; nothing to publish.'
+    exit 0
+  fi
+  if ! git diff --quiet "$SOURCE_REVISION" origin/main -- backend/package-lock.json; then
     echo 'Backend changed after validation; refusing to publish an untested security update.' >&2
     exit 1
   fi

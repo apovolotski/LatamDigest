@@ -92,9 +92,23 @@ export class GitHub {
   }
   async runs(kind) {
     // Thirty days bounds work on recovery after an extended service interruption.
-    const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
-    return (await this.pages(`actions/workflows/${WORKFLOWS[kind].file}/runs?branch=main&created=${encodeURIComponent(`>=${since}`)}`, "workflow_runs"))
-      .filter(run => mainRun(run, this.repository));
+    const now = Date.now();
+    const day = 86_400_000;
+    const since = new Date(now - 30 * day).toISOString().slice(0, 10);
+    const list = created => this.pages(
+      `actions/workflows/${WORKFLOWS[kind].file}/runs?branch=main&created=${encodeURIComponent(created)}`, "workflow_runs");
+    if (kind !== "backend") return (await list(`>=${since}`)).filter(run => mainRun(run, this.repository));
+
+    // The extra security scans can exceed GitHub's 1,000-run search cap in
+    // 30 days. Keep the full review window without counting scans as daily CI.
+    const midpoint = new Date(now - 15 * day).toISOString().slice(0, 10) + "T00:00:00Z";
+    const [recent, earlier] = await Promise.all([list(`>=${midpoint}`), list(`${since}T00:00:00Z..${midpoint}`)]);
+    const runs = new Map();
+    for (const run of [...recent, ...earlier]) {
+      const preflight = ["schedule", "workflow_dispatch"].includes(run.event) && run.display_title === "Backend Security Preflight";
+      if (!preflight && mainRun(run, this.repository) && !runs.has(run.id)) runs.set(run.id, run);
+    }
+    return [...runs.values()].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   }
   async runLogs(run, jobs) {
     if (![run.id, run.run_attempt].every(id => Number.isSafeInteger(id) && id > 0)) throw new Error("Invalid run log identity.");
@@ -132,12 +146,15 @@ export async function readJobLogArchive(archive, jobs) {
 // with bash -e and no continue-on-error. A source change must be reviewed and
 // this contract regression updated before it can use the metadata fallback.
 const blockingWorkflows = {
-  backend: "28408fbf6dbaf28c6392cc18701ffe8405d5becf8908777c185a5cb09cc44003",
-  feeds: "da3d2de6b1dcaba07902a7e3654a1fc28bff65ed7cb5702887d582b383fd0e44"
+  backend: new Set([
+    "28408fbf6dbaf28c6392cc18701ffe8405d5becf8908777c185a5cb09cc44003",
+    "a99edb61a3a2845cf4ce6ed508e466fcc5546b73bfe39251e8a9aa13197ff889"
+  ]),
+  feeds: new Set(["da3d2de6b1dcaba07902a7e3654a1fc28bff65ed7cb5702887d582b383fd0e44"])
 };
 export function workflowContract(kind, source) {
   const sha256 = typeof source === "string" ? hash(source) : undefined;
-  return sha256 && sha256 === blockingWorkflows[kind] ? { kind, sha256 } : undefined;
+  return sha256 && blockingWorkflows[kind]?.has(sha256) ? { kind, sha256 } : undefined;
 }
 
 export function commandEvidence(jobs, jobLogs, spec, contract) {
@@ -160,7 +177,7 @@ export function commandEvidence(jobs, jobLogs, spec, contract) {
     if (steps.length !== 1 || steps[0].conclusion !== "success") return;
     source = "github-step-and-original-log"; stepNumber = steps[0].number;
   } else {
-    if (!contract || contract.sha256 !== blockingWorkflows[contract.kind] ||
+    if (!contract || !blockingWorkflows[contract.kind]?.has(contract.sha256) ||
         !block.slice(0, headerEnd).includes("shell: /usr/bin/bash -e {0}")) return;
     source = "original-log-and-reviewed-blocking-workflow";
   }
