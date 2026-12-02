@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { inspectRun, inspectAudits, needsInspection, recordInspection, readJobLogArchive, INSPECTION_VERSION, GitHub } from "../../scripts/hosted-watchdog.mjs";
 
 const fixture = JSON.parse(await fs.readFile(new URL("../fixtures/watchdog-audit-job-logs.json", import.meta.url)));
@@ -119,4 +122,21 @@ test("canonical run archives map original job files regardless of their numeric 
 test("missing archive job files cannot borrow another job's successful log", async () => {
   const jobs = structuredClone(fixture.jobs); jobs.find(job => job.name === "check").name = "missing";
   await assert.rejects(readJobLogArchive(Buffer.from(fixture.archiveBase64, "base64"), jobs), /missing or ambiguous evidence/);
+});
+
+test("reusable repair jobs are read by their exact escaped run-archive name", async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "latam-reusable-logs-"));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const name = "3_security-repair _ check.txt";
+  const output = "Dependency audit clean; no update needed.\n";
+  await fs.writeFile(path.join(directory, name), output);
+  execFileSync("zip", ["-q", "run.zip", name], { cwd: directory });
+  const archive = await fs.readFile(path.join(directory, "run.zip"));
+  assert.deepEqual(await readJobLogArchive(archive, [
+    { id: 3, name: "security-repair / check", conclusion: "success" },
+    { id: 4, name: "security-repair / static-feeds", conclusion: "skipped" }
+  ]), { 3: output });
+  await assert.rejects(readJobLogArchive(archive, [
+    { id: 4, name: "security-repair / static-feeds", conclusion: "success" }
+  ]), /missing or ambiguous evidence/);
 });

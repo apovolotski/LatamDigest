@@ -120,14 +120,7 @@ export class GitHub {
     // per-job files instead of the human-facing UNKNOWN STEP display labels.
     const endpoint = `repos/${this.repository}/actions/runs/${run.id}/attempts/${run.run_attempt}/logs`;
     const archive = runCommand("gh", ["api", endpoint], { encoding: null });
-    const logs = await readJobLogArchive(archive, jobs.filter(job => !inlineRepairJob(job.name)));
-    for (const job of jobs.filter(job => inlineRepairJob(job.name) && job.conclusion !== "skipped")) {
-      if (!Number.isSafeInteger(job.id) || job.id <= 0) throw new Error("Invalid repair job identity.");
-      // Reusable workflow job names contain a slash. Retrieve the complete
-      // original job by ID rather than guessing how its archive path is escaped.
-      logs[job.id] = runCommand("gh", ["api", `repos/${this.repository}/actions/jobs/${job.id}/logs`]);
-    }
-    return logs;
+    return readJobLogArchive(archive, jobs);
   }
   workflowSource(kind, run) {
     if (!WORKFLOWS[kind] || !/^[a-f0-9]{40}$/.test(run.head_sha)) throw new Error("Invalid workflow source identity.");
@@ -143,7 +136,9 @@ export async function readJobLogArchive(archive, jobs) {
     const entries = runCommand("unzip", ["-Z1", file]).split(/\r?\n/);
     const logs = {};
     for (const job of jobs.filter(job => job.conclusion !== "skipped")) {
-      const suffix = `_${job.name}.txt`;
+      // GitHub escapes the slash in reusable workflow job names in its run archive.
+      const archiveName = inlineRepairJob(job.name) ? job.name.replace(" / ", " _ ") : job.name;
+      const suffix = `_${archiveName}.txt`;
       const matching = entries.filter(entry => /^\d+_[A-Za-z0-9_. -]+\.txt$/.test(entry) && entry.endsWith(suffix));
       if (matching.length !== 1) throw new Error(`Original log archive has missing or ambiguous evidence for job ${job.id}.`);
       // Never extract archive paths onto disk; only read the selected stdout file.
