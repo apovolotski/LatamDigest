@@ -36033,7 +36033,8 @@
       "due": "2026-12-02T18:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-02T21:58:29.126Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
