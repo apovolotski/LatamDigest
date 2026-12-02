@@ -18,13 +18,32 @@ permissions:
   contents: write
 
 jobs:
+  security-repair:
+    if: github.repository == 'apovolotski/LatamDigest' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/backend-checks.yml
+    with:
+      consumer_preflight: true
+
   refresh:
+    needs: security-repair
     runs-on: ubuntu-latest
 
     timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.security-repair.outputs.repaired_source || github.sha }}
+          fetch-depth: 0
+
+      - name: Verify feed source revision
+        env:
+          FEED_LOCK_SHA256: ${{ needs.security-repair.outputs.lock_sha256 }}
+        run: |
+          git switch -C main
+          node backend/scripts/verify-feed-source.mjs
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -67,4 +86,4 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh static feeds"
-          git push
+          git push origin HEAD:main

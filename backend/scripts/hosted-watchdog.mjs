@@ -9,12 +9,16 @@ import { WORKFLOWS, mainRun, recoveryDecision, recordScheduled, validateHealth,
   reconcileReceiptRuns, supersedeRecoveredReceipts, unconfirmedReceipt } from "../src/watchdogPolicy.js";
 
 import { isUnavailableFeed } from "../src/feedFreshness.js";
+import { verifyFeedSource } from "./verify-feed-source.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const stateBranch = "latam-monitor-state";
 const statePath = "monitor/state.json";
 const hash = data => createHash("sha256").update(data).digest("hex");
 const iso = now => new Date(now).toISOString();
+const repairJobNames = ["check", "static-feeds", "publish-security-update"];
+const inlineRepairJob = name => repairJobNames.some(job => name === `security-repair / ${job}`);
+
 export const INSPECTION_VERSION = 6;
 export const needsInspection = previous => !previous ||
   ((previous.inspectionVersion ?? 1) < INSPECTION_VERSION &&
@@ -116,7 +120,14 @@ export class GitHub {
     // per-job files instead of the human-facing UNKNOWN STEP display labels.
     const endpoint = `repos/${this.repository}/actions/runs/${run.id}/attempts/${run.run_attempt}/logs`;
     const archive = runCommand("gh", ["api", endpoint], { encoding: null });
-    return readJobLogArchive(archive, jobs);
+    const logs = await readJobLogArchive(archive, jobs.filter(job => !inlineRepairJob(job.name)));
+    for (const job of jobs.filter(job => inlineRepairJob(job.name) && job.conclusion !== "skipped")) {
+      if (!Number.isSafeInteger(job.id) || job.id <= 0) throw new Error("Invalid repair job identity.");
+      // Reusable workflow job names contain a slash. Retrieve the complete
+      // original job by ID rather than guessing how its archive path is escaped.
+      logs[job.id] = runCommand("gh", ["api", `repos/${this.repository}/actions/jobs/${job.id}/logs`]);
+    }
+    return logs;
   }
   workflowSource(kind, run) {
     if (!WORKFLOWS[kind] || !/^[a-f0-9]{40}$/.test(run.head_sha)) throw new Error("Invalid workflow source identity.");
@@ -145,12 +156,14 @@ export async function readJobLogArchive(archive, jobs) {
 // Reviewed source contracts: these exact workflows run the required commands
 // with bash -e and no continue-on-error. A source change must be reviewed and
 // this contract regression updated before it can use the metadata fallback.
+const inlineFeedContract = "f9fc7695e9024b6699224163e1612cf29a27004dcc5fc756c821be3786204639";
 const blockingWorkflows = {
   backend: new Set([
     "28408fbf6dbaf28c6392cc18701ffe8405d5becf8908777c185a5cb09cc44003",
-    "a99edb61a3a2845cf4ce6ed508e466fcc5546b73bfe39251e8a9aa13197ff889"
+    "a99edb61a3a2845cf4ce6ed508e466fcc5546b73bfe39251e8a9aa13197ff889",
+    "c9334a4fc5df7141ee3b80b8772ab64a22f37a900affe7b4d14a873639990a2c"
   ]),
-  feeds: new Set(["da3d2de6b1dcaba07902a7e3654a1fc28bff65ed7cb5702887d582b383fd0e44"])
+  feeds: new Set(["da3d2de6b1dcaba07902a7e3654a1fc28bff65ed7cb5702887d582b383fd0e44", inlineFeedContract])
 };
 export function workflowContract(kind, source) {
   const sha256 = typeof source === "string" ? hash(source) : undefined;
@@ -412,7 +425,12 @@ export async function inspectRun(api, kind, run, now) {
   for (const job of jobs) annotations.push(...await api.pages(`check-runs/${job.id}/annotations`));
   const jobLogs = await api.runLogs(run, jobs);
   const metadataMissing = jobs.filter(job => job.conclusion === "success" && job.steps?.length === 0).map(job => job.name);
-  const contract = metadataMissing.length ? workflowContract(kind, await api.workflowSource?.(kind, run)) : undefined;
+  const contract = kind === "feeds" || metadataMissing.length
+    ? workflowContract(kind, await api.workflowSource?.(kind, run)) : undefined;
+  const hasInlineRepair = kind === "feeds" && contract?.sha256 === inlineFeedContract;
+  const repairJobs = hasInlineRepair ? jobs.filter(job => inlineRepairJob(job.name))
+    .map(job => ({ ...job, name: job.name.substring("security-repair / ".length) })) : [];
+  const repairPublisher = repairJobs.find(job => job.name === "publish-security-update");
   const logs = [...jobs].sort((a, b) => a.id - b.id).map(job => jobLogs[job.id] ?? "").join("\n");
   const result = { id: run.id, attempt: run.run_attempt, event: run.event, createdAt: run.created_at,
     inspectionVersion: INSPECTION_VERSION, completeLogFormat: "github-run-archive-v1",
@@ -426,7 +444,9 @@ export async function inspectRun(api, kind, run, now) {
     valid: false, issues: [] };
   if (run.conclusion !== "success") result.issues.push("Workflow failed; inspect its complete logs and annotations.");
   if (annotations.some(item => item.annotation_level === "failure")) result.issues.push("Failure annotations remain.");
-  if (jobs.some(job => job.conclusion !== "success" && !(job.name === "publish-security-update" && job.conclusion === "skipped"))) {
+  const optionalJobs = kind === "backend" ? ["publish-security-update"] : hasInlineRepair
+    ? ["security-repair / static-feeds", "security-repair / publish-security-update"] : [];
+  if (jobs.some(job => job.conclusion !== "success" && !(job.conclusion === "skipped" && optionalJobs.includes(job.name)))) {
     result.issues.push("A required job did not pass.");
   }
   if (run.conclusion === "success") {
@@ -439,10 +459,53 @@ export async function inspectRun(api, kind, run, now) {
     result.auditEvidence = audit.evidence;
     result.issues.push(...audit.issues);
     if (kind === "feeds") {
-      const match = /\[main ([a-f0-9]+)\] Refresh static feeds/.exec(logs);
+      const refreshLogs = jobLogs[jobs.find(job => job.name === "refresh")?.id] ?? "";
+      const match = /\[main ([a-f0-9]+)\] Refresh static feeds/.exec(refreshLogs);
       if (!match) throw new Error("Successful refresh lacks an exact publication commit.");
       const commit = runCommand("git", ["rev-parse", match[1]]).trim();
-      if (runCommand("git", ["rev-parse", `${commit}^`]).trim() !== run.head_sha) throw new Error("Publication/source mismatch.");
+      let productionSource = run.head_sha;
+      if (hasInlineRepair) {
+        const sourceProof = commandEvidence(jobs, jobLogs, { job: "refresh", step: "Verify feed source revision",
+          commands: ["git switch -C main", "node backend/scripts/verify-feed-source.mjs"] }, contract);
+        const evidence = sourceProof?.output.map(line =>
+          /^Feed source revision: ([a-f0-9]{40}) \(lock SHA-256: ([a-f0-9]{64})\)$/.exec(line)).filter(Boolean) ?? [];
+        const status = repairPublisher?.conclusion;
+        if (evidence.length !== 1 ||
+            !repairJobNames.every(name => repairJobs.filter(job => job.name === name).length === 1) ||
+            repairJobs.find(job => job.name === "check")?.conclusion !== "success" ||
+            !["success", "skipped"].includes(status) ||
+            repairJobs.find(job => job.name === "static-feeds")?.conclusion !== status) {
+          result.issues.push("Missing audited dependency preflight or unambiguous feed source evidence.");
+          return result;
+        }
+        const [, source, lockSha256] = evidence[0];
+        try {
+          verifyFeedSource({ trigger: run.head_sha, source, lockSha256 },
+            (...args) => runCommand("git", args, { encoding: null }));
+        } catch {
+          result.issues.push("Feed source differs from the triggering revision or its audited lockfile.");
+          return result;
+        }
+        if (status === "success") {
+          const repairContract = workflowContract("backend", await api.workflowSource?.("backend", run));
+          const repairTests = inspectTests("backend", repairJobs, jobLogs, repairContract);
+          const repairAudits = inspectAudits("backend", repairJobs, jobLogs, repairContract);
+          const publishLog = jobLogs[repairPublisher.id] ?? "";
+          if (!repairContract || repairTests.issues.length || repairAudits.issues.length ||
+              /LOCK_SHA256:\s*([a-f0-9]{64})/.exec(publishLog)?.[1] !== lockSha256 ||
+              !/Published the exact security lockfile validated by both jobs|Verified security lockfile already matches main/.test(publishLog)) {
+            result.issues.push("Both tests, audits and matching dependency publication evidence are required.");
+            return result;
+          }
+          result.securityLockSha256 = lockSha256;
+        } else if (source !== run.head_sha) {
+          result.issues.push("A changed feed source requires a successfully published dependency repair.");
+          return result;
+        }
+        productionSource = source;
+        result.productionSource = source;
+      }
+      if (runCommand("git", ["rev-parse", `${commit}^`]).trim() !== productionSource) throw new Error("Publication/source mismatch.");
       const publication = await inspectPublication(commit, now, { publicationTime: true });
       try {
         result.publication = { commit, health: publication.health, report: publication.report, horizon: publication.horizon };
@@ -459,7 +522,7 @@ export async function inspectRun(api, kind, run, now) {
         if (!(Date.parse(publication.health.checkedAt) >= start && Date.parse(publication.health.checkedAt) <= end)) {
           result.issues.push("Health timestamp falls outside production generation.");
         }
-        const before = decodeJSON(runCommand("git", ["show", `${run.head_sha}:docs/api/manifest.json`]), "source manifest");
+        const before = decodeJSON(runCommand("git", ["show", `${productionSource}:docs/api/manifest.json`]), "source manifest");
         if (publication.health.mode === "cached") {
           if (publication.manifest.generatedAt !== before.generatedAt) result.issues.push("Cached publication time was renewed.");
         } else if (Date.parse(publication.manifest.generatedAt) < start || Date.parse(publication.manifest.generatedAt) > end) {
@@ -473,7 +536,7 @@ export async function inspectRun(api, kind, run, now) {
                 result.issues.push("Cached feed timestamp was renewed.");
               }
               const relative = `docs/api/countries/${country.id}/${["top", "latest"].includes(key) ? "" : "category/"}${key}.json`;
-              const oldArticles = decodeJSON(runCommand("git", ["show", `${run.head_sha}:${relative}`]), "source cached feed");
+              const oldArticles = decodeJSON(runCommand("git", ["show", `${productionSource}:${relative}`]), "source cached feed");
               const articles = decodeJSON(await fs.readFile(path.join(publication.directory, relative)), "retained cached feed");
               if (articles.some(article => !oldArticles.some(old => old.id === article.id && old.url === article.url && old.publishedAt === article.publishedAt))) {
                 result.issues.push("Cached article identity or original date was changed.");

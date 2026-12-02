@@ -18,6 +18,12 @@ PY
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
+record_source() {
+  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    printf 'source=%s\n' "$(git rev-parse "$1")" >> "$GITHUB_OUTPUT"
+  fi
+}
+
 for attempt in 1 2 3; do
   git fetch --quiet origin main
   # Feed publications may advance main while validation runs. Changes to tested
@@ -28,6 +34,7 @@ for attempt in 1 2 3; do
     exit 1
   fi
   if cmp -s "$LOCK_FILE" <(git show origin/main:backend/package-lock.json); then
+    record_source origin/main
     echo 'Verified security lockfile already matches main; nothing to publish.'
     exit 0
   fi
@@ -39,11 +46,13 @@ for attempt in 1 2 3; do
   cp "$LOCK_FILE" backend/package-lock.json
   git add backend/package-lock.json
   if git diff --cached --quiet; then
+    record_source origin/main
     echo 'Verified security lockfile already matches main; nothing to publish.'
     exit 0
   fi
   git commit --quiet -m 'Apply verified compatible dependency security updates'
   if git push --quiet origin HEAD:main; then
+    record_source HEAD
     echo 'Published the exact security lockfile validated by both jobs.'
     exit 0
   fi

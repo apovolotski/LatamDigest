@@ -133,7 +133,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       // Leave partial evidence without surfacing upstream response data.
       failure = error?.name === 'TimeoutError' ? 'deadline' : 'scan_failed';
     }
-    const report = hostedPublisherReport(scan, process.env.GITHUB_SHA, failure);
+    const report = hostedPublisherReport(scan, process.env.LATAM_AUDIT_SOURCE ?? process.env.GITHUB_SHA, failure);
     await fs.mkdir(path.dirname(output), {recursive: true});
     await fs.writeFile(output, JSON.stringify(report, null, 2) + '\n');
     if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, hostedPublisherSummary(report));

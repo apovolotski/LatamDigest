@@ -2,6 +2,18 @@ name: Backend Checks
 run-name: ${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) && 'Backend Security Preflight' || 'Backend Checks' }}
 
 on:
+  workflow_call:
+    inputs:
+      consumer_preflight:
+        type: boolean
+        required: true
+    outputs:
+      repaired_source:
+        description: Main revision containing the validated lockfile, when a repair was needed
+        value: ${{ jobs.publish-security-update.outputs.source }}
+      lock_sha256:
+        description: SHA-256 of the lockfile checked by the security preflight
+        value: ${{ jobs.check.outputs.lock_sha256 }}
   workflow_dispatch:
     inputs:
       maintenance_key:
@@ -30,19 +42,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: backend-checks-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) && 'security' || 'regular' }}
+  group: ${{ inputs.consumer_preflight && format('backend-inline-security-{0}', github.run_id) || format('backend-checks-{0}-{1}', github.event.pull_request.number || github.ref, (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) && 'security' || 'regular') }}
   cancel-in-progress: false
 
 jobs:
   check:
-    if: ${{ !(github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) || (github.repository == 'apovolotski/LatamDigest' && github.ref == 'refs/heads/main') }}
+    if: ${{ !(inputs.consumer_preflight || (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight))) || (github.repository == 'apovolotski/LatamDigest' && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SECURITY_PREFLIGHT: ${{ (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) }}
+      SECURITY_PREFLIGHT: ${{ (inputs.consumer_preflight || (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight))) }}
     outputs:
       has_updates: ${{ steps.maintenance.outputs.has-updates || 'false' }}
       lock_sha256: ${{ steps.maintenance.outputs.lock-sha256 }}
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
     defaults:
       run:
         working-directory: backend
@@ -56,6 +69,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Record hosted monitor receipt
+        if: ${{ !inputs.consumer_preflight }}
         env:
           MAINTENANCE_KEY: ${{ inputs.maintenance_key }}
         run: node -e 'const k=process.env.MAINTENANCE_KEY;if(/^[A-Za-z0-9-]{1,120}$/.test(k))console.log("Maintenance receipt:",k)'
@@ -70,7 +84,7 @@ jobs:
           EOF
       - name: Prepare compatible security repairs
         id: maintenance
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (inputs.consumer_preflight || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: npm run maintain:security
       - run: npm ci --ignore-scripts
         if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
@@ -83,17 +97,18 @@ jobs:
       - run: npm audit --omit=dev
         if: ${{ env.SECURITY_PREFLIGHT != 'true' || steps.maintenance.outputs.has-updates == 'true' }}
       - name: Preserve exact validated lockfile
+        id: artifact
         if: steps.maintenance.outputs.has-updates == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, Node 24
         with:
-          name: security-lock-${{ github.run_id }}
+          name: security-lock-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/package-lock.json
           if-no-files-found: error
           retention-days: 1
 
   static-feeds:
     needs: check
-    if: ${{ always() && (!(github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight)) || needs.check.outputs.has_updates == 'true') }}
+    if: ${{ always() && (!(inputs.consumer_preflight || (github.event.schedule == '2,32 * * * *' || (github.event_name == 'workflow_dispatch' && inputs.security_preflight))) || needs.check.outputs.has_updates == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -107,7 +122,8 @@ jobs:
         if: needs.check.result == 'success' && needs.check.outputs.has_updates == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, Node 24
         with:
-          name: security-lock-${{ github.run_id }}
+          artifact-ids: ${{ needs.check.outputs.artifact_id }}
+          merge-multiple: true
           path: backend
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -121,12 +137,11 @@ jobs:
 
   publish-security-update:
     needs: [check, static-feeds]
-    if: needs.check.result == 'success' && needs.static-feeds.result == 'success' && needs.check.outputs.has_updates == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: needs.check.result == 'success' && needs.static-feeds.result == 'success' && needs.check.outputs.has_updates == 'true' && github.ref == 'refs/heads/main' && (inputs.consumer_preflight || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
-    concurrency:
-      group: backend-security-publication
-      cancel-in-progress: false
+    outputs:
+      source: ${{ steps.published.outputs.source }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -135,9 +150,11 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, Node 24
         with:
-          name: security-lock-${{ github.run_id }}
+          artifact-ids: ${{ needs.check.outputs.artifact_id }}
+          merge-multiple: true
           path: ${{ runner.temp }}/security-lock
       - name: Publish only the tested lockfile
+        id: published
         env:
           SOURCE_REVISION: ${{ github.sha }}
           LOCK_SHA256: ${{ needs.check.outputs.lock_sha256 }}

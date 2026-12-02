@@ -4,8 +4,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { verifyFeedSource } from "../../scripts/verify-feed-source.mjs";
 
 const script = fileURLToPath(new URL("../../scripts/publish-security-lock.sh", import.meta.url));
 async function fixture(t) {
@@ -26,10 +27,11 @@ async function fixture(t) {
   const source = git("-C", cwd, "rev-parse", "HEAD"), lockFile = path.join(root, "candidate.json");
   await fs.writeFile(lockFile, "validated-lock\n");
   const hash = createHash("sha256").update("validated-lock\n").digest("hex");
+  const output = path.join(root, "workflow-output");
   const publish = overrides => spawnSync("bash", [script], { cwd, encoding: "utf8", env: {
-    ...process.env, SOURCE_REVISION: source, LOCK_FILE: lockFile, LOCK_SHA256: hash, ...overrides
+    ...process.env, SOURCE_REVISION: source, LOCK_FILE: lockFile, LOCK_SHA256: hash, GITHUB_OUTPUT: output, ...overrides
   } });
-  return { cwd, remote, git, source, publish, lockFile };
+  return { cwd, remote, git, source, publish, lockFile, hash, output };
 }
 
 test("verified security publishing preserves concurrent feed-only commits", async t => {
@@ -40,6 +42,8 @@ test("verified security publishing preserves concurrent feed-only commits", asyn
   assert.equal(f.git("--git-dir", f.remote, "show", "main:backend/package-lock.json"), "validated-lock");
   assert.equal(f.git("--git-dir", f.remote, "show", "main:docs/feed.json"), "latest-feed");
   assert.equal(f.git("--git-dir", f.remote, "diff-tree", "--no-commit-id", "--name-only", "-r", "main"), "backend/package-lock.json");
+  const revision = f.git("--git-dir", f.remote, "rev-parse", "main");
+  assert.equal(await fs.readFile(f.output, "utf8"), `source=${revision}\n`);
 });
 
 test("artifact tampering is rejected without changing main", async t => {
@@ -74,4 +78,24 @@ test("a concurrently published different lockfile still requires revalidation", 
   f.git("-C", f.cwd, "push", "origin", "main");
   assert.notEqual(f.publish().status, 0);
   assert.equal(f.git("--git-dir", f.remote, "show", "main:backend/package-lock.json"), "another-lock");
+});
+
+test("feed provenance binds the published candidate and preserves any intervening feed-only writes", async t => {
+  const f = await fixture(t);
+  const git = (...args) => execFileSync("git", ["-C", f.cwd, ...args]);
+  const feedDir = path.join(f.cwd,"docs/api");
+  await fs.mkdir(feedDir, { recursive: true });
+  await fs.writeFile(path.join(feedDir,"manifest.json"), "fresh-publication\n");
+  f.git("-C", f.cwd, "add", "docs/api");
+  f.git("-C", f.cwd, "commit", "-m", "Concurrent feed publication");
+  f.git("-C", f.cwd, "push", "origin", "main");
+  assert.equal(f.publish().status, 0);
+  const source = f.git("--git-dir", f.remote, "rev-parse", "main");
+  const proof = { trigger: f.source, source, lockSha256: f.hash };
+  assert.doesNotThrow(() => verifyFeedSource(proof, git));
+  assert.throws(() => verifyFeedSource({ ...proof, lockSha256: "a".repeat(64) }, git), /does not contain the validated lockfile/);
+  await fs.writeFile(path.join(f.cwd,"backend/source.js"), "unexpected\n");
+  f.git("-C", f.cwd, "commit", "-am", "Unexpected source change");
+  const changed = f.git("-C", f.cwd, "rev-parse", "HEAD");
+  assert.throws(() => verifyFeedSource({ ...proof, source: changed }, git), /Only the validated lockfile/);
 });
