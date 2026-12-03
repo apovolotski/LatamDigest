@@ -36252,7 +36252,8 @@
       "due": "2026-12-02T10:43:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-03T07:10:40.605Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
