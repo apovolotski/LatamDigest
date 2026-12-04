@@ -36892,9 +36892,9 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-04T19:29:01.404Z",
+    "checkedAt": "2026-12-04T19:53:01.426Z",
     "workflows": {
       "feeds": {
         "due": "2026-12-04T18:17:00.000Z",
@@ -36909,9 +36909,11 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": false,
-        "reason": "schedule_grace",
-        "due": "2026-12-04T18:17:00.000Z"
+        "dispatch": true,
+        "key": "feeds-20261204181700000",
+        "kind": "feeds",
+        "due": "2026-12-04T18:17:00.000Z",
+        "reason": "late_schedule"
       },
       "backend": {
         "dispatch": false,
@@ -36951,7 +36953,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-04T19:29:01.404Z",
+  "checkedAt": "2026-12-04T19:53:01.426Z",
   "activeAlerts": [],
   "repairs": [
     {
