@@ -37668,15 +37668,15 @@
   },
   "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-06T07:31:32.937Z",
+    "checkedAt": "2026-12-06T12:31:01.822Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-06T06:17:00.000Z",
+        "due": "2026-12-06T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-12-05T10:43:00.000Z",
+        "due": "2026-12-06T10:43:00.000Z",
         "state": "active",
         "active": []
       }
@@ -37685,12 +37685,12 @@
       "feeds": {
         "dispatch": false,
         "reason": "schedule_grace",
-        "due": "2026-12-06T06:17:00.000Z"
+        "due": "2026-12-06T12:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-12-05T10:43:00.000Z"
+        "reason": "cooldown",
+        "due": "2026-12-06T10:43:00.000Z"
       }
     },
     "problems": [],
@@ -37727,7 +37727,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-06T07:31:32.937Z",
+  "checkedAt": "2026-12-06T12:31:01.822Z",
   "activeAlerts": [],
   "repairs": [
     {
