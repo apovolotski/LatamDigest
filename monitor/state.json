@@ -38433,7 +38433,8 @@
       "due": "2026-12-08T12:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-08T15:51:05.284Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
