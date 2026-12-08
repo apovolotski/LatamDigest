@@ -38216,7 +38216,8 @@
       "due": "2026-12-07T18:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-08T00:03:31.837Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
