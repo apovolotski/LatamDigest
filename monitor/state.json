@@ -39328,6 +39328,106 @@
         "startedAt": "2026-12-11T09:11:55.000Z",
         "completedAt": "2026-12-11T09:15:55.000Z"
       }
+    },
+    "48752595257:1": {
+      "id": 48752595257,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-12-11T09:16:55Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "ada3d9549c4d7ae7589ee329594412d08dacb742",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/48752595257",
+      "verifiedAt": "2026-12-11T12:17:34.580Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "ee9256bd5816bbcd14fd2f34dc5be3032df82f578f953c00e55de3591417be11",
+      "completeLogLines": 2743,
+      "jobLogs": [
+        {
+          "id": 149871843049,
+          "name": "security-repair / check",
+          "sha256": "34b439030e772d9a0631b2ce57ffb03d65f79dd5678b0d4a1be4d0d1dac7dc70",
+          "lines": 213
+        },
+        {
+          "id": 149871942194,
+          "name": "refresh",
+          "sha256": "a04c52a670ec26354be39c34f624a286fc314c177f5d02623149150bf84f750f",
+          "lines": 2528
+        }
+      ],
+      "maintenanceKey": "feeds-20261211061700000",
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 360
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 149871942194,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "a04c52a670ec26354be39c34f624a286fc314c177f5d02623149150bf84f750f",
+          "jobLogLines": 2528,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 360,
+            "pass": 360,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 149871942194,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "a04c52a670ec26354be39c34f624a286fc314c177f5d02623149150bf84f750f",
+          "jobLogLines": 2528,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "ada3d9549c4d7ae7589ee329594412d08dacb742",
+      "publicationCommit": "378e2260bb87e3a82bafbc6f9d059cb1ec6780a5",
+      "productionEvidence": {
+        "jobId": 149871942194,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "a04c52a670ec26354be39c34f624a286fc314c177f5d02623149150bf84f750f",
+        "jobLogLines": 2528,
+        "startedAt": "2026-12-11T09:19:11.000Z",
+        "completedAt": "2026-12-11T09:22:38.000Z"
+      }
     }
   },
   "receipts": {
@@ -40283,8 +40383,12 @@
       "due": "2026-12-11T06:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-11T09:16:38.481Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 48752595257,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/48752595257"
     }
   },
   "alerts": {
@@ -40326,44 +40430,42 @@
       ]
     }
   },
-  "status": "recovery_pending",
+  "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-11T09:16:38.481Z",
+    "checkedAt": "2026-12-11T12:17:34.580Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-11T06:17:00.000Z",
+        "due": "2026-12-11T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-12-10T10:43:00.000Z",
+        "due": "2026-12-11T10:43:00.000Z",
         "state": "active",
         "active": []
       }
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
-        "key": "feeds-20261211061700000",
-        "kind": "feeds",
-        "due": "2026-12-11T06:17:00.000Z",
-        "reason": "late_schedule"
+        "dispatch": false,
+        "reason": "schedule_grace",
+        "due": "2026-12-11T12:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-12-10T10:43:00.000Z"
+        "reason": "cooldown",
+        "due": "2026-12-11T10:43:00.000Z"
       }
     },
     "problems": [],
     "publication": {
-      "commit": "ada3d9549c4d7ae7589ee329594412d08dacb742",
+      "commit": "378e2260bb87e3a82bafbc6f9d059cb1ec6780a5",
       "valid": true,
       "health": {
         "state": "degraded",
         "mode": "refreshed",
-        "checkedAt": "2026-12-11T09:15:54.829Z",
-        "lastSuccessfulRefreshAt": "2026-12-11T09:11:56.124Z",
+        "checkedAt": "2026-12-11T09:22:37.793Z",
+        "lastSuccessfulRefreshAt": "2026-12-11T09:19:12.113Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -40391,7 +40493,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-11T09:16:38.481Z",
+  "checkedAt": "2026-12-11T12:17:34.580Z",
   "activeAlerts": [],
   "repairs": [
     {
