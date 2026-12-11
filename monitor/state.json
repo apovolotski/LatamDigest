@@ -40326,12 +40326,12 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-11T03:52:47.524Z",
+    "checkedAt": "2026-12-11T09:16:38.481Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-11T00:17:00.000Z",
+        "due": "2026-12-11T06:17:00.000Z",
         "state": "active",
         "active": []
       },
@@ -40343,9 +40343,11 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": false,
-        "reason": "cooldown",
-        "due": "2026-12-11T00:17:00.000Z"
+        "dispatch": true,
+        "key": "feeds-20261211061700000",
+        "kind": "feeds",
+        "due": "2026-12-11T06:17:00.000Z",
+        "reason": "late_schedule"
       },
       "backend": {
         "dispatch": false,
@@ -40355,13 +40357,13 @@
     },
     "problems": [],
     "publication": {
-      "commit": "f61a49f0fdfa019927da22891a51a59dd6ea0a62",
+      "commit": "ada3d9549c4d7ae7589ee329594412d08dacb742",
       "valid": true,
       "health": {
         "state": "degraded",
         "mode": "refreshed",
-        "checkedAt": "2026-12-10T23:33:16.422Z",
-        "lastSuccessfulRefreshAt": "2026-12-10T23:28:25.504Z",
+        "checkedAt": "2026-12-11T09:15:54.829Z",
+        "lastSuccessfulRefreshAt": "2026-12-11T09:11:56.124Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -40389,7 +40391,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-11T03:52:47.524Z",
+  "checkedAt": "2026-12-11T09:16:38.481Z",
   "activeAlerts": [],
   "repairs": [
     {
