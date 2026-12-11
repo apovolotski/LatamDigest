@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:28:25.504Z",
+  "generatedAt": "2026-12-11T09:11:56.124Z",
   "source": "Google News RSS with direct publisher fallbacks",
   "feeds": [
     {
@@ -50,7 +50,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:26.183Z",
+          "updatedAt": "2026-12-11T09:11:56.729Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -64,7 +64,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:26.233Z",
+          "updatedAt": "2026-12-11T09:11:56.760Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -78,7 +78,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:26.893Z",
+          "updatedAt": "2026-12-11T09:11:57.300Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -92,7 +92,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:27.471Z",
+          "updatedAt": "2026-12-11T09:11:59.393Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -106,7 +106,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:28.142Z",
+          "updatedAt": "2026-12-11T09:12:01.675Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -120,7 +120,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:28.714Z",
+          "updatedAt": "2026-12-11T09:12:02.194Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -134,7 +134,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:29.245Z",
+          "updatedAt": "2026-12-11T09:12:02.649Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -148,7 +148,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:29.860Z",
+          "updatedAt": "2026-12-11T09:12:04.535Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -162,7 +162,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:30.478Z",
+          "updatedAt": "2026-12-11T09:12:05.110Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -175,8 +175,8 @@
           }
         },
         "world": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:28:31.205Z",
+          "count": 7,
+          "updatedAt": "2026-12-11T09:12:05.737Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -196,7 +196,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:31.802Z",
+          "updatedAt": "2026-12-11T09:12:07.899Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -210,7 +210,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:31.889Z",
+          "updatedAt": "2026-12-11T09:12:09.688Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -224,7 +224,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:32.559Z",
+          "updatedAt": "2026-12-11T09:12:10.196Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -238,7 +238,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:33.084Z",
+          "updatedAt": "2026-12-11T09:12:12.252Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -252,7 +252,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:33.694Z",
+          "updatedAt": "2026-12-11T09:12:12.811Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -266,7 +266,7 @@
         },
         "tech": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:28:34.142Z",
+          "updatedAt": "2026-12-11T09:12:13.243Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -279,8 +279,8 @@
           }
         },
         "culture": {
-          "count": 4,
-          "updatedAt": "2026-12-10T23:28:34.641Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:12:13.662Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -294,7 +294,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:35.250Z",
+          "updatedAt": "2026-12-11T09:12:14.172Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -308,7 +308,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:35.787Z",
+          "updatedAt": "2026-12-11T09:12:16.224Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -322,7 +322,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:36.361Z",
+          "updatedAt": "2026-12-11T09:12:16.781Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -342,7 +342,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:36.875Z",
+          "updatedAt": "2026-12-11T09:12:17.260Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -356,7 +356,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:36.946Z",
+          "updatedAt": "2026-12-11T09:12:17.299Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -370,7 +370,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:37.594Z",
+          "updatedAt": "2026-12-11T09:12:17.757Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -384,7 +384,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:38.264Z",
+          "updatedAt": "2026-12-11T09:12:18.279Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -398,7 +398,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:38.848Z",
+          "updatedAt": "2026-12-11T09:12:18.803Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -412,7 +412,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:39.425Z",
+          "updatedAt": "2026-12-11T09:12:19.336Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -426,7 +426,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:40.024Z",
+          "updatedAt": "2026-12-11T09:12:19.834Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -440,7 +440,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:40.689Z",
+          "updatedAt": "2026-12-11T09:12:20.391Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -454,7 +454,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:41.294Z",
+          "updatedAt": "2026-12-11T09:12:20.944Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -468,7 +468,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:41.954Z",
+          "updatedAt": "2026-12-11T09:12:21.554Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -488,7 +488,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:42.457Z",
+          "updatedAt": "2026-12-11T09:12:21.961Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -502,7 +502,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:42.485Z",
+          "updatedAt": "2026-12-11T09:12:21.984Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -516,7 +516,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:43.013Z",
+          "updatedAt": "2026-12-11T09:12:22.525Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -530,7 +530,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:43.541Z",
+          "updatedAt": "2026-12-11T09:12:22.954Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -544,7 +544,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:44.194Z",
+          "updatedAt": "2026-12-11T09:12:23.557Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -558,7 +558,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:44.721Z",
+          "updatedAt": "2026-12-11T09:12:24.013Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -572,7 +572,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:45.262Z",
+          "updatedAt": "2026-12-11T09:12:24.544Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -586,7 +586,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:45.810Z",
+          "updatedAt": "2026-12-11T09:12:24.983Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -600,7 +600,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:46.317Z",
+          "updatedAt": "2026-12-11T09:12:25.511Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -614,7 +614,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:46.955Z",
+          "updatedAt": "2026-12-11T09:12:26.091Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -634,7 +634,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:47.481Z",
+          "updatedAt": "2026-12-11T09:12:26.548Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -648,7 +648,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:47.508Z",
+          "updatedAt": "2026-12-11T09:12:26.567Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -662,7 +662,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:48.072Z",
+          "updatedAt": "2026-12-11T09:12:27.091Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -676,7 +676,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:48.659Z",
+          "updatedAt": "2026-12-11T09:12:27.608Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -690,7 +690,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:49.441Z",
+          "updatedAt": "2026-12-11T09:12:28.187Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -704,7 +704,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:50.003Z",
+          "updatedAt": "2026-12-11T09:12:28.691Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -718,7 +718,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:50.529Z",
+          "updatedAt": "2026-12-11T09:12:29.185Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -732,7 +732,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:51.095Z",
+          "updatedAt": "2026-12-11T09:12:29.664Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -746,7 +746,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:51.674Z",
+          "updatedAt": "2026-12-11T09:12:30.204Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -760,7 +760,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:52.276Z",
+          "updatedAt": "2026-12-11T09:12:30.766Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -780,7 +780,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:52.829Z",
+          "updatedAt": "2026-12-11T09:12:31.225Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -794,7 +794,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:52.916Z",
+          "updatedAt": "2026-12-11T09:12:31.268Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -807,8 +807,8 @@
           }
         },
         "politics": {
-          "count": 12,
-          "updatedAt": "2026-12-10T23:28:53.422Z",
+          "count": 11,
+          "updatedAt": "2026-12-11T09:12:31.714Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -822,7 +822,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:54.011Z",
+          "updatedAt": "2026-12-11T09:12:32.239Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -836,7 +836,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:54.527Z",
+          "updatedAt": "2026-12-11T09:12:32.773Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -850,7 +850,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:55.004Z",
+          "updatedAt": "2026-12-11T09:12:33.175Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -864,7 +864,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:55.500Z",
+          "updatedAt": "2026-12-11T09:12:33.717Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -878,7 +878,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:56.060Z",
+          "updatedAt": "2026-12-11T09:12:34.173Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -892,7 +892,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:56.568Z",
+          "updatedAt": "2026-12-11T09:12:34.629Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -905,8 +905,8 @@
           }
         },
         "world": {
-          "count": 5,
-          "updatedAt": "2026-12-10T23:28:57.135Z",
+          "count": 6,
+          "updatedAt": "2026-12-11T09:12:35.209Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -926,7 +926,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:57.623Z",
+          "updatedAt": "2026-12-11T09:12:35.599Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -940,7 +940,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:57.648Z",
+          "updatedAt": "2026-12-11T09:12:35.616Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -954,7 +954,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:58.194Z",
+          "updatedAt": "2026-12-11T09:12:36.074Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -968,7 +968,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:58.633Z",
+          "updatedAt": "2026-12-11T09:12:36.480Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -982,7 +982,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:28:59.170Z",
+          "updatedAt": "2026-12-11T09:12:36.880Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -996,7 +996,7 @@
         },
         "tech": {
           "count": 4,
-          "updatedAt": "2026-12-10T23:28:59.534Z",
+          "updatedAt": "2026-12-11T09:12:37.244Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1010,7 +1010,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:00.062Z",
+          "updatedAt": "2026-12-11T09:12:37.658Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1024,7 +1024,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:00.458Z",
+          "updatedAt": "2026-12-11T09:12:38.063Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1038,7 +1038,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:00.894Z",
+          "updatedAt": "2026-12-11T09:12:38.442Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1052,7 +1052,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:01.399Z",
+          "updatedAt": "2026-12-11T09:12:38.949Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1072,7 +1072,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:01.930Z",
+          "updatedAt": "2026-12-11T09:12:39.368Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1086,7 +1086,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:02.036Z",
+          "updatedAt": "2026-12-11T09:12:39.415Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1100,7 +1100,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:02.639Z",
+          "updatedAt": "2026-12-11T09:12:39.910Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1114,7 +1114,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:03.137Z",
+          "updatedAt": "2026-12-11T09:12:40.293Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1128,7 +1128,7 @@
         },
         "sports": {
           "count": 10,
-          "updatedAt": "2026-12-10T23:29:03.714Z",
+          "updatedAt": "2026-12-11T09:12:40.788Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1142,7 +1142,7 @@
         },
         "tech": {
           "count": 4,
-          "updatedAt": "2026-12-10T23:29:04.123Z",
+          "updatedAt": "2026-12-11T09:12:41.210Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1156,7 +1156,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:04.579Z",
+          "updatedAt": "2026-12-11T09:12:41.597Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1170,7 +1170,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:05.118Z",
+          "updatedAt": "2026-12-11T09:12:42.069Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1184,7 +1184,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:05.692Z",
+          "updatedAt": "2026-12-11T09:12:42.536Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1198,7 +1198,7 @@
         },
         "world": {
           "count": 10,
-          "updatedAt": "2026-12-10T23:29:06.299Z",
+          "updatedAt": "2026-12-11T09:12:43.031Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1218,7 +1218,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:06.895Z",
+          "updatedAt": "2026-12-11T09:12:43.461Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1232,7 +1232,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:06.973Z",
+          "updatedAt": "2026-12-11T09:12:43.500Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1246,7 +1246,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:07.581Z",
+          "updatedAt": "2026-12-11T09:12:44.090Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1260,7 +1260,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:08.040Z",
+          "updatedAt": "2026-12-11T09:12:44.479Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1274,7 +1274,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:08.710Z",
+          "updatedAt": "2026-12-11T09:12:45.053Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1287,8 +1287,8 @@
           }
         },
         "tech": {
-          "count": 4,
-          "updatedAt": "2026-12-10T23:29:09.203Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:12:45.423Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1302,7 +1302,7 @@
         },
         "culture": {
           "count": 9,
-          "updatedAt": "2026-12-10T23:29:09.700Z",
+          "updatedAt": "2026-12-11T09:12:45.864Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1316,7 +1316,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:10.270Z",
+          "updatedAt": "2026-12-11T09:12:46.350Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1329,8 +1329,8 @@
           }
         },
         "economy": {
-          "count": 9,
-          "updatedAt": "2026-12-10T23:29:10.792Z",
+          "count": 10,
+          "updatedAt": "2026-12-11T09:12:46.810Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1344,7 +1344,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:11.418Z",
+          "updatedAt": "2026-12-11T09:12:47.394Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1364,7 +1364,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:11.957Z",
+          "updatedAt": "2026-12-11T09:12:47.836Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1378,7 +1378,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:12.033Z",
+          "updatedAt": "2026-12-11T09:12:47.878Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1392,7 +1392,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:12.616Z",
+          "updatedAt": "2026-12-11T09:12:48.379Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1406,7 +1406,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:13.129Z",
+          "updatedAt": "2026-12-11T09:12:48.768Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1420,7 +1420,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:13.718Z",
+          "updatedAt": "2026-12-11T09:12:49.285Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1434,7 +1434,7 @@
         },
         "tech": {
           "count": 11,
-          "updatedAt": "2026-12-10T23:29:14.189Z",
+          "updatedAt": "2026-12-11T09:12:49.736Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1447,8 +1447,8 @@
           }
         },
         "culture": {
-          "count": 9,
-          "updatedAt": "2026-12-10T23:29:14.661Z",
+          "count": 8,
+          "updatedAt": "2026-12-11T09:12:50.116Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1462,7 +1462,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:15.170Z",
+          "updatedAt": "2026-12-11T09:12:50.575Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1476,7 +1476,7 @@
         },
         "economy": {
           "count": 10,
-          "updatedAt": "2026-12-10T23:29:15.659Z",
+          "updatedAt": "2026-12-11T09:12:51.009Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1490,7 +1490,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:16.286Z",
+          "updatedAt": "2026-12-11T09:12:51.503Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1510,7 +1510,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:16.793Z",
+          "updatedAt": "2026-12-11T09:12:51.869Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1524,7 +1524,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:16.866Z",
+          "updatedAt": "2026-12-11T09:12:51.908Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1538,7 +1538,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:17.497Z",
+          "updatedAt": "2026-12-11T09:12:52.361Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1552,7 +1552,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:17.974Z",
+          "updatedAt": "2026-12-11T09:12:52.779Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1566,7 +1566,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:18.494Z",
+          "updatedAt": "2026-12-11T09:12:53.249Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1580,7 +1580,7 @@
         },
         "tech": {
           "count": 10,
-          "updatedAt": "2026-12-10T23:29:18.971Z",
+          "updatedAt": "2026-12-11T09:12:53.636Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1594,7 +1594,7 @@
         },
         "culture": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:29:19.446Z",
+          "updatedAt": "2026-12-11T09:12:54.034Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1608,7 +1608,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:19.935Z",
+          "updatedAt": "2026-12-11T09:12:54.497Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1622,7 +1622,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:20.425Z",
+          "updatedAt": "2026-12-11T09:12:54.973Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1636,7 +1636,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:20.999Z",
+          "updatedAt": "2026-12-11T09:12:55.488Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1656,7 +1656,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:21.463Z",
+          "updatedAt": "2026-12-11T09:12:55.904Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1670,7 +1670,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:21.501Z",
+          "updatedAt": "2026-12-11T09:12:55.920Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1684,7 +1684,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:22.047Z",
+          "updatedAt": "2026-12-11T09:12:56.385Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1698,7 +1698,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:22.538Z",
+          "updatedAt": "2026-12-11T09:12:56.852Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1712,7 +1712,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:23.165Z",
+          "updatedAt": "2026-12-11T09:12:57.451Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1726,7 +1726,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:23.640Z",
+          "updatedAt": "2026-12-11T09:12:57.899Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1740,7 +1740,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:24.081Z",
+          "updatedAt": "2026-12-11T09:12:58.348Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1754,7 +1754,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:24.652Z",
+          "updatedAt": "2026-12-11T09:12:58.810Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1768,7 +1768,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:25.206Z",
+          "updatedAt": "2026-12-11T09:12:59.292Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1782,7 +1782,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:25.792Z",
+          "updatedAt": "2026-12-11T09:12:59.764Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1802,7 +1802,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:26.329Z",
+          "updatedAt": "2026-12-11T09:13:00.222Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1816,7 +1816,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:26.412Z",
+          "updatedAt": "2026-12-11T09:13:00.271Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1829,8 +1829,8 @@
           }
         },
         "politics": {
-          "count": 9,
-          "updatedAt": "2026-12-10T23:29:26.926Z",
+          "count": 8,
+          "updatedAt": "2026-12-11T09:13:00.765Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1844,7 +1844,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:27.397Z",
+          "updatedAt": "2026-12-11T09:13:01.131Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1857,8 +1857,8 @@
           }
         },
         "sports": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:29:27.903Z",
+          "count": 7,
+          "updatedAt": "2026-12-11T09:13:01.549Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1872,7 +1872,7 @@
         },
         "tech": {
           "count": 8,
-          "updatedAt": "2026-12-10T23:29:28.417Z",
+          "updatedAt": "2026-12-11T09:13:01.938Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1885,8 +1885,8 @@
           }
         },
         "culture": {
-          "count": 8,
-          "updatedAt": "2026-12-10T23:29:28.925Z",
+          "count": 10,
+          "updatedAt": "2026-12-11T09:13:02.310Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1900,7 +1900,7 @@
         },
         "crime": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:29:29.400Z",
+          "updatedAt": "2026-12-11T09:13:02.699Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1914,7 +1914,7 @@
         },
         "economy": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:29:29.849Z",
+          "updatedAt": "2026-12-11T09:13:03.108Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1928,7 +1928,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:30.322Z",
+          "updatedAt": "2026-12-11T09:13:03.531Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1948,7 +1948,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:30.857Z",
+          "updatedAt": "2026-12-11T09:13:04.153Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1962,7 +1962,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:30.955Z",
+          "updatedAt": "2026-12-11T09:13:04.205Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1975,8 +1975,8 @@
           }
         },
         "politics": {
-          "count": 11,
-          "updatedAt": "2026-12-10T23:29:31.389Z",
+          "count": 12,
+          "updatedAt": "2026-12-11T09:13:04.567Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -1990,7 +1990,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:31.803Z",
+          "updatedAt": "2026-12-11T09:13:04.916Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2004,7 +2004,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:32.321Z",
+          "updatedAt": "2026-12-11T09:13:09.748Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2018,7 +2018,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:32.758Z",
+          "updatedAt": "2026-12-11T09:13:10.126Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2032,7 +2032,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:33.234Z",
+          "updatedAt": "2026-12-11T09:13:10.479Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2046,7 +2046,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:33.633Z",
+          "updatedAt": "2026-12-11T09:13:10.851Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2060,7 +2060,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:34.102Z",
+          "updatedAt": "2026-12-11T09:13:11.228Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2073,8 +2073,8 @@
           }
         },
         "world": {
-          "count": 10,
-          "updatedAt": "2026-12-10T23:29:34.686Z",
+          "count": 11,
+          "updatedAt": "2026-12-11T09:13:11.794Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2094,7 +2094,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:35.226Z",
+          "updatedAt": "2026-12-11T09:13:14.045Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2108,7 +2108,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:35.317Z",
+          "updatedAt": "2026-12-11T09:13:14.095Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2122,7 +2122,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:35.874Z",
+          "updatedAt": "2026-12-11T09:13:14.622Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2136,7 +2136,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:36.360Z",
+          "updatedAt": "2026-12-11T09:13:15.130Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2150,7 +2150,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:36.992Z",
+          "updatedAt": "2026-12-11T09:13:17.450Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2164,7 +2164,7 @@
         },
         "tech": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:29:37.430Z",
+          "updatedAt": "2026-12-11T09:13:17.863Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2178,7 +2178,7 @@
         },
         "culture": {
           "count": 9,
-          "updatedAt": "2026-12-10T23:29:37.879Z",
+          "updatedAt": "2026-12-11T09:13:18.297Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2192,7 +2192,7 @@
         },
         "crime": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:29:38.402Z",
+          "updatedAt": "2026-12-11T09:13:18.756Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2205,8 +2205,8 @@
           }
         },
         "economy": {
-          "count": 11,
-          "updatedAt": "2026-12-10T23:29:38.868Z",
+          "count": 8,
+          "updatedAt": "2026-12-11T09:13:19.158Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2219,8 +2219,8 @@
           }
         },
         "world": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:29:39.388Z",
+          "count": 9,
+          "updatedAt": "2026-12-11T09:13:19.594Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2240,7 +2240,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:39.876Z",
+          "updatedAt": "2026-12-11T09:13:20.072Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2254,7 +2254,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:39.903Z",
+          "updatedAt": "2026-12-11T09:13:20.091Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2268,7 +2268,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:40.422Z",
+          "updatedAt": "2026-12-11T09:13:20.540Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2282,7 +2282,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:40.913Z",
+          "updatedAt": "2026-12-11T09:13:21.034Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2296,7 +2296,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:41.470Z",
+          "updatedAt": "2026-12-11T09:13:21.551Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2310,7 +2310,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:41.924Z",
+          "updatedAt": "2026-12-11T09:13:22.028Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2324,7 +2324,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:42.404Z",
+          "updatedAt": "2026-12-11T09:13:22.490Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2338,7 +2338,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:42.895Z",
+          "updatedAt": "2026-12-11T09:13:22.904Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2352,7 +2352,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:43.329Z",
+          "updatedAt": "2026-12-11T09:13:23.324Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2366,7 +2366,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:43.973Z",
+          "updatedAt": "2026-12-11T09:13:23.872Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2386,7 +2386,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:44.483Z",
+          "updatedAt": "2026-12-11T09:13:24.345Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2400,7 +2400,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:44.564Z",
+          "updatedAt": "2026-12-11T09:13:24.384Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2414,7 +2414,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:45.073Z",
+          "updatedAt": "2026-12-11T09:13:24.861Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2427,8 +2427,8 @@
           }
         },
         "business": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:29:45.545Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:13:25.288Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2442,7 +2442,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:46.109Z",
+          "updatedAt": "2026-12-11T09:13:25.757Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2456,7 +2456,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:46.586Z",
+          "updatedAt": "2026-12-11T09:13:26.148Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2470,7 +2470,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:47.023Z",
+          "updatedAt": "2026-12-11T09:13:26.597Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2484,7 +2484,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:29:47.539Z",
+          "updatedAt": "2026-12-11T09:13:27.171Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2497,8 +2497,8 @@
           }
         },
         "economy": {
-          "count": 8,
-          "updatedAt": "2026-12-10T23:29:48.014Z",
+          "count": 7,
+          "updatedAt": "2026-12-11T09:13:27.566Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2524,7 +2524,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:10.207Z",
+          "updatedAt": "2026-12-11T09:14:12.440Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2538,7 +2538,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:10.280Z",
+          "updatedAt": "2026-12-11T09:14:12.485Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2552,7 +2552,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:10.856Z",
+          "updatedAt": "2026-12-11T09:14:13.003Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2566,7 +2566,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:11.436Z",
+          "updatedAt": "2026-12-11T09:14:13.493Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2580,7 +2580,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:11.982Z",
+          "updatedAt": "2026-12-11T09:14:13.977Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2594,7 +2594,7 @@
         },
         "tech": {
           "count": 10,
-          "updatedAt": "2026-12-10T23:31:12.569Z",
+          "updatedAt": "2026-12-11T09:14:14.364Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2608,7 +2608,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:13.031Z",
+          "updatedAt": "2026-12-11T09:14:14.797Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2622,7 +2622,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:13.658Z",
+          "updatedAt": "2026-12-11T09:14:15.279Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2636,7 +2636,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:14.179Z",
+          "updatedAt": "2026-12-11T09:14:15.779Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2649,8 +2649,8 @@
           }
         },
         "world": {
-          "count": 11,
-          "updatedAt": "2026-12-10T23:31:14.787Z",
+          "count": 10,
+          "updatedAt": "2026-12-11T09:14:16.315Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2670,7 +2670,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:15.325Z",
+          "updatedAt": "2026-12-11T09:14:16.753Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2684,7 +2684,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:19.692Z",
+          "updatedAt": "2026-12-11T09:14:16.796Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2698,7 +2698,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:20.223Z",
+          "updatedAt": "2026-12-11T09:14:17.264Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2712,7 +2712,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:20.771Z",
+          "updatedAt": "2026-12-11T09:14:19.050Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2726,7 +2726,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:21.428Z",
+          "updatedAt": "2026-12-11T09:14:19.618Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2740,7 +2740,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:21.892Z",
+          "updatedAt": "2026-12-11T09:14:20.062Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2754,7 +2754,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:22.393Z",
+          "updatedAt": "2026-12-11T09:14:20.517Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2768,7 +2768,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:27.170Z",
+          "updatedAt": "2026-12-11T09:14:20.945Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2782,7 +2782,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:27.763Z",
+          "updatedAt": "2026-12-11T09:14:21.461Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2796,7 +2796,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:30.016Z",
+          "updatedAt": "2026-12-11T09:14:22.013Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2816,7 +2816,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:30.456Z",
+          "updatedAt": "2026-12-11T09:14:22.458Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2830,7 +2830,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:30.485Z",
+          "updatedAt": "2026-12-11T09:14:22.477Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2844,7 +2844,7 @@
         },
         "politics": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:31.040Z",
+          "updatedAt": "2026-12-11T09:14:22.992Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2858,7 +2858,7 @@
         },
         "business": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:31.579Z",
+          "updatedAt": "2026-12-11T09:14:23.485Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2872,7 +2872,7 @@
         },
         "sports": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:32.120Z",
+          "updatedAt": "2026-12-11T09:14:24.024Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2886,7 +2886,7 @@
         },
         "tech": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:32.604Z",
+          "updatedAt": "2026-12-11T09:14:24.414Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2900,7 +2900,7 @@
         },
         "culture": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:33.103Z",
+          "updatedAt": "2026-12-11T09:14:24.902Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2914,7 +2914,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:33.685Z",
+          "updatedAt": "2026-12-11T09:14:25.397Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2928,7 +2928,7 @@
         },
         "economy": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:34.171Z",
+          "updatedAt": "2026-12-11T09:14:25.884Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2942,7 +2942,7 @@
         },
         "world": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:34.793Z",
+          "updatedAt": "2026-12-11T09:14:26.499Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2962,7 +2962,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:35.321Z",
+          "updatedAt": "2026-12-11T09:14:26.954Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2976,7 +2976,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:35.345Z",
+          "updatedAt": "2026-12-11T09:14:26.969Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -2989,8 +2989,8 @@
           }
         },
         "politics": {
-          "count": 9,
-          "updatedAt": "2026-12-10T23:31:35.807Z",
+          "count": 8,
+          "updatedAt": "2026-12-11T09:14:27.416Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3004,7 +3004,7 @@
         },
         "business": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:31:40.514Z",
+          "updatedAt": "2026-12-11T09:14:27.850Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3017,8 +3017,8 @@
           }
         },
         "sports": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:31:41.010Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:14:28.288Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3031,22 +3031,22 @@
           }
         },
         "tech": {
-          "count": 7,
-          "updatedAt": "2026-12-10T23:31:41.927Z",
+          "count": 3,
+          "updatedAt": "2026-12-11T09:14:28.692Z",
           "stale": false,
           "coverage": {
             "languages": [
               "en"
             ],
-            "lookbackDays": 14,
-            "searches": 2,
-            "fallbackUsed": true,
+            "lookbackDays": 7,
+            "searches": 1,
+            "fallbackUsed": false,
             "fallbackUnavailable": false
           }
         },
         "culture": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:31:42.887Z",
+          "updatedAt": "2026-12-11T09:14:29.614Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3060,7 +3060,7 @@
         },
         "crime": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:44.916Z",
+          "updatedAt": "2026-12-11T09:14:30.028Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3073,8 +3073,8 @@
           }
         },
         "economy": {
-          "count": 4,
-          "updatedAt": "2026-12-10T23:31:47.472Z",
+          "count": 3,
+          "updatedAt": "2026-12-11T09:14:30.921Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3088,15 +3088,15 @@
         },
         "world": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:31:47.905Z",
+          "updatedAt": "2026-12-11T09:14:31.850Z",
           "stale": false,
           "coverage": {
             "languages": [
               "en"
             ],
-            "lookbackDays": 7,
-            "searches": 1,
-            "fallbackUsed": false,
+            "lookbackDays": 14,
+            "searches": 2,
+            "fallbackUsed": true,
             "fallbackUnavailable": false
           }
         }
@@ -3108,7 +3108,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:48.350Z",
+          "updatedAt": "2026-12-11T09:14:32.258Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3122,7 +3122,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:31:52.172Z",
+          "updatedAt": "2026-12-11T09:14:32.272Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3135,23 +3135,22 @@
           }
         },
         "politics": {
-          "count": 5,
-          "updatedAt": "2026-12-10T23:31:53.253Z",
+          "count": 3,
+          "updatedAt": "2026-12-11T09:14:32.898Z",
           "stale": false,
           "coverage": {
             "languages": [
-              "nl",
-              "en"
+              "nl"
             ],
             "lookbackDays": 14,
-            "searches": 3,
+            "searches": 2,
             "fallbackUsed": true,
             "fallbackUnavailable": false
           }
         },
         "business": {
-          "count": 6,
-          "updatedAt": "2026-12-10T23:31:55.364Z",
+          "count": 4,
+          "updatedAt": "2026-12-11T09:14:33.204Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3165,7 +3164,7 @@
         },
         "sports": {
           "count": 4,
-          "updatedAt": "2026-12-10T23:31:55.757Z",
+          "updatedAt": "2026-12-11T09:14:33.548Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3179,7 +3178,7 @@
         },
         "tech": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:32:18.473Z",
+          "updatedAt": "2026-12-11T09:14:51.789Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3199,7 +3198,7 @@
         },
         "culture": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:32:23.553Z",
+          "updatedAt": "2026-12-11T09:14:56.193Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3218,7 +3217,7 @@
         },
         "crime": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:32:23.892Z",
+          "updatedAt": "2026-12-11T09:14:56.479Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3232,7 +3231,7 @@
         },
         "economy": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:32:24.643Z",
+          "updatedAt": "2026-12-11T09:14:57.087Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3246,7 +3245,7 @@
         },
         "world": {
           "count": 4,
-          "updatedAt": "2026-12-10T23:32:24.950Z",
+          "updatedAt": "2026-12-11T09:14:57.357Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3266,7 +3265,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:32:25.399Z",
+          "updatedAt": "2026-12-11T09:14:57.773Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3280,7 +3279,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:32:25.423Z",
+          "updatedAt": "2026-12-11T09:14:57.787Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3293,8 +3292,8 @@
           }
         },
         "politics": {
-          "count": 8,
-          "updatedAt": "2026-12-10T23:32:25.850Z",
+          "count": 10,
+          "updatedAt": "2026-12-11T09:14:58.186Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3307,8 +3306,8 @@
           }
         },
         "business": {
-          "count": 10,
-          "updatedAt": "2026-12-10T23:32:26.258Z",
+          "count": 11,
+          "updatedAt": "2026-12-11T09:14:58.512Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3322,7 +3321,7 @@
         },
         "sports": {
           "count": 7,
-          "updatedAt": "2026-12-10T23:32:26.683Z",
+          "updatedAt": "2026-12-11T09:14:58.894Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3335,8 +3334,8 @@
           }
         },
         "tech": {
-          "count": 7,
-          "updatedAt": "2026-12-10T23:32:27.498Z",
+          "count": 8,
+          "updatedAt": "2026-12-11T09:14:59.627Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3349,8 +3348,8 @@
           }
         },
         "culture": {
-          "count": 5,
-          "updatedAt": "2026-12-10T23:32:28.325Z",
+          "count": 4,
+          "updatedAt": "2026-12-11T09:15:00.431Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3363,8 +3362,8 @@
           }
         },
         "crime": {
-          "count": 4,
-          "updatedAt": "2026-12-10T23:32:28.722Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:15:00.839Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3377,8 +3376,8 @@
           }
         },
         "economy": {
-          "count": 3,
-          "updatedAt": "2026-12-10T23:32:29.104Z",
+          "count": 4,
+          "updatedAt": "2026-12-11T09:15:01.235Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3392,7 +3391,7 @@
         },
         "world": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:32:29.904Z",
+          "updatedAt": "2026-12-11T09:15:01.968Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3412,7 +3411,7 @@
       "feeds": {
         "top": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:32:30.290Z",
+          "updatedAt": "2026-12-11T09:15:02.268Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3426,7 +3425,7 @@
         },
         "latest": {
           "count": 12,
-          "updatedAt": "2026-12-10T23:32:30.324Z",
+          "updatedAt": "2026-12-11T09:15:02.284Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3440,7 +3439,7 @@
         },
         "politics": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:32:30.720Z",
+          "updatedAt": "2026-12-11T09:15:02.658Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3454,7 +3453,7 @@
         },
         "business": {
           "count": 5,
-          "updatedAt": "2026-12-10T23:32:31.064Z",
+          "updatedAt": "2026-12-11T09:15:03.036Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3468,7 +3467,7 @@
         },
         "sports": {
           "count": 6,
-          "updatedAt": "2026-12-10T23:32:31.423Z",
+          "updatedAt": "2026-12-11T09:15:03.344Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3482,7 +3481,7 @@
         },
         "tech": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:32:31.749Z",
+          "updatedAt": "2026-12-11T09:15:03.633Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3495,8 +3494,8 @@
           }
         },
         "culture": {
-          "count": 3,
-          "updatedAt": "2026-12-10T23:32:32.738Z",
+          "count": 5,
+          "updatedAt": "2026-12-11T09:15:42.107Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3506,12 +3505,17 @@
             "lookbackDays": 14,
             "searches": 3,
             "fallbackUsed": true,
-            "fallbackUnavailable": false
+            "fallbackUnavailable": false,
+            "publishers": [
+              "Collectivité Territoriale de Guyane",
+              "KARIBINFO",
+              "franceguyane.fr"
+            ]
           }
         },
         "crime": {
-          "count": 5,
-          "updatedAt": "2026-12-10T23:32:33.104Z",
+          "count": 4,
+          "updatedAt": "2026-12-11T09:15:42.415Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3525,7 +3529,7 @@
         },
         "economy": {
           "count": 3,
-          "updatedAt": "2026-12-10T23:32:33.456Z",
+          "updatedAt": "2026-12-11T09:15:42.712Z",
           "stale": false,
           "coverage": {
             "languages": [
@@ -3539,7 +3543,7 @@
         },
         "world": {
           "count": 2,
-          "updatedAt": "2026-12-10T23:33:15.804Z",
+          "updatedAt": "2026-12-11T09:15:54.353Z",
           "stale": false,
           "coverage": {
             "languages": [
