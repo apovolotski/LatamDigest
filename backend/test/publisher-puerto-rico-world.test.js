@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { articleID } from "../src/articleIdentity.js";
 import { feedConfigs, isRelevantArticle } from "../src/feedSearch.js";
-import { fetchArticlesForFeed } from "../scripts/generate-static-feeds.mjs";
+import { verifyPublisherArticle } from "../src/publisherArticle.js";
+import { publisherSourcesFor } from "../src/publisherSources.js";
+import { fetchPublisherArticles, fetchArticlesForFeed } from "../scripts/generate-static-feeds.mjs";
 
 const puertoRico = { id: "PR", name: "Puerto Rico" };
 const world = feedConfigs.find(feed => feed.key === "world");
@@ -70,4 +72,70 @@ test("Puerto Rico World requires an actual cross-border project or other affairs
     "Armada Dominicana honra en Puerto Rico el legado de las Hermanas Mirabal",
     "RD anuncia un proyecto eléctrico en Santo Domingo"
   ]) assert.equal(relevant(title), false, title);
+});
+
+const prensaHost = "articulos.prensaabierta.com";
+const prensaHeadline = "Puerto Rico y Malta fortalecen sus vínculos culturales, comerciales y turísticos";
+const prensaURL = "https://articulos.prensaabierta.com/puerto-rico-y-malta/";
+const prensaPost = "https://articulos.prensaabierta.com/wp-json/wp/v2/posts/88223";
+const prensaSource = publisherSourcesFor(puertoRico, world).find(source => source.name === "Prensa Abierta");
+
+test("Puerto Rico World can use the original date on Prensa Abierta's linked publisher record", async () => {
+  const original = new Date(Date.now() - 86_400_000).toISOString().slice(0, 19);
+  const discovery = new Date().toISOString().slice(0, 19);
+  const articles = await fetchPublisherArticles(puertoRico, world, { fetchImpl: async url => {
+    assert.notEqual(url.hostname, "news.google.com");
+    if (url.hostname === prensaHost && url.searchParams.get("search") === "embajador") {
+      return Response.json([{ id: 88223, link: prensaURL, title: { rendered: prensaHeadline }, date_gmt: discovery }]);
+    }
+    if (url.href === prensaURL) {
+      return new Response('<h1>' + prensaHeadline + '</h1><link rel="alternate" type="application/json" href="' + prensaPost + '">');
+    }
+    if (url.href === prensaPost) {
+      return Response.json({ id: 88223, link: prensaURL, type: "post", status: "publish",
+        title: { rendered: prensaHeadline }, date_gmt: original, modified_gmt: discovery });
+    }
+    return new Response(null, { status: 404 });
+  } });
+  assert.deepEqual(articles.map(({ id, url, publishedAt }) => ({ id, url, publishedAt })),
+    [{ id: articleID(prensaURL), url: prensaURL, publishedAt: original + ".000Z" }]);
+});
+
+test("Prensa Abierta date verification requires a matching original page and published record", async () => {
+  const article = { title: prensaHeadline, url: prensaURL };
+  const record = { id: 88223, link: prensaURL, type: "post", status: "publish",
+    title: { rendered: prensaHeadline }, date_gmt: "2026-12-10T13:52:21" };
+  for (const scenario of [
+    { originalHeadline: "Another story", requests: 0 },
+    { alternate: "https://another.example/wp-json/wp/v2/posts/88223", requests: 0 },
+    { metadata: '<meta property="article:published_time" content="2026-12-10">', requests: 0 },
+    { record: { id: 88224 }, requests: 1 },
+    { record: { link: prensaURL + "other/" }, requests: 1 },
+    { record: { title: { rendered: "Another story" } }, requests: 1 },
+    { record: { date_gmt: undefined, modified_gmt: record.date_gmt }, requests: 1 },
+    { record: { date_gmt: "2026-02-30T13:52:21" }, requests: 1 }
+  ]) {
+    let requests = 0;
+    const result = await verifyPublisherArticle(article, prensaSource, { fetchImpl: async (url, options) => {
+      assert.equal(url.hostname, prensaHost);
+      if (url.href === prensaURL) return new Response('<h1>' + (scenario.originalHeadline ?? prensaHeadline) +
+        '</h1><link rel="alternate" type="application/json" href="' + (scenario.alternate ?? prensaPost) + '">' +
+        (scenario.metadata ?? ""));
+      assert.equal(url.href, prensaPost);
+      assert.equal(options.redirect, "error");
+      requests++;
+      return Response.json({ ...record, ...scenario.record });
+    } });
+    assert.equal(result, null);
+    assert.equal(requests, scenario.requests);
+  }
+});
+
+test("The reviewed Malta headline does not extend to unreviewed publishers or stories", () => {
+  const article = { title: prensaHeadline, url: prensaURL, sourceName: "Prensa Abierta",
+    publishedAt: new Date().toISOString() };
+  assert.equal(isRelevantArticle(article, puertoRico, world, { lookbackDays: 13 }), true);
+  assert.equal(isRelevantArticle({ ...article, url: "https://example.com/related/" }, puertoRico, world, { lookbackDays: 13 }), false);
+  assert.equal(isRelevantArticle({ ...article, title: "Puerto Rico y Malta protagonizan una muestra cultural" },
+    puertoRico, world, { lookbackDays: 13 }), false);
 });

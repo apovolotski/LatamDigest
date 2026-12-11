@@ -635,6 +635,13 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     if (country.id === "PR" &&
         /\bproyecto electrico (?:con|entre) puerto rico\b/.test(normalized(title)) &&
         /\b(?:republica dominicana|rd)\b/.test(normalized(title))) terms.push("proyecto eléctrico");
+    // Primary reporting confirms the Maltese ambassador's visit and bilateral
+    // cooperation. Require the reviewed publisher and both participants.
+    if (country.id === "PR" && article.sourceName === "Prensa Abierta" &&
+        /^https:\/\/articulos\.prensaabierta\.com\//.test(article.url) &&
+        normalized(title) === "puerto rico y malta fortalecen sus vinculos culturales comerciales y turisticos") {
+      terms.push("Malta fortalecen sus vínculos");
+    }
     // A book launch doesn't establish diplomacy merely because a foreign
     // ministry attended. Its cultural placement is evaluated independently.
     if (country.id === "PA" && article.url === "https://mire.gob.pa/cancilleria-participa-en-presentacion-de-obra-los-griegos-en-panama/" &&

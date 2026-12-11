@@ -84,6 +84,30 @@ export function originalPublisherDate(html, expectedTitle, publisherNames=[]) {
   return null;
 }
 
+// This publisher's article links its individual WordPress record, but has
+// only a calendar date in the HTML. Bind the GMT publication timestamp to
+// the original page by its exact linked post ID, canonical URL and title.
+async function prensaAbiertaPublishedAt(html, url, title, fetchImpl, signal) {
+  if (url.hostname !== 'articulos.prensaabierta.com' || /article:published_time|datePublished/i.test(html)) return null;
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if (!headings.some(heading => headlineKey(heading[1].replace(/<[^>]+>/g, '')) === headlineKey(title))) return null;
+  const records = [...html.matchAll(/<link\b[^>]*>/gi)].map(item => attributes(item[0]))
+    .filter(link => link.rel === 'alternate' && link.type === 'application/json')
+    .map(link => /^https:\/\/articulos\.prensaabierta\.com\/wp-json\/wp\/v2\/posts\/([1-9]\d*)$/.exec(link.href));
+  if (records.length !== 1 || !records[0]) return null;
+  const [endpoint, id] = records[0];
+  const response = await fetchImpl(new URL(endpoint), { signal, redirect: 'error' });
+  if (!response.ok) { await response.body?.cancel(); return null; }
+  const payload = await response.text();
+  if (payload.length > 1_000_000) return null;
+  const record = JSON.parse(payload);
+  if (String(record.id) !== id || record.type !== 'post' || record.status !== 'publish' ||
+      record.link !== url.href || headlineKey(record.title?.rendered) !== headlineKey(title) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(record.date_gmt ?? '')) return null;
+  const date = instant(record.date_gmt + 'Z');
+  return date === record.date_gmt + '.000Z' ? date : null;
+}
+
 export async function verifyPublisherArticle(article, source, options={}) {
   const cache=options.requestContext?.publisherArticles??new Map();
   const key=`${article.url}\n${headlineKey(article.title)}`;
@@ -103,7 +127,9 @@ export async function verifyPublisherArticle(article, source, options={}) {
         }
         if(!response.ok){await response.body?.cancel();return null;}
         const body=await response.text();if(body.length>2_000_000)return null;
-        return originalPublisherDate(body,article.title,[source.name,...source.hosts]);
+        const published = originalPublisherDate(body,article.title,[source.name,...source.hosts]);
+        if (published || source.name !== 'Prensa Abierta') return published;
+        return await prensaAbiertaPublishedAt(body, url, article.title, options.fetchImpl ?? publisherFetch, signal);
       }
       return null;
     }catch{options.signal?.throwIfAborted();return null;}

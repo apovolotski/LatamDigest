@@ -2257,6 +2257,12 @@ const sectionPublisherFeeds = {
   ],
   "PR/world": [
     {
+      "url": "https://articulos.prensaabierta.com/wp-json/wp/v2/posts?search=embajador",
+      "name": "Prensa Abierta",
+      "hosts": ["articulos.prensaabierta.com"],
+      "kind": "wordpress"
+    },
+    {
       "url": "https://spainusa.org/en/feed/",
       "name": "Fundación Consejo España-Estados Unidos",
       "hosts": ["spainusa.org"]
