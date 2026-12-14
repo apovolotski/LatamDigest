@@ -41683,7 +41683,8 @@
       "due": "2026-12-13T10:43:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-14T02:09:12.302Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
