@@ -42148,7 +42148,8 @@
       "due": "2026-12-14T12:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-14T17:56:22.486Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
