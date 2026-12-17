@@ -43927,7 +43927,8 @@
       "due": "2026-12-17T18:17:00.000Z",
       "reason": "failed_run",
       "reservedAt": "2026-12-17T22:22:00.593Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
