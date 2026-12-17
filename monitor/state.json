@@ -42818,6 +42818,106 @@
         "Failure annotations remain.",
         "A required job did not pass."
       ]
+    },
+    "50171997361:1": {
+      "id": 50171997361,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-12-17T22:22:14Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "8b7d1bc2f37849b7d993877e3f9209458cebb8fe",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/50171997361",
+      "verifiedAt": "2026-12-17T23:01:03.861Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "e0c6205d34ca9e99d289e9389b0a36105146bf2e9a3696a3e4a106193b393ec9",
+      "completeLogLines": 2743,
+      "jobLogs": [
+        {
+          "id": 154722217528,
+          "name": "security-repair / check",
+          "sha256": "7776904865b01995a0a525ab924a2343198015739fe5ae6d009200ecc5927743",
+          "lines": 213
+        },
+        {
+          "id": 154722367474,
+          "name": "refresh",
+          "sha256": "3f368f3f5a3b9e8873d51c22fe9e97655f3076a72d21f59ace985494610ecf2a",
+          "lines": 2528
+        }
+      ],
+      "maintenanceKey": "feeds-failed-50167707763-1",
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 363
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 154722367474,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "3f368f3f5a3b9e8873d51c22fe9e97655f3076a72d21f59ace985494610ecf2a",
+          "jobLogLines": 2528,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 363,
+            "pass": 363,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 154722367474,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "3f368f3f5a3b9e8873d51c22fe9e97655f3076a72d21f59ace985494610ecf2a",
+          "jobLogLines": 2528,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "8b7d1bc2f37849b7d993877e3f9209458cebb8fe",
+      "publicationCommit": "6521edb0dcaed3ed3361a6605092155783c2aa92",
+      "productionEvidence": {
+        "jobId": 154722367474,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "3f368f3f5a3b9e8873d51c22fe9e97655f3076a72d21f59ace985494610ecf2a",
+        "jobLogLines": 2528,
+        "startedAt": "2026-12-17T22:24:29.000Z",
+        "completedAt": "2026-12-17T22:28:35.000Z"
+      }
     }
   },
   "receipts": {
@@ -43927,8 +44027,12 @@
       "due": "2026-12-17T18:17:00.000Z",
       "reason": "failed_run",
       "reservedAt": "2026-12-17T22:22:00.593Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 50171997361,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/50171997361"
     }
   },
   "alerts": {
@@ -43970,15 +44074,14 @@
       ]
     }
   },
-  "status": "recovery_pending",
+  "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-17T22:22:00.593Z",
+    "checkedAt": "2026-12-17T23:01:03.861Z",
     "workflows": {
       "feeds": {
         "due": "2026-12-17T18:17:00.000Z",
         "state": "active",
-        "active": [],
-        "failed": 50167707763
+        "active": []
       },
       "backend": {
         "due": "2026-12-17T10:43:00.000Z",
@@ -43988,11 +44091,9 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
-        "key": "feeds-failed-50167707763-1",
-        "kind": "feeds",
-        "due": "2026-12-17T18:17:00.000Z",
-        "reason": "failed_run"
+        "dispatch": false,
+        "reason": "publication_current",
+        "due": "2026-12-17T18:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
@@ -44002,13 +44103,13 @@
     },
     "problems": [],
     "publication": {
-      "commit": "8b7d1bc2f37849b7d993877e3f9209458cebb8fe",
+      "commit": "6521edb0dcaed3ed3361a6605092155783c2aa92",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2026-12-17T13:01:54.944Z",
-        "lastSuccessfulRefreshAt": "2026-12-17T12:56:52.296Z",
+        "checkedAt": "2026-12-17T22:28:34.869Z",
+        "lastSuccessfulRefreshAt": "2026-12-17T22:24:30.115Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -44023,7 +44124,7 @@
         "stale": 0,
         "unavailable": 0,
         "sparse": 2,
-        "fallback": 8,
+        "fallback": 9,
         "issues": [],
         "warnings": [
           "PR/world: only 2 relevant articles.",
@@ -44031,11 +44132,11 @@
         ]
       },
       "issues": [],
-      "expiresAt": "2026-12-18T12:56:52.894Z",
+      "expiresAt": "2026-12-18T22:24:30.722Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-17T22:22:00.593Z",
+  "checkedAt": "2026-12-17T23:01:03.861Z",
   "activeAlerts": [],
   "repairs": [
     {
