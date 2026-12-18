@@ -44250,7 +44250,8 @@
       "due": "2026-12-18T10:43:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-18T12:43:48.744Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
