@@ -44293,17 +44293,17 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-18T09:59:22.451Z",
+    "checkedAt": "2026-12-18T12:43:48.744Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-18T06:17:00.000Z",
+        "due": "2026-12-18T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-12-17T10:43:00.000Z",
+        "due": "2026-12-18T10:43:00.000Z",
         "state": "active",
         "active": []
       }
@@ -44311,24 +44311,26 @@
     "decisions": {
       "feeds": {
         "dispatch": false,
-        "reason": "publication_current",
-        "due": "2026-12-18T06:17:00.000Z"
+        "reason": "schedule_grace",
+        "due": "2026-12-18T12:17:00.000Z"
       },
       "backend": {
-        "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-12-17T10:43:00.000Z"
+        "dispatch": true,
+        "key": "backend-20261218104300000",
+        "kind": "backend",
+        "due": "2026-12-18T10:43:00.000Z",
+        "reason": "late_schedule"
       }
     },
     "problems": [],
     "publication": {
-      "commit": "2c8f84017bc2ddda35e9a1facdec5bec7d42568e",
+      "commit": "934862fe574e90c4ce9c458618d05d0de9306d10",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2026-12-18T05:18:15.239Z",
-        "lastSuccessfulRefreshAt": "2026-12-18T05:14:01.947Z",
+        "checkedAt": "2026-12-18T12:42:59.492Z",
+        "lastSuccessfulRefreshAt": "2026-12-18T12:37:39.616Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -44342,20 +44344,21 @@
         "populated": 240,
         "stale": 0,
         "unavailable": 0,
-        "sparse": 2,
+        "sparse": 3,
         "fallback": 9,
         "issues": [],
         "warnings": [
           "PR/world: only 2 relevant articles.",
+          "GY/culture: only 1 relevant articles.",
           "GF/world: only 2 relevant articles."
         ]
       },
       "issues": [],
-      "expiresAt": "2026-12-19T05:14:02.588Z",
+      "expiresAt": "2026-12-19T12:37:40.191Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-18T09:59:22.451Z",
+  "checkedAt": "2026-12-18T12:43:48.744Z",
   "activeAlerts": [],
   "repairs": [
     {
