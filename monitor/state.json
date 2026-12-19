@@ -44974,12 +44974,12 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-19T12:03:49.335Z",
+    "checkedAt": "2026-12-19T13:31:18.060Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-19T06:17:00.000Z",
+        "due": "2026-12-19T12:17:00.000Z",
         "state": "active",
         "active": []
       },
@@ -44992,13 +44992,15 @@
     "decisions": {
       "feeds": {
         "dispatch": false,
-        "reason": "publication_current",
-        "due": "2026-12-19T06:17:00.000Z"
+        "reason": "schedule_grace",
+        "due": "2026-12-19T12:17:00.000Z"
       },
       "backend": {
-        "dispatch": false,
-        "reason": "schedule_grace",
-        "due": "2026-12-19T10:43:00.000Z"
+        "dispatch": true,
+        "key": "backend-20261219104300000",
+        "kind": "backend",
+        "due": "2026-12-19T10:43:00.000Z",
+        "reason": "late_schedule"
       }
     },
     "problems": [],
@@ -45036,7 +45038,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-19T12:03:49.335Z",
+  "checkedAt": "2026-12-19T13:31:18.060Z",
   "activeAlerts": [],
   "repairs": [
     {
