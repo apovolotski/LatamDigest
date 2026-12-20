@@ -145,6 +145,8 @@ test('publisher transport is bounded to three concurrent requests and honors can
 });
 
 test('publisher-owned archives refresh all 240 feeds when Google is down and every prior cache is 49 hours old',async t=>{
+ const now=Date.parse('2026-12-20T12:04:47.750Z');
+ t.mock.timers.enable({apis:['Date'],now});
  const folder=await mkdtemp(path.join(tmpdir(),'latam-archive-outage-'));t.after(()=>rm(folder,{recursive:true,force:true}));
  const destination=path.join(folder,'api'),archives=new Map(),published=date(1);let google=0;
  for(const c of countries)for(const f of feedConfigs){
@@ -155,9 +157,10 @@ test('publisher-owned archives refresh all 240 feeds when Google is down and eve
   archives.get(archiveURL.href).push({id:countries.indexOf(c)*10+feedConfigs.indexOf(f)+1,date_gmt:published.slice(0,19),title:{rendered:title(c,f)},link:`https://${s.hosts[0]}/archive-test/${c.id}/${f.key}`});
  }
  await generateFeeds({destination,countries,fetchFeed:async(c,f)=>[toArticle({...story(c,f),source:'Example'},c,f)]});
- const manifestPath=path.join(destination,'manifest.json'),prior=JSON.parse(await readFile(manifestPath));
- for(const c of prior.countries)for(const s of Object.values(c.feeds))s.updatedAt=date(49/24);
- await writeFile(manifestPath,JSON.stringify(prior));
+ const manifestPath=path.join(destination,'manifest.json');
+ // Age the actual fixture without waiting or rewriting its timestamps.
+ t.mock.timers.tick(49*3600_000);
+ const refreshedAt=new Date(now+49*3600_000).toISOString();
  const fetchImpl=async url=>{
   if(url.hostname==='news.google.com'){google++;return new Response('mock outage',{status:503});}
   if(url.pathname.startsWith('/archive-test/')){
@@ -173,5 +176,5 @@ test('publisher-owned archives refresh all 240 feeds when Google is down and eve
  assert.equal(status.refreshedFeeds,240);assert.equal(status.cachedFeeds,0);assert.equal(google,15);
  assert.deepEqual((await checkCoverage({destination,countries,minimumFreshnessMs:86400000})).issues,[]);
  const after=JSON.parse(await readFile(manifestPath));
- for(const c of after.countries)for(const s of Object.values(c.feeds)){assert.equal(s.stale,false);assert.ok(Date.parse(s.updatedAt)>Date.now()-60000);}
+ for(const c of after.countries)for(const s of Object.values(c.feeds)){assert.equal(s.stale,false);assert.equal(s.updatedAt,refreshedAt);}
 });

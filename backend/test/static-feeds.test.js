@@ -45,8 +45,11 @@ test("RSS does not retry permanent HTTP errors or violate a long Retry-After", a
   }
 });
 
-test("RSS accepts Retry-After HTTP dates", async () => {
-  const retryAt = new Date(Date.now() + 30_000).toUTCString();
+test("RSS accepts Retry-After HTTP dates", async t => {
+  // HTTP dates have second precision. Start between seconds to test rounding.
+  const now = Date.parse("2026-12-20T12:04:47.750Z");
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const retryAt = new Date(now + 30_000).toUTCString();
   const sleeps = [];
   let calls = 0;
   await fetchRSS("https://example.com", {
@@ -56,7 +59,7 @@ test("RSS accepts Retry-After HTTP dates", async () => {
       : new Response(xml)
   });
   assert.equal(sleeps.length, 1);
-  assert.ok(sleeps[0] > 25_000 && sleeps[0] <= 30_000);
+  assert.equal(sleeps[0], 29_250);
 });
 
 test("network retries are bounded and diagnostics omit raw exception secrets", async () => {
