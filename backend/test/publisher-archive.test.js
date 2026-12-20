@@ -12,9 +12,10 @@ const post=(id=1)=>({id,date_gmt:date(2).slice(0,19),link:`https://publisher.exa
 
 test('publisher archives discover beyond short RSS lists, preserve GMT publication dates and share one bounded request set',async()=>{
  const calls=[],requestContext=createFeedRequestContext();
- const fetchImpl=async u=>{calls.push(u);return new Response(JSON.stringify(u.searchParams.get('page')==='1'?Array.from({length:100},(_,i)=>post(i+1)):[post(101)]));};
+ const posts=Array.from({length:101},(_,i)=>post(i+1));
+ const fetchImpl=async u=>{calls.push(u);return new Response(JSON.stringify(u.searchParams.get('page')==='1'?posts.slice(0,100):posts.slice(100)));};
  const a=await fetchPublisherArchive(source,{requestContext,fetchImpl});
- assert.equal(a.rss.channel.item.length,101);assert.equal(a.rss.channel.item[0].pubDate,post().date_gmt+'Z');
+ assert.equal(a.rss.channel.item.length,101);assert.equal(a.rss.channel.item[0].pubDate,posts[0].date_gmt+'Z');
  assert.ok(calls.every(u=>u.hostname==='publisher.example'&&u.searchParams.get('orderby')==='date'&&u.searchParams.has('after')&&!u.searchParams.has('modified_after')));
  await fetchPublisherArchive(source,{requestContext,fetchImpl});assert.equal(calls.length,2);
  await fetchPublisherArchive(source,{fetchImpl});assert.equal(calls.length,4);
