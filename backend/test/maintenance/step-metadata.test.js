@@ -1,3 +1,4 @@
+import { fixtureNow } from "../fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -27,7 +28,7 @@ test("incident 41105098855: original audit/test proof verifies when GitHub retur
   const run = { id: fixture.sourceRun, run_attempt: 1, event: "push", conclusion: "success",
     created_at: "2026-10-30T18:12:45Z", head_sha: fixture.sourceCommit };
   const result = await inspectRun({ pages: async endpoint => endpoint.includes("/jobs") ? fixture.jobs : [],
-    runLogs: async () => fixture.logs, workflowSource: async () => source.backend }, "backend", run, Date.now());
+    runLogs: async () => fixture.logs, workflowSource: async () => source.backend }, "backend", run, fixtureNow);
   assert.equal(result.valid, true);
   assert.deepEqual(result.tests, { check: 161, "static-feeds": 145 });
   assert.deepEqual(result.audits, { check: 0, "static-feeds": 0 });

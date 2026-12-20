@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {countryPublisherFeeds,regionalPublisherFeeds} from '../src/publisherSources.js';
@@ -9,7 +10,7 @@ test('default discovery continues past two nearly expired publishers while prese
  t.after(()=>{countryPublisherFeeds.MX=previous;regionalPublisherFeeds.splice(0,regionalPublisherFeeds.length,...regional);});
  const hosts=['old-a.example','old-b.example','fresh.example'];
  countryPublisherFeeds.MX=hosts.map(host=>({url:`https://${host}/feed`,name:host,hosts:[host]}));regionalPublisherFeeds.length=0;
- const oldDate=new Date(Date.now()-12*86400000).toISOString(),freshDate=new Date(Date.now()-86400000).toISOString();
+ const oldDate=new Date(fixtureNow-12*86400000).toISOString(),freshDate=new Date(fixtureNow-86400000).toISOString();
  const titles=['México: empresas anuncian contratos','México: empresas amplían negocios','México: empresas crean nuevas tiendas','México: empresas anuncian nuevas inversiones'];
  const stories=hosts.flatMap((host,i)=>(i===0?[0,1]:[i+1]).map(n=>({title:titles[n],url:`https://${host}/article-${n}`,publishedAt:i===2?freshDate:oldDate})));
  function network(fresh=true){return async u=>{
@@ -32,7 +33,7 @@ test('syndicated headline aliases cannot satisfy independent coverage', async t 
   countryPublisherFeeds.MX = previous;
   regionalPublisherFeeds.splice(0, regionalPublisherFeeds.length, ...regional);
  });
- const dates = new Date(Date.now() - 86400000).toISOString();
+ const dates = new Date(fixtureNow - 86400000).toISOString();
  const articles = [
   ['first.example', 'México: empresas amplían sus operaciones', 'original'],
   ['first.example', 'México: empresas anuncian nuevos contratos', 'contracts'],

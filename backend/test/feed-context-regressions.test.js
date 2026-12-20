@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -10,7 +11,7 @@ const countries = JSON.parse(await readFile(new URL("../../LatamDigest/Resources
 const country = id => countries.find(c => c.id === id);
 const feed = key => feedConfigs.find(f => f.key === key);
 const article = (title, sourceName = "Example") => ({ title, sourceName,
-  url: `https://example.com/${encodeURIComponent(title)}`, publishedAt: new Date(Date.now() - 3600_000).toISOString() });
+  url: `https://example.com/${encodeURIComponent(title)}`, publishedAt: new Date(fixtureNow - 3600_000).toISOString() });
 const relevant = (id, key, title, source) => isRelevantArticle(article(title, source), country(id), feed(key), { lookbackDays: 14 });
 const models = "Aeromodelismo en General Alvear: pilotos de Argentina, Chile y Uruguay participaron de un festival internacional";
 const replicas = "EL FESTIVAL INTERNACIONAL DE RÉPLICAS REUNIÓ A PARTICIPANTES DE ARGENTINA, CHILE Y URUGUAY";

@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {originalPublisherDate} from '../src/publisherArticle.js';
@@ -7,7 +8,7 @@ import {fetchArticlesForFeed,fetchPublisherArticles} from '../scripts/generate-s
 import {publisherReadiness} from '../scripts/audit-publisher-coverage.mjs';
 const world=feedConfigs.find(f=>f.key==='world'),country={id:'GF',name:'French Guiana'};
 const title='Coopération entre l’Université de Guyane et l’UFPA : deux documents signés au Brésil';
-const date=days=>new Date(Date.now()-days*86400000).toISOString();
+const date=days=>new Date(fixtureNow-days*86400000).toISOString();
 const url='https://www.univ-guyane.fr/reviewed-cooperation';
 const instant=async()=>{};
 const rss=(headline=title,link=url,pub=date(0))=>`<rss><channel><item><title><![CDATA[${headline}]]></title><link>${link}</link><pubDate>${pub}</pubDate></item></channel></rss>`;

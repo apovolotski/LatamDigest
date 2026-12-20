@@ -1,9 +1,10 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';import assert from 'node:assert/strict';
 import {newsSitemapItems,fetchPublisherNewsSitemap} from '../src/publisherNewsSitemap.js';
 import {publisherIndexLinks,fetchPublisherIndex} from '../src/publisherIndex.js';
 import {fetchPublisherArticles,createFeedRequestContext,toArticle} from '../scripts/generate-static-feeds.mjs';
 import {feedConfigs,isRelevantArticle} from '../src/feedSearch.js';
-const date=days=>new Date(Date.now()-days*86400000).toISOString(),instant=async()=>{};
+const date=days=>new Date(fixtureNow-days*86400000).toISOString(),instant=async()=>{};
 const source={url:'https://publisher.example/news.xml',name:'Publisher',hosts:['publisher.example']};
 const sitemap=(body,p='news')=>`<urlset xmlns:${p}="http://www.google.com/schemas/sitemap-news/0.9">${body}</urlset>`;
 const entry=(title='Brazil technology research',pub=date(2),url='https://publisher.example/story',p='news')=>`<url><loc>${url}</loc><lastmod>${date(0)}</lastmod><${p}:news><${p}:title>${title}</${p}:title><${p}:publication_date>${pub}</${p}:publication_date></${p}:news></url>`;
@@ -100,7 +101,7 @@ test('the reviewed RPP gambling advertorial is excluded without blocking gamblin
 
 test('readiness counts independent publishers with expiry headroom, not endpoints or article volume',async()=>{
  const {publisherReadiness}=await import('../scripts/audit-publisher-coverage.mjs');
- const now=Date.now(),article=(sourceName,days)=>({sourceName,publishedAt:new Date(now-days*86400000).toISOString()});
+ const now=fixtureNow,article=(sourceName,days)=>({sourceName,publishedAt:new Date(now-days*86400000).toISOString()});
  assert.equal(publisherReadiness([article('A',1),article('A',2),article('A',3)],now).thin,true);
  assert.equal(publisherReadiness([article('A',1),article('A',2),article('B',12)],now).thin,true);
  assert.equal(publisherReadiness([article('A',1),article('A',2),article('B',10)],now).thin,false);

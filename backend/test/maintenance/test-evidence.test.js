@@ -1,3 +1,4 @@
+import { fixtureNow } from "../fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -16,7 +17,7 @@ test("adding passing feed/backend regressions does not create a false workflow f
   const run = { id: fixture.sourceRun, run_attempt: 1, event: "schedule", conclusion: "success",
     created_at: "2026-10-30T12:50:15Z", head_sha: "891f27ec1992fe1e2dd88b9782c4bb699cadce80" };
   const result = await inspectRun({ pages: async endpoint => endpoint.includes("/jobs") ? data.jobs : [],
-    runLogs: async () => data.logs }, "backend", run, Date.now());
+    runLogs: async () => data.logs }, "backend", run, fixtureNow);
   assert.equal(result.valid, true);
   assert.deepEqual(result.tests, { check: 162, "static-feeds": 146 });
   assert.deepEqual(result.audits, { check: 0, "static-feeds": 0 });

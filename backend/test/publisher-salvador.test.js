@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {publisherIndexLinks} from '../src/publisherIndex.js';
@@ -12,7 +13,7 @@ test('reviewed El Mundo title cards are bounded identities, not navigation, date
  assert.deepEqual(publisherIndexLinks(html,{...source,hosts:['other.example']}),[]);
 });
 test('SV crime survives earlier publishers failing and retains verified original dates instead of listing dates',async()=>{
- const publishedAt=new Date(Date.now()-4*86400000).toISOString();
+ const publishedAt=new Date(fixtureNow-4*86400000).toISOString();
  const fetchImpl=async u=>{
   if(u.href===url)return new Response(`<meta property="og:title" content="${title}"><meta property="article:published_time" content="${publishedAt}">`);
   if(u.hostname==='diario.elmundo.sv')return new Response(card(url,title)+card('https://diario.elmundo.sv/nacionales/undated','El Salvador homicidios sin fecha')+'<div class="article-date">2099-01-01</div>');

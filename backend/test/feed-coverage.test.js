@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -11,7 +12,7 @@ const countries = JSON.parse(await readFile(new URL("../../LatamDigest/Resources
 const getCountry = id => countries.find(country => country.id === id);
 const getFeed = key => feedConfigs.find(feed => feed.key === key);
 const story = (title, daysAgo = 0, key = title) => ({ title, url: `https://example.com/${encodeURIComponent(key)}`,
-  sourceName: "Example", publishedAt: new Date(Date.now() - daysAgo * 86_400_000).toISOString() });
+  sourceName: "Example", publishedAt: new Date(fixtureNow - daysAgo * 86_400_000).toISOString() });
 const rss = articles => `<rss><channel>${articles.map(article => `<item><title>${article.title}</title><link>${article.url}</link><source>${article.sourceName}</source><pubDate>${article.publishedAt}</pubDate></item>`).join("")}</channel></rss>`;
 const options = { fetchPublisher: async () => [], sleep: async () => {} };
 const cultureIncident = JSON.parse(await readFile(new URL("fixtures/suriname-culture.json", import.meta.url)));
@@ -200,7 +201,7 @@ test("RSS numeric publisher names and malformed items cannot fail the whole feed
   });
   assert.equal(result[0].sourceName, "442");
   assert.equal(toArticle(null, getCountry("AR"), getFeed("sports")), null);
-  assert.doesNotThrow(() => toArticle({ title: "News", link: "https://example.com", pubDate: new Date().toISOString(), source: { "#text": {} } }, getCountry("AR"), getFeed("sports")));
+  assert.doesNotThrow(() => toArticle({ title: "News", link: "https://example.com", pubDate: new Date(fixtureNow).toISOString(), source: { "#text": {} } }, getCountry("AR"), getFeed("sports")));
 });
 
 test("all RSS candidates are sorted before limiting and duplicate IDs are removed", async () => {
@@ -219,7 +220,7 @@ async function coverageFixture(t) {
   t.after(() => rm(destination, { recursive: true, force: true }));
   const country = getCountry("NI");
   const title = "Nicaragua: economía, política, empresas, deportes, tecnología, cultura, crimen y diplomacia";
-  const article = toArticle({ title, link: "https://example.com/story", pubDate: new Date().toISOString(), source: "Example" }, country, getFeed("top"));
+  const article = toArticle({ title, link: "https://example.com/story", pubDate: new Date(fixtureNow).toISOString(), source: "Example" }, country, getFeed("top"));
   await generateFeeds({ countries: [country], destination, fetchFeed: async () => [article] });
   return { destination, countries: [country] };
 }

@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
@@ -11,7 +12,7 @@ const cases=[
  ['SV','crime','El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto','La Prensa Gráfica',null]
 ];
 const feed=key=>feedConfigs.find(f=>f.key===key),country=id=>({id,name:id});
-const article=(title,sourceName,url='https://news.google.com/rss/articles/reviewed')=>({title,sourceName,url,publishedAt:new Date(Date.now()-86400000).toISOString()});
+const article=(title,sourceName,url='https://news.google.com/rss/articles/reviewed')=>({title,sourceName,url,publishedAt:new Date(fixtureNow-86400000).toISOString()});
 const relevant=(id,key,a)=>isRelevantArticle(a,country(id),feed(key),{lookbackDays:13});
 for(const [id,key,title,sourceName,host] of cases.slice(0,2))test(`reviewed ${sourceName} timestamp discrepancy requires direct original-date verification`,()=>{
  assert.equal(relevant(id,key,article(title,sourceName)),false);
@@ -52,7 +53,7 @@ test('verified forum and national school football routes retain country, topic a
  assert.equal(relevant('PR', 'world', forum), true);
  assert.equal(relevant('PR', 'business', forum), false);
  assert.equal(relevant('PR', 'world', {...forum, url: forum.url.replace('/en/', '/es/')}), false);
- assert.equal(relevant('PR', 'world', {...forum, publishedAt: new Date(Date.now() - 14 * 86400000).toISOString()}), false);
+ assert.equal(relevant('PR', 'world', {...forum, publishedAt: new Date(fixtureNow - 14 * 86400000).toISOString()}), false);
  const match = article('Naparima And Presentation College Into SSFL Intercol Knockout South Zone Semi-finals', 'IzzSo',
   'https://izzso.com/naparima-and-presentation-college-into-ssfl-intercol-knockout-south-zone-semi-finals/');
  assert.equal(relevant('TT', 'sports', match), true);
@@ -93,7 +94,7 @@ test('Puerto Rico sports backups require a verified match or league and actual b
  assert.equal(relevant('PR', 'sports', {...league, url: league.url.replace('/lbprc/', '/international/')}), false);
  assert.equal(relevant('PR', 'sports', {...league, title: 'League moves its media office'}), false);
  assert.equal(relevant('PR', 'sports', {
-  ...league, publishedAt: new Date(Date.now() - 14 * 86400000).toISOString()
+  ...league, publishedAt: new Date(fixtureNow - 14 * 86400000).toISOString()
  }), false);
  assert.equal(relevant('PR', 'sports', article(
   'Enactus Puerto Rico se corona campeón de la Copa Mundial 2026 en Brasil', 'NotiCel')), false);

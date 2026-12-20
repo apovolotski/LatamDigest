@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -12,7 +13,7 @@ import { toArticle } from "../scripts/generate-static-feeds.mjs";
 const country = { id: "NI", name: "Nicaragua" };
 const title = "Nicaragua: economía, política, empresas, deportes, tecnología, cultura, crimen y diplomacia";
 const article = () => toArticle({ title, link: "https://example.com/news", source: "Example",
-  pubDate: new Date(Date.now() - 3600_000).toISOString() }, country, { label: "Top" });
+  pubDate: new Date(fixtureNow - 3600_000).toISOString() }, country, { label: "Top" });
 const failure = (options = {}) => {
   const error = new FeedRequestError("http", { status: 503, retryable: true, ...options });
   error.attempts = 3;
@@ -49,17 +50,17 @@ const instant = async () => {};
 test("incident 39946815347: fresh Suriname culture replaces the lone aging story before validation", async t => {
   const f = await fixture(t), sr = { id: "SR", name: "Suriname" };
   const srArticle = () => toArticle({ title: "Suriname: politiek, bedrijven, sport, technologie, cultuur, criminaliteit, economie en diplomatie",
-    link: "https://example.com/sr-news", source: "Example", pubDate: new Date().toISOString() }, sr, { label: "Top" });
+    link: "https://example.com/sr-news", source: "Example", pubDate: new Date(fixtureNow).toISOString() }, sr, { label: "Top" });
   await generateFeeds({ ...f, countries: [sr], fetchFeed: async () => [srArticle()] });
   const file = path.join(f.destination, "countries/SR/category/culture.json");
   const old = srArticle();
   old.title = "Jeangu Macrooy keert terug naar Suriname voor gratis Potpourri Festival";
-  old.publishedAt = new Date(Date.now() - 13.2 * 86_400_000).toISOString();
+  old.publishedAt = new Date(fixtureNow - 13.2 * 86_400_000).toISOString();
   await writeFile(file, JSON.stringify([old]));
   const inputs = JSON.parse(await readFile(new URL("fixtures/suriname-culture.json", import.meta.url)));
   const status = await refreshFeeds({ ...f, countries: [sr], generate: options => generateFeeds({ ...options,
     fetchFeed: (country, feed) => feed.key !== "culture" ? Promise.resolve([srArticle()]) : fetchArticlesForFeed(country, feed, {
-      fetchPublisher: async () => [], fetchImpl: async () => new Response(`<rss><channel>${inputs.map((item, i) => `<item><title>${item.title}</title><link>https://example.com/culture-${i}</link><source>${item.sourceName}</source><pubDate>${new Date(Date.now() - item.daysAgo * 86_400_000).toISOString()}</pubDate></item>`).join("")}</channel></rss>`)
+      fetchPublisher: async () => [], fetchImpl: async () => new Response(`<rss><channel>${inputs.map((item, i) => `<item><title>${item.title}</title><link>https://example.com/culture-${i}</link><source>${item.sourceName}</source><pubDate>${new Date(fixtureNow - item.daysAgo * 86_400_000).toISOString()}</pubDate></item>`).join("")}</channel></rss>`)
     })
   }) });
   assert.equal(status.state, "healthy");
@@ -75,14 +76,14 @@ test("incident 41474100155: telecom fallback replaces an aging singleton and rem
   const f = await fixture(t), tt = { id: "TT", name: "Trinidad and Tobago" };
   const ttArticle = () => toArticle({
     title: "Trinidad and Tobago: politics, business, sports, technology, culture, crime, economy and diplomacy",
-    link: "https://example.com/tt-news", source: "Example", pubDate: new Date().toISOString()
+    link: "https://example.com/tt-news", source: "Example", pubDate: new Date(fixtureNow).toISOString()
   }, tt, { label: "Top" });
   await generateFeeds({ ...f, countries: [tt], fetchFeed: async () => [ttArticle()] });
   const file = path.join(f.destination, "countries/TT/category/tech.json");
   const old = { ...ttArticle(), title: "Trinidad and Tobago technology report",
-    publishedAt: new Date(Date.now() - 13.2 * 86_400_000).toISOString() };
+    publishedAt: new Date(fixtureNow - 13.2 * 86_400_000).toISOString() };
   await writeFile(file, JSON.stringify([old]));
-  const publishedAt = new Date(Date.now() - 3 * 86_400_000).toISOString();
+  const publishedAt = new Date(fixtureNow - 3 * 86_400_000).toISOString();
   let searches = 0;
   const status = await refreshFeeds({ ...f, countries: [tt], generate: options => generateFeeds({ ...options,
     fetchFeed: (country, feed) => feed.key !== "tech" ? Promise.resolve([ttArticle()]) : fetchArticlesForFeed(country, feed, {
@@ -171,7 +172,7 @@ test("one feed older than 24 hours blocks recovery even if the manifest is newly
   const f = await fixture(t);
   const file = path.join(f.destination, "manifest.json");
   const manifest = JSON.parse(await readFile(file));
-  manifest.countries[0].feeds.top.updatedAt = new Date(Date.now() - 25 * 3600_000).toISOString();
+  manifest.countries[0].feeds.top.updatedAt = new Date(fixtureNow - 25 * 3600_000).toISOString();
   await writeFile(file, JSON.stringify(manifest));
   const before = await f.snapshot();
   await assert.rejects(refreshFeeds({ ...f, sleep: instant, generate: unavailable }), /24-hour recovery limit/);
@@ -188,7 +189,7 @@ test("missing, unsafe, unrelated or expired cached stories cannot turn an outage
       const a = article();
       if (variant === "unsafe") a.url = "javascript:alert(1)";
       if (variant === "unrelated") a.title = "Argentina gana torneo";
-      if (variant === "old") a.publishedAt = new Date(Date.now() - 15 * 86_400_000).toISOString();
+      if (variant === "old") a.publishedAt = new Date(fixtureNow - 15 * 86_400_000).toISOString();
       await writeFile(file, JSON.stringify([a]));
     }
     await assert.rejects(refreshFeeds({ ...f, sleep: instant, generate: unavailable }), /incomplete or invalid/);
@@ -197,7 +198,8 @@ test("missing, unsafe, unrelated or expired cached stories cannot turn an outage
 });
 
 test("repeated cache checks never renew the original refresh timestamps", async t => {
-  const f = await fixture(t), before = await f.snapshot(), start = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: fixtureNow });
+  const f = await fixture(t), before = await f.snapshot(), start = fixtureNow;
   const first = await refreshFeeds({ ...f, sleep: instant, now: () => start + 23 * 3600_000, generate: unavailable });
   assert.equal(first.state, "degraded");
   await assert.rejects(refreshFeeds({ ...f, sleep: instant, now: () => start + 25 * 3600_000, generate: unavailable }), /24-hour recovery limit/);
@@ -249,7 +251,7 @@ test("invalid newly generated output fails without replacing a valid publication
   const f = await fixture(t), before = await f.snapshot();
   await assert.rejects(refreshFeeds({ ...f, sleep: instant, generate: async ({ destination }) => {
     await writeFile(path.join(destination, "countries/NI/top.json"), "[]");
-    return { succeeded: 10, manifest: { generatedAt: new Date().toISOString() } };
+    return { succeeded: 10, manifest: { generatedAt: new Date(fixtureNow).toISOString() } };
   } }), /Generated feed validation failed/);
   assert.deepEqual(await f.snapshot(), before);
 });
@@ -280,7 +282,7 @@ test("a partial refresh explicitly reports cached feeds without changing their t
 test("partial refresh cannot publish a cached feed older than 24 hours or renew its age", async t => {
   const f = await fixture(t), file = path.join(f.destination, "manifest.json");
   const manifest = JSON.parse(await readFile(file));
-  manifest.countries[0].feeds.world.updatedAt = new Date(Date.now() - 25 * 3600_000).toISOString();
+  manifest.countries[0].feeds.world.updatedAt = new Date(fixtureNow - 25 * 3600_000).toISOString();
   await writeFile(file, JSON.stringify(manifest));
   const before = await f.snapshot();
   await assert.rejects(refreshFeeds({ ...f,
@@ -314,7 +316,7 @@ test("a first healthy publication can be created without any prior cache", async
 test("articles that expire between schedules are pruned without expiring an otherwise valid feed", async t => {
   const f = await fixture(t);
   const file = path.join(f.destination, "countries/NI/top.json");
-  const old = { ...article(), url: "https://example.com/old-story", publishedAt: new Date(Date.now() - 14 * 86_400_000 - 3600_000).toISOString() };
+  const old = { ...article(), url: "https://example.com/old-story", publishedAt: new Date(fixtureNow - 14 * 86_400_000 - 3600_000).toISOString() };
   const { articleID } = await import("../src/articleIdentity.js");
   old.id = articleID(old.url);
   await writeFile(file, JSON.stringify([article(), old]));
@@ -333,7 +335,8 @@ test("articles that expire between schedules are pruned without expiring an othe
 });
 
 test("cached publication remains valid for a full day after publication, including across midnight", async t => {
-  const f = await fixture(t), now = Date.now();
+  t.mock.timers.enable({ apis: ["Date"], now: fixtureNow });
+  const f = await fixture(t), now = fixtureNow;
   const file = path.join(f.destination, "countries/NI/top.json");
   const { articleID } = await import("../src/articleIdentity.js");
   const nearExpiry = { ...article(), url: "https://example.com/near-expiry", publishedAt: new Date(now - 13.5 * 86_400_000).toISOString() };
@@ -358,9 +361,9 @@ test("new output must satisfy the publication freshness margin before replacing 
   await assert.rejects(refreshFeeds({ ...f, sleep: instant, generate: async ({ destination }) => {
     const file = path.join(destination, "countries/NI/top.json");
     const articles = JSON.parse(await readFile(file));
-    articles[0].publishedAt = new Date(Date.now() - 13.5 * 86_400_000).toISOString();
+    articles[0].publishedAt = new Date(fixtureNow - 13.5 * 86_400_000).toISOString();
     await writeFile(file, JSON.stringify(articles));
-    return { succeeded: 10, manifest: { generatedAt: new Date().toISOString() } };
+    return { succeeded: 10, manifest: { generatedAt: new Date(fixtureNow).toISOString() } };
   } }), /Generated feed validation failed/);
   assert.deepEqual(await f.snapshot(), before);
 });

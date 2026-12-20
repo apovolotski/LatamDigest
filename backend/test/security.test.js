@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -8,7 +9,7 @@ import { toArticles } from '../src/articleMapper.js';
 import { FeedRequestError } from '../src/rssClient.js';
 import { generateFeeds, toArticle } from '../scripts/generate-static-feeds.mjs';
 
-const article = { id: articleID('https://example.com/story'), title: 'Election news', url: 'https://example.com/story', sourceName: 'Example', publishedAt: new Date(Date.now() - 3600_000).toISOString() };
+const article = { id: articleID('https://example.com/story'), title: 'Election news', url: 'https://example.com/story', sourceName: 'Example', publishedAt: new Date(fixtureNow - 3600_000).toISOString() };
 const story = { headline: article.title, source_url: article.url, source_name: article.sourceName, category: 'politics', summary: 'Summary', why_it_matters: 'Impact' };
 const digest = { generated_at: article.publishedAt, stories: [story] };
 

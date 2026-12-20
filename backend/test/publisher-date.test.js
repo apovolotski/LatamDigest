@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {originalPublisherDate,verifyPublisherArticle} from '../src/publisherArticle.js';
@@ -5,7 +6,7 @@ import {createFeedRequestContext,fetchPublisherArticles} from '../scripts/genera
 import {feedConfigs} from '../src/feedSearch.js';
 import {articleID} from '../src/articleIdentity.js';
 const title='Argentina technology researchers develop software',url='https://buenosairesherald.com/reviewed-story';
-const date=days=>new Date(Date.now()-days*86400000).toISOString();
+const date=days=>new Date(fixtureNow-days*86400000).toISOString();
 const source={hosts:['buenosairesherald.com']};
 const article=()=>({id:articleID(url),title,url,publishedAt:date(0),sourceName:'Buenos Aires Herald'});
 const page=(published,modified=date(0),headline=title)=>`<meta property="og:title" content="${headline}"><meta property="article:published_time" content="${published}"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'NewsArticle',headline,datePublished:published,dateModified:modified}]})}</script>`;

@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -22,7 +23,7 @@ const cases = [
   ["PE", "business", mural, "Perú anuncia nuevas inversiones empresariales", "El Comercio Perú"]
 ];
 const article = title => ({ title, sourceName: "Example News", url: `https://example.com/${encodeURIComponent(title)}`,
-  publishedAt: new Date(Date.now() - 3600_000).toISOString() });
+  publishedAt: new Date(fixtureNow - 3600_000).toISOString() });
 const relevant = (id, key, title) => isRelevantArticle(article(title), country(id), feed(key), { lookbackDays: 14 });
 
 test("an agency's workplace culture needs independent arts evidence", () => {
@@ -58,7 +59,7 @@ test("live selection rejects contextual false positives and retains original new
     const selected = await fetchArticlesForFeed(country(id), feed(key), { sleep: async () => {}, fetchImpl: async () => new Response(xml) });
     assert.deepEqual(selected.map(a => a.title), [replacement]);
     assert.equal(selected[0].publishedAt, items[1].publishedAt);
-    assert.equal(isRelevantArticle({ ...items[1], publishedAt: new Date(Date.now() - 15 * 86400_000).toISOString() }, country(id), feed(key), { lookbackDays: 14 }), false);
+    assert.equal(isRelevantArticle({ ...items[1], publishedAt: new Date(fixtureNow - 15 * 86400_000).toISOString() }, country(id), feed(key), { lookbackDays: 14 }), false);
     assert.equal(isRelevantArticle(items[1], country("PY"), feed(key), { lookbackDays: 14 }), false);
   }
 });

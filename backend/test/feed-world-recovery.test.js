@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -13,7 +14,7 @@ const world = feedConfigs.find(f => f.key === "world");
 const title = "United States calls for ending UN decolonization committee, citing Puerto Rico hearings";
 const article = (headline, daysAgo = 1) => toArticle({ title: headline,
   link: `https://example.com/${encodeURIComponent(headline)}`, source: "Example",
-  pubDate: new Date(Date.now() - daysAgo * 86_400_000).toISOString() }, country, world);
+  pubDate: new Date(fixtureNow - daysAgo * 86_400_000).toISOString() }, country, world);
 const rss = articles => `<rss><channel>${articles.map(a => `<item><title>${a.title}</title><link>${a.url}</link><source>${a.sourceName}</source><pubDate>${a.publishedAt}</pubDate></item>`).join("")}</channel></rss>`;
 const old = () => article("La embajada de Trump interrogó a Colau por la flotilla antes de impedirle viajar a Puerto Rico", 13.2);
 
@@ -98,7 +99,7 @@ test("French Guiana World can be unavailable without blocking verified feeds, an
   const options = { destination: path.join(folder, "api"), countries: [gf], summaryFile: null };
   const headline = "Guyane: économie, politique, entreprises, sports, technologie, culture, crime et diplomatie";
   const story = toArticle({ title: headline, link: "https://example.com/guyane",
-    source: "Example", pubDate: new Date().toISOString() }, gf, world);
+    source: "Example", pubDate: new Date(fixtureNow).toISOString() }, gf, world);
   const generate = unavailable => o => generateFeeds({ ...o,
     fetchFeed: async (_, feed) => unavailable && feed.key === "world" ? [] : [story]
   });

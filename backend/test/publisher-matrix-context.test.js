@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -19,7 +20,7 @@ const cases=[
  ['UY','crime','Justicia desestimó millonaria demanda de Luisana Lopilato por un comercial en Uruguay','Uruguay investiga asesinato y demanda por uso de imagen comercial']
 ];
 for(const [id,key,rejected,retained]of cases)test(`publisher review ${id}/${key}: ambiguous words require independent category evidence in live and cached recovery`,async()=>{
- const c=countries.find(c=>c.id===id),f=feedConfigs.find(f=>f.key===key),source=publisherSourcesFor(c,f).find(source=>!source.kind),date=new Date().toISOString();
+ const c=countries.find(c=>c.id===id),f=feedConfigs.find(f=>f.key===key),source=publisherSourcesFor(c,f).find(source=>!source.kind),date=new Date(fixtureNow).toISOString();
  const make=title=>toArticle({title,source:source.name,pubDate:date,link:`https://${source.hosts[0]}/${encodeURIComponent(title)}`},c,f);
  const bad=make(rejected),good=make(retained);
  assert.equal(isRelevantArticle(bad,c,f,{lookbackDays:13}),false);

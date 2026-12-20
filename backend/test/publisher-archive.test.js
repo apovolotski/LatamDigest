@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fetchPublisherArchive} from '../src/publisherArchive.js';
@@ -7,7 +8,7 @@ import {feedConfigs,isRelevantArticle} from '../src/feedSearch.js';
 import {verifyPublisherArticle} from '../src/publisherArticle.js';
 const source={url:'https://publisher.example/wp-json/wp/v2/posts',kind:'wordpress'};
 const instant=async()=>{};
-const date=days=>new Date(Date.now()-days*86400000).toISOString();
+const date=days=>new Date(fixtureNow-days*86400000).toISOString();
 const post=(id=1)=>({id,date_gmt:date(2).slice(0,19),link:`https://publisher.example/news/${id}`,title:{rendered:`Report ${id}`}});
 
 test('publisher archives discover beyond short RSS lists, preserve GMT publication dates and share one bounded request set',async()=>{

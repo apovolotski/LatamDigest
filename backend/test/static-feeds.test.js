@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -10,7 +11,7 @@ import { fetchArticlesForFeed, generateFeeds } from "../scripts/generate-static-
 const country = { id: "MX", name: "Mexico" };
 const top = { key: "top", label: "Top", query: () => "Mexico when:3d" };
 const latest = { ...top, key: "latest", label: "Latest" };
-const article = { title: "News", url: "https://example.com/story", publishedAt: new Date(Date.now() - 3600_000).toISOString() };
+const article = { title: "News", url: "https://example.com/story", publishedAt: new Date(fixtureNow - 3600_000).toISOString() };
 const xml = `<rss version="2.0"><channel><item><title>News - Example</title><link>${article.url}</link><source>Example</source><pubDate>${article.publishedAt}</pubDate></item></channel></rss>`;
 const noWait = { sleep: async () => {}, random: () => 0 };
 
@@ -163,7 +164,7 @@ test("partial refresh retains recent cache and timestamp, expires cache older th
   assert.equal(manifest.countries[0].feeds.top.updatedAt, first.countries[0].feeds.top.updatedAt);
   assert.equal(manifest.countries[0].feeds.top.stale, true);
   assert.deepEqual(JSON.parse(await readFile(path.join(destination, "countries/MX/top.json"))), [article]);
-  manifest.countries[0].feeds.top.updatedAt = new Date(Date.now() - 25 * 3600_000).toISOString();
+  manifest.countries[0].feeds.top.updatedAt = new Date(fixtureNow - 25 * 3600_000).toISOString();
   await writeFile(manifestPath, JSON.stringify(manifest));
   await generateFeeds({ ...options, fetchFeed });
   manifest = JSON.parse(await readFile(manifestPath));

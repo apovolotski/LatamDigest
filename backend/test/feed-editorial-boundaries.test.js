@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -373,7 +374,7 @@ test("live RSS filtering rejects spam and geographic confusion with original dat
     ["AR", "business", diplomat, "Argentina anuncia nuevas inversiones empresariales"],
     ["NI", "business", tradeProfile, "Nicaragua anuncia nuevas inversiones empresariales"]
   ]) {
-    const items = [bad, good].map(title => ({ ...article(title, Date.now()), sourceName: sourceFor(title) }));
+    const items = [bad, good].map(title => ({ ...article(title, fixtureNow), sourceName: sourceFor(title) }));
     const xml = `<rss><channel>${items.map(a => `<item><title>${a.title.replaceAll("&", "&amp;")}</title><link>${a.url}</link><source>${a.sourceName}</source><pubDate>${a.publishedAt}</pubDate></item>`).join("")}</channel></rss>`;
     const result = await fetchArticlesForFeed(country(id), feed(key), { sleep: async () => {}, fetchImpl: async () => new Response(xml) });
     assert.deepEqual(result.map(a => a.title), [good]);
@@ -402,8 +403,8 @@ test("cached recovery cannot restore newly identified spam or semantic errors", 
     const destination = await mkdtemp(path.join(tmpdir(), "latam-editorial-cache-"));
     t.after(() => rm(destination, { recursive: true, force: true }));
     const options = { destination, countries: [country(id)], feeds: [feed(key), feed("top")] };
-    await generateFeeds({ ...options, fetchFeed: async () => [{ ...article(bad, Date.now()), sourceName: sourceFor(bad) }] });
-    await generateFeeds({ ...options, fetchFeed: async (_, f) => f.key === key ? [] : [article(`${country(id).name} news`, Date.now())] });
+    await generateFeeds({ ...options, fetchFeed: async () => [{ ...article(bad, fixtureNow), sourceName: sourceFor(bad) }] });
+    await generateFeeds({ ...options, fetchFeed: async (_, f) => f.key === key ? [] : [article(`${country(id).name} news`, fixtureNow)] });
     const manifest = JSON.parse(await readFile(path.join(destination, "manifest.json")));
     assert.equal(manifest.countries[0].feeds[key].count, 0);
     assert.equal(manifest.countries[0].feeds[key].updatedAt, null);

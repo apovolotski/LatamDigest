@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fetchArticlesForFeed} from '../scripts/generate-static-feeds.mjs';
@@ -10,7 +11,7 @@ const fixtures = [
 ];
 
 async function recover(fixture, {title=fixture.title, ageDays=3, pageDate=true, unsafe=false}={}) {
-  const date=new Date(Date.now()-ageDays*86400000).toISOString().slice(0,19)+'.000Z';
+  const date=new Date(fixtureNow-ageDays*86400000).toISOString().slice(0,19)+'.000Z';
   const url=`https://${unsafe?'unreviewed.example':fixture.host}/reviewed-news`;
   const calls=[];
   const fetchImpl=async u=>{

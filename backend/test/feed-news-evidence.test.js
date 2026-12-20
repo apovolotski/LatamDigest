@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -25,7 +26,7 @@ const cases = [
   ["VE", "crime", oldRadio, "Venezuela investiga un crimen", "Tele13 Radio"]
 ];
 const article = title => ({ title, sourceName: "Howl.Link", url: `https://example.com/${encodeURIComponent(title)}`,
-  publishedAt: new Date(Date.now() - 3600_000).toISOString() });
+  publishedAt: new Date(fixtureNow - 3600_000).toISOString() });
 const relevant = (id, key, title) => isRelevantArticle(article(title), country(id), feed(key), { lookbackDays: 14 });
 
 test("a trailing Ecuador al Día credit cannot supply national evidence", () => {
@@ -40,7 +41,7 @@ test("a trailing Ecuador al Día credit cannot supply national evidence", () => 
   assert.equal(relevant("MX", "culture", bad), true);
   assert.equal(relevant("EC", "culture", "Ecuador al Día presenta una exposición de arte ecuatoriano"), true);
   assert.equal(relevant("EC", "culture", "Ecuador celebra el Día de los Muertos con música"), true);
-  const stale = { ...article(good), publishedAt: new Date(Date.now() - 15 * 86400_000).toISOString() };
+  const stale = { ...article(good), publishedAt: new Date(fixtureNow - 15 * 86400_000).toISOString() };
   assert.equal(isRelevantArticle(stale, country("EC"), feed("culture"), { lookbackDays: 14 }), false);
 });
 

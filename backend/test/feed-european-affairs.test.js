@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -8,7 +9,7 @@ import { fetchArticlesForFeed, generateFeeds } from "../scripts/generate-static-
 const country = { id: "GF", name: "French Guiana" };
 const world = feedConfigs.find(f => f.key === "world");
 const title = "Le vice-président exécutif de la Commission européenne Raffaele Fitto en visite en Guadeloupe, à Saint-Martin, en Martinique et en Guyane pour discuter de la politique de cohésion et de la stratégie de l’UE en faveur des RUP";
-const story = (headline, days = 0) => ({ title: headline, url: `https://example.com/${encodeURIComponent(headline)}`, sourceName: "Outremers360", publishedAt: new Date(Date.now() - days * 86400000).toISOString() });
+const story = (headline, days = 0) => ({ title: headline, url: `https://example.com/${encodeURIComponent(headline)}`, sourceName: "Outremers360", publishedAt: new Date(fixtureNow - days * 86400000).toISOString() });
 const rss = articles => `<rss><channel>${articles.map(a => `<item><title>${a.title}</title><link>${a.url}</link><source>${a.sourceName}</source><pubDate>${a.publishedAt}</pubDate></item>`).join("")}</channel></rss>`;
 
 test("incident 43212001512: French Guiana's bounded fallback finds European affairs before the singleton expires", async () => {

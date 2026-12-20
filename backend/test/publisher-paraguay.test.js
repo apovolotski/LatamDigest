@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {publisherIndexLinks} from '../src/publisherIndex.js';
@@ -12,7 +13,7 @@ test('La Nacion political news cards permit only reviewed dated HTTPS article pa
  assert.deepEqual(publisherIndexLinks(card(url,title),{...source,hosts:['other.example']}),[]);
 });
 test('PY world survives rolling RSS eviction using a separate publisher and original article metadata',async()=>{
- const publishedAt=new Date(Date.now()-2*86400000).toISOString();
+ const publishedAt=new Date(fixtureNow-2*86400000).toISOString();
  const fetchImpl=async u=>{
   if(u.href===url)return new Response(`<script type="application/ld+json">${JSON.stringify({'@type':'NewsArticle',headline:title,datePublished:publishedAt,url})}</script>`);
   if(u.href===source.url)return new Response(card(url,title));

@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { articleID } from "../src/articleIdentity.js";
@@ -12,9 +13,9 @@ const navyHeadline = "Armada y Guardia Costera de Estados Unidos analizan operac
 const energyHeadline = "Proyecto eléctrico con Puerto Rico enfrenta cuestionamientos por suministro local y beneficios para RD";
 
 test("PR/world recovers from two independent publishers when the news search and all previous sources return no stories", async () => {
-  const publishedAt = new Date(Date.now() - 4 * 86_400_000).toISOString();
-  const entryDate = new Date(Date.now() - 86_400_000).toISOString();
-  const oldDate = new Date(Date.now() - 13.5 * 86_400_000).toISOString();
+  const publishedAt = new Date(fixtureNow - 4 * 86_400_000).toISOString();
+  const entryDate = new Date(fixtureNow - 86_400_000).toISOString();
+  const oldDate = new Date(fixtureNow - 13.5 * 86_400_000).toISOString();
   const navyURL = "https://armada.mil.do/noticias/cooperacion/";
   const oldURL = "https://armada.mil.do/noticias/cooperacion-anterior/";
   const energyURL = "https://ehplus.do/proyecto-electrico/";
@@ -62,7 +63,7 @@ test("PR/world recovers from two independent publishers when the news search and
 
 test("Puerto Rico World requires an actual cross-border project or other affairs evidence", () => {
   const relevant = title => isRelevantArticle({
-    title, publishedAt: new Date().toISOString(), url: "https://ehplus.do/noticia/"
+    title, publishedAt: new Date(fixtureNow).toISOString(), url: "https://ehplus.do/noticia/"
   }, puertoRico, world, { lookbackDays: 13 });
   assert.equal(relevant(energyHeadline), true);
   assert.equal(relevant(navyHeadline), true);
@@ -81,8 +82,8 @@ const prensaPost = "https://articulos.prensaabierta.com/wp-json/wp/v2/posts/8822
 const prensaSource = publisherSourcesFor(puertoRico, world).find(source => source.name === "Prensa Abierta");
 
 test("Puerto Rico World can use the original date on Prensa Abierta's linked publisher record", async () => {
-  const original = new Date(Date.now() - 86_400_000).toISOString().slice(0, 19);
-  const discovery = new Date().toISOString().slice(0, 19);
+  const original = new Date(fixtureNow - 86_400_000).toISOString().slice(0, 19);
+  const discovery = new Date(fixtureNow).toISOString().slice(0, 19);
   const articles = await fetchPublisherArticles(puertoRico, world, { fetchImpl: async url => {
     assert.notEqual(url.hostname, "news.google.com");
     if (url.hostname === prensaHost && url.searchParams.get("search") === "embajador") {
@@ -133,7 +134,7 @@ test("Prensa Abierta date verification requires a matching original page and pub
 
 test("The reviewed Malta headline does not extend to unreviewed publishers or stories", () => {
   const article = { title: prensaHeadline, url: prensaURL, sourceName: "Prensa Abierta",
-    publishedAt: new Date().toISOString() };
+    publishedAt: new Date(fixtureNow).toISOString() };
   assert.equal(isRelevantArticle(article, puertoRico, world, { lookbackDays: 13 }), true);
   assert.equal(isRelevantArticle({ ...article, url: "https://example.com/related/" }, puertoRico, world, { lookbackDays: 13 }), false);
   assert.equal(isRelevantArticle({ ...article, title: "Puerto Rico y Malta protagonizan una muestra cultural" },

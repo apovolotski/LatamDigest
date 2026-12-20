@@ -11,6 +11,22 @@ npm run generate:static --workspace=@latam-digest/static-feeds
 npm run check:coverage --workspace=@latam-digest/static-feeds
 ```
 
+### Test clocks
+
+Backend Checks runs `npm run check:clocks` through the full backend's `npm run check` on pull requests and pushes. After a full `npm ci`, run it locally from `backend/`. The check parses JavaScript under `test/`, including nested helpers, without executing those files. It reports live clock references with file and line numbers. The parser is a development dependency and is absent from the isolated feed install.
+
+Use `fixtureNow` from `test/fixture-time.js` for recent sample data. Derive expected dates from the actual input. For deadlines, retries and age boundaries, inject a known time or use a test-scoped Date mock so the code under test sees the same clock. Advance it explicitly and assert the exact result. Keep the expected time in a variable even when Date is mocked.
+
+```js
+const now = Date.parse("2026-12-20T12:04:47.750Z");
+t.mock.timers.enable({ apis: ["Date"], now });
+// Prepare the original cache here.
+t.mock.timers.tick(49 * 3_600_000);
+const expected = new Date(now + 49 * 3_600_000).toISOString();
+```
+
+### Feed generation
+
 The generator reads Google News RSS and writes `docs/api/countries.json`, `manifest.json`, and country/category feeds. It uses browser-safe URLs, stable article IDs, and atomic file replacements. Invalid publication dates are rejected. Failed or empty upstream responses preserve recent successful data for at most 24 hours; a partially successful refresh retains the original update time and marks those feeds stale. The low-level generator fails if every feed fails. The production command stages output and validates it before replacing the publication; the recovery behavior for provider outages is described below.
 
 RSS requests have a 20-second deadline covering headers and body, with at most three attempts. Network failures, timeouts, HTTP 408/429/5xx, and invalid RSS responses use exponential backoff with jitter. `Retry-After` seconds and dates are honored; a delay over 60 seconds ends that request instead of retrying too soon. Permanent HTTP failures and valid empty feeds are not retried. Five consecutive exhausted Google requests stop further Google requests during that generation; independent publisher recovery continues. Empty feeds do not count toward that circuit breaker. The generator also has a 20-minute overall deadline and the Actions generation step has a 22-minute backstop inside the 30-minute job.

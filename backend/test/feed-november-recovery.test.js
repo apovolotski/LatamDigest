@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { feedConfigs, searchPlans, isRelevantArticle } from '../src/feedSearch.js';
@@ -8,7 +9,7 @@ const military = 'Puerto Rico: Posible base de apoyo para una intervención mili
 const goalkeeper = 'FC Groningen doelman Etienne Vaessen mag vier wedstrijden niet voor Suriname spelen wegens schorsing';
 const make = (title, country, feed, days = 1, source = 'Example') => toArticle({ title, source,
   link: `https://example.com/${encodeURIComponent(title)}`,
-  pubDate: new Date(Date.now() - days * 86400000).toISOString() }, country, feed);
+  pubDate: new Date(fixtureNow - days * 86400000).toISOString() }, country, feed);
 const relevant = (title, c, f, days = 1) => isRelevantArticle(make(title, c, f, days), c, f, { lookbackDays: 14 });
 
 test('Dutch national goalkeeper and international-match reporting retain sports and country boundaries', () => {

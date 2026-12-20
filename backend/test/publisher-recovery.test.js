@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, readdir, rm } from 'node:fs/promises';
@@ -15,7 +16,7 @@ const politics = feedConfigs.find(f => f.key === 'politics'), economy = feedConf
 const ttTitle = 'US Assistant Secretary Of State Juan Pablo Segura To Visit T&T On November 16th';
 const gfTitle = "Les entreprises guyanaises ont créé 1,8 milliard d'euros de valeur ajoutée en 2024";
 const instant = async () => {};
-const date = days => new Date(Date.now() - days * 86400000).toISOString();
+const date = days => new Date(fixtureNow - days * 86400000).toISOString();
 const item = (title = ttTitle, link = 'https://www.ttt.live/reviewed-report/', days = 2) => ({ title, link, pubDate: date(days) });
 const xml = items => `<rss><channel>${items.map(i => `<item><title><![CDATA[${i.title}]]></title><link><![CDATA[${i.link}]]></link><pubDate>${i.pubDate}</pubDate></item>`).join('')}</channel></rss>`;
 const direct = items => async () => new Response(xml(items));
@@ -106,7 +107,9 @@ test('failed independent publisher preserves the original provider error without
 });
 
 test('incident 43748698009: primary outage plus aging singleton recovers atomically using a fresh publisher report',async t=>{
+  t.mock.timers.enable({ apis: ["Date"], now: fixtureNow });
   const f=await fixture(t);
+  t.mock.timers.tick(1000);
   const status=await refreshFeeds({...f.options,generate:outage,recover:f.recover,sleep:instant});
   assert.equal(status.refreshedFeeds,1);assert.equal(status.cachedFeeds,9);assert.equal(status.mode,'refreshed');assert.equal(status.state,'degraded');
   const current=JSON.parse(await readFile(f.manifestFile));
@@ -116,7 +119,7 @@ test('incident 43748698009: primary outage plus aging singleton recovers atomica
   }
   assert.equal(JSON.parse(await readFile(f.file))[0].title,ttTitle);
   assert.deepEqual((await checkCoverage({...f.options,minimumFreshnessMs:86400000})).issues,[]);
-  assert.deepEqual(validateHealth({manifest:current,health:status,now:Date.now(),total:10}).issues,[]);
+  assert.deepEqual(validateHealth({manifest:current,health:status,now:fixtureNow+1000,total:10}).issues,[]);
 });
 
 test('publisher recovery still blocks expired cache in any other feed and preserves the old publication',async t=>{

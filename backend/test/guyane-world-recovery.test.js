@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp, readFile, writeFile, rm} from 'node:fs/promises';
@@ -12,7 +13,7 @@ import {checkCoverage} from '../scripts/check-feed-coverage.mjs';
 const country={id:'GF',name:'French Guiana'}, world=feedConfigs.find(f=>f.key==='world');
 const title='Guyane. Fonds européens : logement, eau, défense, les nouvelles orientations de la Collectivité Territoriale';
 const url='https://www.karibinfo.com/news/guyane-fonds-europeens-logement-eau-defense-les-nouvelles-orientations-de-la-collectivite-territoriale/';
-const date=days=>new Date(Date.now()-days*86400000).toISOString();
+const date=days=>new Date(fixtureNow-days*86400000).toISOString();
 const article=(days=6)=>toArticle({title,link:url,pubDate:date(days),source:'KARIBINFO'},country,world);
 const instant=async()=>{};
 
@@ -63,6 +64,7 @@ test('fresh archive discovery cannot renew an expired original Karibinfo story',
 });
 
 test('aging Guyane world singleton recovers through the atomic pipeline without using expired feed cache',async t=>{
+  t.mock.timers.enable({ apis: ["Date"], now: fixtureNow });
   const dir=await mkdtemp(path.join(tmpdir(),'latam-guyane-world-'));t.after(()=>rm(dir,{recursive:true,force:true}));
   const destination=path.join(dir,'api'),countries=[country];
   const generic=toArticle({title:'Guyane politics business football technology music crime economy diplomacy',link:'https://example.com/guyane',source:'Example',pubDate:date(1)},country,world);
@@ -78,5 +80,5 @@ test('aging Guyane world singleton recovers through the atomic pipeline without 
     generate:o=>generateFeeds({...o,fetchFeed:(c,f)=>f.key==='world'?fetchArticlesForFeed(c,f,live):[generic]})});
   assert.equal(status.state,'healthy');assert.equal(status.refreshedFeeds,10);assert.equal(status.cachedFeeds,0);
   const current=JSON.parse(await readFile(worldFile));assert.equal(current[0].publishedAt,originalDate);assert.equal(current[0].url,url);
-  const horizon=await checkCoverage({destination,countries,now:Date.now()+86400000});assert.deepEqual(horizon.issues,[]);
+  const horizon=await checkCoverage({destination,countries,now:fixtureNow+86400000});assert.deepEqual(horizon.issues,[]);
 });

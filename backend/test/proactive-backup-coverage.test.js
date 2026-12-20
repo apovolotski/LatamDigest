@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fetchArticlesForFeed } from "../scripts/generate-static-feeds.mjs";
@@ -7,8 +8,8 @@ const world = feedConfigs.find(feed => feed.key === "world");
 
 test("three eligible but nearly expiring search results still trigger direct publisher recovery", async () => {
   const country = { id: "PR", name: "Puerto Rico" };
-  const oldDate = new Date(Date.now() - 12 * 86_400_000).toISOString();
-  const freshDate = new Date(Date.now() - 2 * 86_400_000).toISOString();
+  const oldDate = new Date(fixtureNow - 12 * 86_400_000).toISOString();
+  const freshDate = new Date(fixtureNow - 2 * 86_400_000).toISOString();
   let searches = 0;
   let backups = 0;
   const feed = `<rss><channel>${["España", "México", "Canadá"].map((partner, i) =>
@@ -31,19 +32,19 @@ test("reviewed French Guiana cross-border report qualifies without generalizing 
   const country = { id: "GF", name: "French Guiana" };
   const title = "Bioéconomie : la Guyane joue collectif en Amazonie !";
   const url = "https://www.ewag.fr/articles/bioeconomie-la-guyane-joue-collectif-en-amazonie/";
-  const publishedAt = new Date(Date.now() - 86_400_000).toISOString();
+  const publishedAt = new Date(fixtureNow - 86_400_000).toISOString();
   const relevant = article => isRelevantArticle(article, country, world, { lookbackDays: 13 });
   assert.equal(relevant({ title, url, publishedAt }), true);
   assert.equal(relevant({ title, url: "https://example.com/unverified", publishedAt }), false);
   assert.equal(relevant({ title: "La Guyane joue collectif en Amazonie : nouvelle compétition", url, publishedAt }), false);
-  assert.equal(relevant({ title, url, publishedAt: new Date(Date.now() - 14 * 86_400_000).toISOString() }), false);
+  assert.equal(relevant({ title, url, publishedAt: new Date(fixtureNow - 14 * 86_400_000).toISOString() }), false);
 });
 
 test("Trinidad's reviewed energy talks require both participants and an explicit negotiation subject", () => {
   const country = { id: "TT", name: "Trinidad and Tobago" };
   const title = "Delegación de Trinidad y Tobago arriba a Venezuela para revisar acuerdos energéticos";
   const relevant = candidate => isRelevantArticle({
-    title: candidate, url: "https://elcooperante.com/noticia/", publishedAt: new Date().toISOString()
+    title: candidate, url: "https://elcooperante.com/noticia/", publishedAt: new Date(fixtureNow).toISOString()
   }, country, world, { lookbackDays: 13 });
   assert.equal(relevant(title), true);
   assert.equal(relevant(title.replace("Venezuela", "Tobago")), false);
@@ -51,7 +52,7 @@ test("Trinidad's reviewed energy talks require both participants and an explicit
 });
 
 test("backup inventory does not rely on fixture dashboards, a translated Guyana oil story, or a match prediction", () => {
-  const recent = new Date().toISOString();
+  const recent = new Date(fixtureNow).toISOString();
   const relevant = (id, name, key, sourceName, title) => isRelevantArticle(
     { title, sourceName, publishedAt: recent, url: "https://example.com/story" },
     { id, name }, feedConfigs.find(feed => feed.key === key), { lookbackDays: 13 });

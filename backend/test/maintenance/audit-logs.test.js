@@ -1,3 +1,4 @@
+import { fixtureNow } from "../fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -29,7 +30,7 @@ test("incident 41087545388: original backend logs verify even when CLI step labe
   }
   const api = { pages: async endpoint => endpoint.includes("/jobs") ? fixture.jobs : [],
     runLogs: async (_run, jobs) => readJobLogArchive(Buffer.from(fixture.archiveBase64, "base64"), jobs) };
-  const result = await inspectRun(api, "backend", run, Date.now());
+  const result = await inspectRun(api, "backend", run, fixtureNow);
   assert.equal(result.valid, true);
   assert.deepEqual(result.issues, []);
   assert.deepEqual(result.audits, { check: 0, "static-feeds": 0 });
@@ -100,7 +101,7 @@ test("successful reinspection replaces the false result while preserving inciden
     alerts: { original: { problems: ["Backend Checks remains failed"] } }, milestone: { backend: { runIds: [1] } } };
   const untouched = structuredClone({ receipts: state.receipts, alerts: state.alerts, milestone: state.milestone });
   const api = { pages: async endpoint => endpoint.includes("/jobs") ? fixture.jobs : [], runLogs: async () => fixture.logs };
-  recordInspection(state, run, await inspectRun(api, "backend", run, Date.now()));
+  recordInspection(state, run, await inspectRun(api, "backend", run, fixtureNow));
   const updated = state.inspected[`${run.id}:1`];
   assert.equal(updated.valid, true);
   assert.deepEqual(updated.verificationHistory[0].issues, prior.issues);

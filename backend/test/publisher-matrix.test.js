@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, mkdtemp, rm, writeFile} from 'node:fs/promises';
@@ -11,7 +12,7 @@ import {checkCoverage} from '../scripts/check-feed-coverage.mjs';
 import {validateHealth} from '../src/watchdogPolicy.js';
 const countries=JSON.parse(await readFile(new URL('../../LatamDigest/Resources/Countries.json',import.meta.url)));
 const instant=async()=>{};
-const date=days=>new Date(Date.now()-days*86400000).toISOString();
+const date=days=>new Date(fixtureNow-days*86400000).toISOString();
 const title=(c,f)=>`${c.id==='GF'?'Guyane':c.name}: ${{top:'news report',latest:'news update',politics:'election results',business:'company expands business',sports:'football team wins',tech:'technology researchers develop software',culture:'museum opens art exhibition',crime:'police arrest murder suspect',economy:'inflation falls as economy grows',world:'diplomacy and foreign relations with Canada'}[f.key]}`;
 const story=(c,f,host=publisherSourcesFor(c,f)[0].hosts[0])=>({title:title(c,f),link:`https://${host}/test/${c.id}/${f.key}`,pubDate:date(1)});
 const xml=items=>`<rss><channel><lastBuildDate>${date(0)}</lastBuildDate>${items.map(i=>`<item><title><![CDATA[${i.title}]]></title><link><![CDATA[${i.link}]]></link>${i.pubDate?`<pubDate>${i.pubDate}</pubDate>`:''}</item>`).join('')}</channel></rss>`;
@@ -110,6 +111,7 @@ test('successful primary requests reset the failure streak instead of permanentl
 });
 
 test('full primary outage publishes all 240 freshly fetched publisher feeds through the real atomic validation path',async t=>{
+  t.mock.timers.enable({ apis: ["Date"], now: fixtureNow });
   const folder=await mkdtemp(path.join(tmpdir(),'latam-all-publisher-'));t.after(()=>rm(folder,{recursive:true,force:true}));
   const destination=path.join(folder,'api'),network=publisherNetwork();
   const status=await refreshFeeds({destination,countries,sleep:instant,summaryFile:path.join(folder,'summary'),
@@ -117,7 +119,7 @@ test('full primary outage publishes all 240 freshly fetched publisher feeds thro
   assert.equal(status.refreshedFeeds,240);assert.equal(status.cachedFeeds,0);assert.equal(status.state,'healthy');
   assert.deepEqual((await checkCoverage({destination,countries,minimumFreshnessMs:86400000})).issues,[]);
   const manifest=JSON.parse(await readFile(path.join(destination,'manifest.json')));
-  assert.deepEqual(validateHealth({manifest,health:status,now:Date.now(),total:240}).issues,[]);
+  assert.deepEqual(validateHealth({manifest,health:status,now:fixtureNow,total:240}).issues,[]);
   assert.equal([...network.calls].filter(([u])=>new URL(u).hostname==='news.google.com').reduce((n,[,v])=>n+v,0),15);
 });
 
@@ -148,7 +150,7 @@ test('publisher-owned archives refresh all 240 feeds when Google is down and eve
  const now=Date.parse('2026-12-20T12:04:47.750Z');
  t.mock.timers.enable({apis:['Date'],now});
  const folder=await mkdtemp(path.join(tmpdir(),'latam-archive-outage-'));t.after(()=>rm(folder,{recursive:true,force:true}));
- const destination=path.join(folder,'api'),archives=new Map(),published=date(1);let google=0;
+ const destination=path.join(folder,'api'),archives=new Map(),published=new Date(now-86400000).toISOString();let google=0;
  for(const c of countries)for(const f of feedConfigs){
   const sources=publisherSourcesFor(c,f),s=sources.find(s=>s.kind==='wordpress'&&countryPublisherFeeds[c.id].some(n=>n.url===s.url))??sources.find(s=>s.kind==='wordpress');
   assert.ok(s,`${c.id}/${f.key} has archive discovery`);
@@ -156,7 +158,7 @@ test('publisher-owned archives refresh all 240 feeds when Google is down and eve
   if(!archives.has(archiveURL.href))archives.set(archiveURL.href,[]);
   archives.get(archiveURL.href).push({id:countries.indexOf(c)*10+feedConfigs.indexOf(f)+1,date_gmt:published.slice(0,19),title:{rendered:title(c,f)},link:`https://${s.hosts[0]}/archive-test/${c.id}/${f.key}`});
  }
- await generateFeeds({destination,countries,fetchFeed:async(c,f)=>[toArticle({...story(c,f),source:'Example'},c,f)]});
+ await generateFeeds({destination,countries,fetchFeed:async(c,f)=>[toArticle({...story(c,f),pubDate:published,source:'Example'},c,f)]});
  const manifestPath=path.join(destination,'manifest.json');
  // Age the actual fixture without waiting or rewriting its timestamps.
  t.mock.timers.tick(49*3600_000);

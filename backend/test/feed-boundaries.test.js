@@ -1,3 +1,4 @@
+import { fixtureNow } from "./fixture-time.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -136,7 +137,7 @@ test("live RSS filtering rejects sporting festivals and recrawled listings befor
     ["BR", article(sports[0][1]), article("Brasil inaugura festival de música")],
     ["GT", article("Festival El Grito Guatemala 2018", "Guatemala.com"), article("Guatemala inaugura museo de arte")]
   ]) {
-    const items = [bad, good].map(a => ({ ...a, publishedAt: new Date(Date.now() - 3600_000).toISOString() }));
+    const items = [bad, good].map(a => ({ ...a, publishedAt: new Date(fixtureNow - 3600_000).toISOString() }));
     const xml = `<rss><channel>${items.map(a => `<item><title>${a.title}</title><link>${a.url}</link><source>${a.sourceName}</source><pubDate>${a.publishedAt}</pubDate></item>`).join("")}</channel></rss>`;
     const result = await fetchArticlesForFeed(country(id), feed("culture"), { sleep: async () => {}, fetchImpl: async () => new Response(xml) });
     assert.deepEqual(result.map(a => a.title), [good.title]);
@@ -158,8 +159,8 @@ test("partial recovery cannot preserve known category, geography or original-dat
     const destination = await mkdtemp(path.join(tmpdir(), "latam-boundary-cache-"));
     t.after(() => rm(destination, { recursive: true, force: true }));
     const options = { destination, countries: [country(id)], feeds: [feed(key), feed("top")] };
-    await generateFeeds({ ...options, fetchFeed: async () => [article(bad, source, Date.now())] });
-    await generateFeeds({ ...options, fetchFeed: async (_, f) => f.key === key ? [] : [article(`${country(id).name} news`, "Example", Date.now())] });
+    await generateFeeds({ ...options, fetchFeed: async () => [article(bad, source, fixtureNow)] });
+    await generateFeeds({ ...options, fetchFeed: async (_, f) => f.key === key ? [] : [article(`${country(id).name} news`, "Example", fixtureNow)] });
     const manifest = JSON.parse(await readFile(path.join(destination, "manifest.json")));
     assert.equal(manifest.countries[0].feeds[key].count, 0);
     assert.equal(manifest.countries[0].feeds[key].updatedAt, null);
