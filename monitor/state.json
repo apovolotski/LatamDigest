@@ -622,6 +622,10 @@
         "50935188276:1": {
           "conclusion": "success",
           "verifiedAt": "2026-12-22T00:35:37.109Z"
+        },
+        "51074853993:1": {
+          "conclusion": "success",
+          "verifiedAt": "2026-12-22T14:00:16.946Z"
         }
       },
       "history": [
@@ -45850,6 +45854,205 @@
         "startedAt": "2026-12-22T00:29:50.000Z",
         "completedAt": "2026-12-22T00:34:44.000Z"
       }
+    },
+    "51022443784:1": {
+      "id": 51022443784,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-12-22T09:28:51Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "1f292114ab69b4e961963074366832bddc919474",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/51022443784",
+      "verifiedAt": "2026-12-22T14:00:16.946Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "c664659534d21e14eb53f3f9974f3846f61cd0891c39c83ae9c693b35c91910e",
+      "completeLogLines": 2744,
+      "jobLogs": [
+        {
+          "id": 157525632460,
+          "name": "security-repair / check",
+          "sha256": "d51ff4e67ecd4c4d8ee6a91de4a295102812340473392dc852b071aafa5707a1",
+          "lines": 213
+        },
+        {
+          "id": 157525813131,
+          "name": "refresh",
+          "sha256": "e06d4a012d9c8653e5be080469b973a62758500eacc2d0310ac68a1dae735fec",
+          "lines": 2529
+        }
+      ],
+      "maintenanceKey": "feeds-20261222061700000",
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 363
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 157525813131,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "e06d4a012d9c8653e5be080469b973a62758500eacc2d0310ac68a1dae735fec",
+          "jobLogLines": 2529,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 363,
+            "pass": 363,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 157525813131,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "e06d4a012d9c8653e5be080469b973a62758500eacc2d0310ac68a1dae735fec",
+          "jobLogLines": 2529,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "1f292114ab69b4e961963074366832bddc919474",
+      "publicationCommit": "8907b7ea46dcb1486764f1c9952fdf5aebe50917",
+      "productionEvidence": {
+        "jobId": 157525813131,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "e06d4a012d9c8653e5be080469b973a62758500eacc2d0310ac68a1dae735fec",
+        "jobLogLines": 2529,
+        "startedAt": "2026-12-22T09:30:37.000Z",
+        "completedAt": "2026-12-22T09:34:29.000Z"
+      }
+    },
+    "51074853993:1": {
+      "id": 51074853993,
+      "attempt": 1,
+      "event": "schedule",
+      "createdAt": "2026-12-22T13:53:45Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "8907b7ea46dcb1486764f1c9952fdf5aebe50917",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/51074853993",
+      "verifiedAt": "2026-12-22T14:00:16.946Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "abaa5bf55a4013d2b5660877c3c7624557750fd5738aab8f07fabaffbe43b4d6",
+      "completeLogLines": 2740,
+      "jobLogs": [
+        {
+          "id": 157704516842,
+          "name": "security-repair / check",
+          "sha256": "778d20ae9d1aec229dccee49141cfc166746e2ec8cd8945030d12badf55ea6a1",
+          "lines": 212
+        },
+        {
+          "id": 157704736015,
+          "name": "refresh",
+          "sha256": "2c526d25234a604d2442f60cae2b00dcc3b1ea09c3ee34f51ed51d694c37d4e0",
+          "lines": 2526
+        }
+      ],
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 363
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 157704736015,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "2c526d25234a604d2442f60cae2b00dcc3b1ea09c3ee34f51ed51d694c37d4e0",
+          "jobLogLines": 2526,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 363,
+            "pass": 363,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 157704736015,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "2c526d25234a604d2442f60cae2b00dcc3b1ea09c3ee34f51ed51d694c37d4e0",
+          "jobLogLines": 2526,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "8907b7ea46dcb1486764f1c9952fdf5aebe50917",
+      "publicationCommit": "a1e61ec06dbbdf160e1364f43896aa8f3b43a4fc",
+      "productionEvidence": {
+        "jobId": 157704736015,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "2c526d25234a604d2442f60cae2b00dcc3b1ea09c3ee34f51ed51d694c37d4e0",
+        "jobLogLines": 2526,
+        "startedAt": "2026-12-22T13:55:33.000Z",
+        "completedAt": "2026-12-22T13:59:19.000Z"
+      }
     }
   },
   "receipts": {
@@ -47057,8 +47260,12 @@
       "due": "2026-12-22T06:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-22T09:28:38.325Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 51022443784,
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/51022443784"
     }
   },
   "alerts": {
@@ -47100,44 +47307,42 @@
       ]
     }
   },
-  "status": "recovery_pending",
+  "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-22T09:28:38.325Z",
+    "checkedAt": "2026-12-22T14:00:16.946Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-22T06:17:00.000Z",
+        "due": "2026-12-22T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-12-21T10:43:00.000Z",
+        "due": "2026-12-22T10:43:00.000Z",
         "state": "active",
         "active": []
       }
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
-        "key": "feeds-20261222061700000",
-        "kind": "feeds",
-        "due": "2026-12-22T06:17:00.000Z",
-        "reason": "late_schedule"
+        "dispatch": false,
+        "reason": "publication_current",
+        "due": "2026-12-22T12:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-12-21T10:43:00.000Z"
+        "reason": "cooldown",
+        "due": "2026-12-22T10:43:00.000Z"
       }
     },
     "problems": [],
     "publication": {
-      "commit": "1f292114ab69b4e961963074366832bddc919474",
+      "commit": "a1e61ec06dbbdf160e1364f43896aa8f3b43a4fc",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2026-12-22T00:34:43.580Z",
-        "lastSuccessfulRefreshAt": "2026-12-22T00:29:50.445Z",
+        "checkedAt": "2026-12-22T13:59:18.106Z",
+        "lastSuccessfulRefreshAt": "2026-12-22T13:55:33.560Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -47151,22 +47356,19 @@
         "populated": 240,
         "stale": 0,
         "unavailable": 0,
-        "sparse": 2,
-        "fallback": 16,
+        "sparse": 1,
+        "fallback": 14,
         "issues": [],
         "warnings": [
-          "NI/culture: additional fallback search unavailable.",
-          "PR/business: additional fallback search unavailable.",
-          "PR/business: only 2 relevant articles.",
           "GF/world: only 2 relevant articles."
         ]
       },
       "issues": [],
-      "expiresAt": "2026-12-23T00:29:51.075Z",
+      "expiresAt": "2026-12-23T13:55:34.150Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-22T09:28:38.325Z",
+  "checkedAt": "2026-12-22T14:00:16.946Z",
   "activeAlerts": [],
   "repairs": [
     {
