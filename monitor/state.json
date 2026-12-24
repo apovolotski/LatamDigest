@@ -48383,7 +48383,8 @@
       "due": "2026-12-24T10:43:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-24T13:51:23.833Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
