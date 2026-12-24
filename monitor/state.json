@@ -654,6 +654,10 @@
         "51522127249:1": {
           "conclusion": "success",
           "verifiedAt": "2026-12-24T06:05:52.884Z"
+        },
+        "51597403740:1": {
+          "conclusion": "success",
+          "verifiedAt": "2026-12-24T13:51:23.833Z"
         }
       },
       "history": [
@@ -47031,6 +47035,105 @@
         "startedAt": "2026-12-24T05:59:39.000Z",
         "completedAt": "2026-12-24T06:04:36.000Z"
       }
+    },
+    "51597403740:1": {
+      "id": 51597403740,
+      "attempt": 1,
+      "event": "schedule",
+      "createdAt": "2026-12-24T13:44:16Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "b3799b3aecb927322ef29a2e69f65a13743da62f",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/51597403740",
+      "verifiedAt": "2026-12-24T13:51:23.833Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "e70ff86bc0d0514638070ba2475f47255c77812b147fe5940a5cde9cade7c1f9",
+      "completeLogLines": 2742,
+      "jobLogs": [
+        {
+          "id": 159477449642,
+          "name": "security-repair / check",
+          "sha256": "fad5deceadc24bc5be205cde27dd2a308d51c93da7d39949b7abe44395a45f59",
+          "lines": 212
+        },
+        {
+          "id": 159477579523,
+          "name": "refresh",
+          "sha256": "c8b81681ae529b87c0bbfbece37061c7b9d862a60d74444096a901ecd899c51e",
+          "lines": 2528
+        }
+      ],
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 363
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 159477579523,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "c8b81681ae529b87c0bbfbece37061c7b9d862a60d74444096a901ecd899c51e",
+          "jobLogLines": 2528,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 363,
+            "pass": 363,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 159477579523,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "c8b81681ae529b87c0bbfbece37061c7b9d862a60d74444096a901ecd899c51e",
+          "jobLogLines": 2528,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "b3799b3aecb927322ef29a2e69f65a13743da62f",
+      "publicationCommit": "6e77ce1f18aed94bf43f447daf0e5f001397b1c1",
+      "productionEvidence": {
+        "jobId": 159477579523,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "c8b81681ae529b87c0bbfbece37061c7b9d862a60d74444096a901ecd899c51e",
+        "jobLogLines": 2528,
+        "startedAt": "2026-12-24T13:46:34.000Z",
+        "completedAt": "2026-12-24T13:50:25.000Z"
+      }
     }
   },
   "receipts": {
@@ -48272,6 +48375,15 @@
       "attempt": 1,
       "conclusion": "success",
       "url": "https://github.com/apovolotski/LatamDigest/actions/runs/51185607311"
+    },
+    "backend-20261224104300000": {
+      "dispatch": true,
+      "key": "backend-20261224104300000",
+      "kind": "backend",
+      "due": "2026-12-24T10:43:00.000Z",
+      "reason": "late_schedule",
+      "reservedAt": "2026-12-24T13:51:23.833Z",
+      "status": "reserved"
     }
   },
   "alerts": {
