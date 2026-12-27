@@ -1,13 +1,13 @@
 {
-  "state": "healthy",
+  "state": "degraded",
   "mode": "refreshed",
-  "checkedAt": "2026-12-27T13:11:43.683Z",
-  "lastSuccessfulRefreshAt": "2026-12-27T13:07:44.883Z",
+  "checkedAt": "2026-12-27T22:16:00.556Z",
+  "lastSuccessfulRefreshAt": "2026-12-27T22:12:01.290Z",
   "publicationSafetyHours": 24,
   "cacheLimitHours": 24,
   "totalFeeds": 240,
-  "refreshedFeeds": 240,
+  "refreshedFeeds": 239,
   "cachedFeeds": 0,
-  "unavailableFeeds": 0,
+  "unavailableFeeds": 1,
   "attempts": 1
 }
