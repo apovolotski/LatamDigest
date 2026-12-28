@@ -401,12 +401,17 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   // president or former British name do not establish French Guiana coverage.
   // CiberCuba's French translation of this actor's Guyana visit also says
   // Guyane; its Spanish original and French body identify the republic.
-  const reviewedGuyanaVisit = normalized(article.sourceName ?? "") === "cibercuba" &&
-    /\bjudith gonzalez\b/.test(geographicTitle) && /\bguyane\b/.test(geographicTitle);
+  // The original Cuba relations report identifies Guyana's president
+  // Irfaan Ali. Its French translation also uses the ambiguous "Guyane".
+  const reviewedGuyanaReport = normalized(article.sourceName ?? "") === "cibercuba" &&
+    /\bguyane\b/.test(geographicTitle) && (
+      /\bjudith gonzalez\b/.test(geographicTitle) ||
+      /\bguyane decidera si elle degrade ses relations diplomatiques avec cuba\b/.test(geographicTitle)
+    );
   // ExxonMobil locates the Uaru project in Guyana's Stabroek block. Its
   // translated production headline cannot establish French Guiana coverage.
   const guyanaOilProject = /\bexxon(?:mobil)?\b/.test(geographicTitle) && /\buaru\b/.test(geographicTitle);
-  if (country.id === "GF" && (/\b(?:irfaan ali|georgetown|guyane britannique|guyana)\b/.test(geographicTitle) || reviewedGuyanaVisit || guyanaOilProject) &&
+  if (country.id === "GF" && (/\b(?:irfaan ali|georgetown|guyane britannique|guyana)\b/.test(geographicTitle) || reviewedGuyanaReport || guyanaOilProject) &&
       !/\b(?:guyane francaise|french guian\w*|cayenne|kourou|macouria|matoury|saint laurent du maroni|guyane et (?:le )?guyana|guyana et (?:la )?guyane)\b/.test(geographicTitle)) return false;
   // Puerto Rico is also a resort in Mogán, Gran Canaria. Keep independent
   // Puerto Rican/diaspora evidence rather than treating that resort as a nation.

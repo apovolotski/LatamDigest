@@ -50,6 +50,13 @@ test("the reviewed Guyana visit needs independent French Guiana evidence", () =>
   assert.equal(relevant("GF", "top", "Une actrice cubaine visite la Guyane", "CiberCuba"), true);
 });
 
+test("CiberCuba's translated Guyana diplomacy report cannot establish French Guiana coverage", () => {
+  const report = "La Guyane décidera si elle dégrade ses relations diplomatiques avec Cuba après le sommet à Mar-a-Lago avec Trump";
+  for (const key of ["top", "latest", "world"]) assert.equal(relevant("GF", key, report, "CiberCuba"), false);
+  assert.equal(relevant("GF", "world", report + " : réactions à Cayenne", "CiberCuba"), true);
+  assert.equal(relevant("GY", "world", "Guyana considers diplomatic relations with Cuba", "CiberCuba"), true);
+});
+
 test("live selection replaces the observed catalogue and geography defects without changing dates", async () => {
   for (const [id, key, bad, source, good] of cases) {
     const items = [article(bad, source), article(good, source)];
