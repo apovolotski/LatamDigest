@@ -2,85 +2,11 @@
   "schemaVersion": 1,
   "repository": "apovolotski/LatamDigest",
   "continuous": true,
-  "cutoff": "2026-12-11T14:58:35Z",
+  "cutoff": "2026-12-28T15:48:27Z",
   "milestone": {
     "backend": {
-      "runIds": [
-        48926568885,
-        49055429158,
-        49196557008,
-        49492358972
-      ],
-      "attempts": {
-        "48926568885:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-12T03:45:53.949Z"
-        },
-        "49055429158:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-13T02:19:22.566Z"
-        },
-        "49196557008:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-14T02:14:41.930Z"
-        },
-        "49492358972:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-15T07:58:29.198Z"
-        },
-        "49721559424:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-16T04:54:10.644Z"
-        },
-        "49891604408:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-16T20:05:11.384Z"
-        },
-        "50106737601:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-17T16:58:14.273Z"
-        },
-        "50338340249:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-18T16:32:05.673Z"
-        },
-        "50505672999:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-19T15:39:32.271Z"
-        },
-        "50646041501:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-20T15:52:08.076Z"
-        },
-        "50885821646:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-21T20:00:34.523Z"
-        },
-        "51125664390:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-22T17:43:57.175Z"
-        },
-        "51395241645:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-23T17:35:22.006Z"
-        },
-        "51634095511:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-24T17:29:13.166Z"
-        },
-        "51821207200:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-25T17:26:25.425Z"
-        },
-        "51976506649:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-26T16:41:07.663Z"
-        },
-        "52142231121:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-27T17:08:30.719Z"
-        }
-      },
+      "runIds": [],
+      "attempts": {},
       "history": [
         {
           "endedAt": "2026-10-31T03:27:38Z",
@@ -535,191 +461,95 @@
           "reason": "pr_world_independent_publisher_source",
           "repairCommit": "c6521036cfa7b9027f6b3646529e8e37ff3756de",
           "cutoff": "2026-11-29T07:02:49Z"
+        },
+        {
+          "runIds": [
+            48926568885,
+            49055429158,
+            49196557008,
+            49492358972
+          ],
+          "attempts": {
+            "48926568885:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-12T03:45:53.949Z"
+            },
+            "49055429158:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-13T02:19:22.566Z"
+            },
+            "49196557008:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-14T02:14:41.930Z"
+            },
+            "49492358972:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-15T07:58:29.198Z"
+            },
+            "49721559424:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-16T04:54:10.644Z"
+            },
+            "49891604408:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-16T20:05:11.384Z"
+            },
+            "50106737601:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-17T16:58:14.273Z"
+            },
+            "50338340249:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-18T16:32:05.673Z"
+            },
+            "50505672999:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-19T15:39:32.271Z"
+            },
+            "50646041501:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-20T15:52:08.076Z"
+            },
+            "50885821646:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-21T20:00:34.523Z"
+            },
+            "51125664390:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-22T17:43:57.175Z"
+            },
+            "51395241645:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-23T17:35:22.006Z"
+            },
+            "51634095511:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-24T17:29:13.166Z"
+            },
+            "51821207200:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-25T17:26:25.425Z"
+            },
+            "51976506649:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-26T16:41:07.663Z"
+            },
+            "52142231121:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-27T17:08:30.719Z"
+            }
+          },
+          "completedAt": "2026-12-15T07:58:29.198Z",
+          "endedAt": "2026-12-28T15:48:27Z",
+          "reason": "gf_world_territorial_representation",
+          "repairCommit": "f894546273ab525864def319fb366d3d0ab9c24d",
+          "cutoff": "2026-12-11T14:58:35Z"
         }
-      ],
-      "completedAt": "2026-12-15T07:58:29.198Z"
+      ]
     },
     "feeds": {
-      "runIds": [
-        50655428651,
-        50682497039,
-        50735376287,
-        50828654813
-      ],
-      "attempts": {
-        "48938160547:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-12T05:55:08.780Z"
-        },
-        "49031704669:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-12T22:07:20.010Z"
-        },
-        "49114491768:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-13T13:24:54.044Z"
-        },
-        "49238177113:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-14T07:52:52.029Z"
-        },
-        "49513677264:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-15T10:05:56.187Z"
-        },
-        "49730161220:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-16T06:00:51.774Z"
-        },
-        "49854794024:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-16T17:14:21.837Z"
-        },
-        "49936872709:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-17T00:07:02.515Z"
-        },
-        "49986116955:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-17T05:51:24.494Z"
-        },
-        "50057689982:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-17T13:02:48.353Z"
-        },
-        "50167707763:1": {
-          "conclusion": "failure",
-          "verifiedAt": "2026-12-17T22:22:00.593Z"
-        },
-        "50230420601:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-18T05:18:59.935Z"
-        },
-        "50296442493:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-18T12:43:48.744Z"
-        },
-        "50396254798:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-18T22:01:55.546Z"
-        },
-        "50446509333:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-19T05:08:23.333Z"
-        },
-        "50484321426:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-19T12:03:49.335Z"
-        },
-        "50514159023:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-19T17:06:23.483Z"
-        },
-        "50540344880:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-19T21:18:31.275Z"
-        },
-        "50582966393:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-20T04:58:44.337Z"
-        },
-        "50622619048:1": {
-          "conclusion": "failure",
-          "verifiedAt": "2026-12-20T12:07:27.367Z"
-        },
-        "50655428651:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-20T17:22:39.664Z"
-        },
-        "50682497039:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-20T21:37:33.905Z"
-        },
-        "50735376287:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-21T05:35:08.750Z"
-        },
-        "50828654813:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-21T15:07:51.807Z"
-        },
-        "50935188276:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-22T00:35:37.109Z"
-        },
-        "51074853993:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-22T14:00:16.946Z"
-        },
-        "51192370144:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-22T23:07:31.251Z"
-        },
-        "51260430872:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-23T06:00:13.080Z"
-        },
-        "51346025974:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-23T13:45:31.579Z"
-        },
-        "51457480110:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-23T22:58:19.446Z"
-        },
-        "51522127249:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-24T06:05:52.884Z"
-        },
-        "51597403740:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-24T13:51:23.833Z"
-        },
-        "51681028867:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-24T22:55:50.176Z"
-        },
-        "51735103387:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-25T05:59:47.828Z"
-        },
-        "51793541748:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-25T13:44:27.291Z"
-        },
-        "51859756976:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-25T22:55:52.848Z"
-        },
-        "51904768362:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-26T05:53:17.899Z"
-        },
-        "51950618158:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-26T13:01:25.618Z"
-        },
-        "52013040045:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-26T21:51:21.545Z"
-        },
-        "52063719762:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-27T05:43:24.433Z"
-        },
-        "52112871029:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-27T13:12:33.193Z"
-        },
-        "52179093198:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-27T22:16:52.781Z"
-        },
-        "52237698498:1": {
-          "conclusion": "success",
-          "verifiedAt": "2026-12-28T06:22:03.863Z"
-        }
-      },
+      "runIds": [],
+      "attempts": {},
       "history": [
         {
           "endedAt": "2026-10-31T03:27:38Z",
@@ -1498,9 +1328,195 @@
             50396254798,
             50446509333
           ]
+        },
+        {
+          "runIds": [
+            50655428651,
+            50682497039,
+            50735376287,
+            50828654813
+          ],
+          "attempts": {
+            "48938160547:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-12T05:55:08.780Z"
+            },
+            "49031704669:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-12T22:07:20.010Z"
+            },
+            "49114491768:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-13T13:24:54.044Z"
+            },
+            "49238177113:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-14T07:52:52.029Z"
+            },
+            "49513677264:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-15T10:05:56.187Z"
+            },
+            "49730161220:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-16T06:00:51.774Z"
+            },
+            "49854794024:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-16T17:14:21.837Z"
+            },
+            "49936872709:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-17T00:07:02.515Z"
+            },
+            "49986116955:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-17T05:51:24.494Z"
+            },
+            "50057689982:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-17T13:02:48.353Z"
+            },
+            "50167707763:1": {
+              "conclusion": "failure",
+              "verifiedAt": "2026-12-17T22:22:00.593Z"
+            },
+            "50230420601:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-18T05:18:59.935Z"
+            },
+            "50296442493:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-18T12:43:48.744Z"
+            },
+            "50396254798:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-18T22:01:55.546Z"
+            },
+            "50446509333:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-19T05:08:23.333Z"
+            },
+            "50484321426:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-19T12:03:49.335Z"
+            },
+            "50514159023:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-19T17:06:23.483Z"
+            },
+            "50540344880:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-19T21:18:31.275Z"
+            },
+            "50582966393:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-20T04:58:44.337Z"
+            },
+            "50622619048:1": {
+              "conclusion": "failure",
+              "verifiedAt": "2026-12-20T12:07:27.367Z"
+            },
+            "50655428651:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-20T17:22:39.664Z"
+            },
+            "50682497039:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-20T21:37:33.905Z"
+            },
+            "50735376287:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-21T05:35:08.750Z"
+            },
+            "50828654813:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-21T15:07:51.807Z"
+            },
+            "50935188276:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-22T00:35:37.109Z"
+            },
+            "51074853993:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-22T14:00:16.946Z"
+            },
+            "51192370144:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-22T23:07:31.251Z"
+            },
+            "51260430872:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-23T06:00:13.080Z"
+            },
+            "51346025974:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-23T13:45:31.579Z"
+            },
+            "51457480110:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-23T22:58:19.446Z"
+            },
+            "51522127249:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-24T06:05:52.884Z"
+            },
+            "51597403740:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-24T13:51:23.833Z"
+            },
+            "51681028867:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-24T22:55:50.176Z"
+            },
+            "51735103387:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-25T05:59:47.828Z"
+            },
+            "51793541748:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-25T13:44:27.291Z"
+            },
+            "51859756976:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-25T22:55:52.848Z"
+            },
+            "51904768362:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-26T05:53:17.899Z"
+            },
+            "51950618158:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-26T13:01:25.618Z"
+            },
+            "52013040045:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-26T21:51:21.545Z"
+            },
+            "52063719762:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-27T05:43:24.433Z"
+            },
+            "52112871029:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-27T13:12:33.193Z"
+            },
+            "52179093198:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-27T22:16:52.781Z"
+            },
+            "52237698498:1": {
+              "conclusion": "success",
+              "verifiedAt": "2026-12-28T06:22:03.863Z"
+            }
+          },
+          "completedAt": "2026-12-21T15:07:51.807Z",
+          "endedAt": "2026-12-28T15:48:27Z",
+          "reason": "gf_world_territorial_representation",
+          "repairCommit": "f894546273ab525864def319fb366d3d0ab9c24d",
+          "cutoff": "2026-12-11T14:58:35Z"
         }
-      ],
-      "completedAt": "2026-12-21T15:07:51.807Z"
+      ]
     }
   },
   "inspected": {
@@ -9994,7 +10010,7 @@
       ],
       "valid": false,
       "issues": [
-        "GF/business contained a publisher-identified Acuité optical-shop sale classified, not a news report. Its October 22 publication date is not disputed. Repaired by ce7f288eb67da77af9baa120d9b2430bd809d152."
+        "GF/business contained a publisher-identified Acuit\u00e9 optical-shop sale classified, not a news report. Its October 22 publication date is not disputed. Repaired by ce7f288eb67da77af9baa120d9b2430bd809d152."
       ],
       "tests": {
         "refresh": 184
@@ -10126,7 +10142,7 @@
         "rejectedArticlePlacements": 1,
         "affectedFeeds": 1,
         "githubConclusionUnchanged": true,
-        "reason": "GF/business contained a publisher-identified Acuité optical-shop sale classified, not a news report. Its October 22 publication date is not disputed.",
+        "reason": "GF/business contained a publisher-identified Acuit\u00e9 optical-shop sale classified, not a news report. Its October 22 publication date is not disputed.",
         "primarySourceEvidence": [
           {
             "url": "https://www.acuite.fr/annonces/magasins/ceder-fonds-de-commerce-doptique-lunetterie-en-guyane-francaise-a337361",
@@ -10284,7 +10300,7 @@
       ],
       "valid": false,
       "issues": [
-        "GF/business contained a publisher-identified Acuité optical-shop sale classified, not a news report. Its October 22 publication date is not disputed. Repaired by ce7f288eb67da77af9baa120d9b2430bd809d152."
+        "GF/business contained a publisher-identified Acuit\u00e9 optical-shop sale classified, not a news report. Its October 22 publication date is not disputed. Repaired by ce7f288eb67da77af9baa120d9b2430bd809d152."
       ],
       "tests": {
         "refresh": 184
@@ -10416,7 +10432,7 @@
         "rejectedArticlePlacements": 1,
         "affectedFeeds": 1,
         "githubConclusionUnchanged": true,
-        "reason": "GF/business contained a publisher-identified Acuité optical-shop sale classified, not a news report. Its October 22 publication date is not disputed.",
+        "reason": "GF/business contained a publisher-identified Acuit\u00e9 optical-shop sale classified, not a news report. Its October 22 publication date is not disputed.",
         "primarySourceEvidence": [
           {
             "url": "https://www.acuite.fr/annonces/magasins/ceder-fonds-de-commerce-doptique-lunetterie-en-guyane-francaise-a337361",
@@ -12558,13 +12574,13 @@
           {
             "url": "https://www.dimar.mil.co/print/pdf/node/7156",
             "publisherDate": "2026-02-23",
-            "title": "Colombia, Chile y Ecuador fortalecen la Cooperación Internacional en la Antártica",
+            "title": "Colombia, Chile y Ecuador fortalecen la Cooperaci\u00f3n Internacional en la Ant\u00e1rtica",
             "finding": "The primary PDF dates the Antarctic expedition article February 23, well outside the 14-day hard bound. RSS assigned October 30. This is an original-date defect, not simply an article aging after a valid publication."
           },
           {
             "url": "https://www.dimar.mil.co/colombia-y-ecuador-fortalecen-la-cooperacion-maritima-y-amplian-oportunidades-para-la-gente-de-mar",
             "publisherDate": "2026-10-23",
-            "title": "Colombia y Ecuador fortalecen la cooperación marítima y amplían oportunidades para la gente de mar",
+            "title": "Colombia y Ecuador fortalecen la cooperaci\u00f3n mar\u00edtima y ampl\u00edan oportunidades para la gente de mar",
             "finding": "Primary body and news listing date this agreement October 23, despite October 30 RSS date. It is current substantive cooperation, not proven old; quarantine is precautionary until production can verify original dates."
           },
           {
@@ -13024,13 +13040,13 @@
           {
             "url": "https://www.dimar.mil.co/print/pdf/node/7156",
             "publisherDate": "2026-02-23",
-            "title": "Colombia, Chile y Ecuador fortalecen la Cooperación Internacional en la Antártica",
+            "title": "Colombia, Chile y Ecuador fortalecen la Cooperaci\u00f3n Internacional en la Ant\u00e1rtica",
             "finding": "The primary PDF dates the Antarctic expedition article February 23, well outside the 14-day hard bound. RSS assigned October 30. This is an original-date defect, not simply an article aging after a valid publication."
           },
           {
             "url": "https://www.dimar.mil.co/colombia-y-ecuador-fortalecen-la-cooperacion-maritima-y-amplian-oportunidades-para-la-gente-de-mar",
             "publisherDate": "2026-10-23",
-            "title": "Colombia y Ecuador fortalecen la cooperación marítima y amplían oportunidades para la gente de mar",
+            "title": "Colombia y Ecuador fortalecen la cooperaci\u00f3n mar\u00edtima y ampl\u00edan oportunidades para la gente de mar",
             "finding": "Primary body and news listing date this agreement October 23, despite October 30 RSS date. It is current substantive cooperation, not proven old; quarantine is precautionary until production can verify original dates."
           },
           {
@@ -13454,13 +13470,13 @@
           {
             "url": "https://www.dimar.mil.co/print/pdf/node/7156",
             "publisherDate": "2026-02-23",
-            "title": "Colombia, Chile y Ecuador fortalecen la Cooperación Internacional en la Antártica",
+            "title": "Colombia, Chile y Ecuador fortalecen la Cooperaci\u00f3n Internacional en la Ant\u00e1rtica",
             "finding": "The primary PDF dates the Antarctic expedition article February 23, well outside the 14-day hard bound. RSS assigned October 30. This is an original-date defect, not simply an article aging after a valid publication."
           },
           {
             "url": "https://www.dimar.mil.co/colombia-y-ecuador-fortalecen-la-cooperacion-maritima-y-amplian-oportunidades-para-la-gente-de-mar",
             "publisherDate": "2026-10-23",
-            "title": "Colombia y Ecuador fortalecen la cooperación marítima y amplían oportunidades para la gente de mar",
+            "title": "Colombia y Ecuador fortalecen la cooperaci\u00f3n mar\u00edtima y ampl\u00edan oportunidades para la gente de mar",
             "finding": "Primary body and news listing date this agreement October 23, despite October 30 RSS date. It is current substantive cooperation, not proven old; quarantine is precautionary until production can verify original dates."
           },
           {
@@ -15180,7 +15196,7 @@
             "observation": "Tele13 Radio publisher podcast feed identifies the exact June 6 episode by guid 66619bd4b3a8e1659c433568 and pubDate Thu, 06 Jun 2024 11:17:24 GMT, contradicting the November 3 Google RSS timestamp. Only the exact episode is excluded; new reporting remains eligible."
           }
         ],
-        "limitations": "Bounded six-placement semantic and original-date review, not exhaustive proof. The exact Tele13 episode is primary-dated June 6, 2024; no dates are invented and no publisher-wide ban is added. Ecuador al Día credit and police-promotion exclusions use bounded headline evidence; their exact linked primary pages/dates remain unavailable. ANJ first-party civil-court evidence corroborates the truncated Instagram headline, without establishing that exact post date. Prior unresolved original-date observations remain retained in private review history. All prior tests, audits, age, URL, relevance and cache gates remain blocking. No controller/cron change or local routine catch-up; manual runs never count and maintenance continues after milestones."
+        "limitations": "Bounded six-placement semantic and original-date review, not exhaustive proof. The exact Tele13 episode is primary-dated June 6, 2024; no dates are invented and no publisher-wide ban is added. Ecuador al D\u00eda credit and police-promotion exclusions use bounded headline evidence; their exact linked primary pages/dates remain unavailable. ANJ first-party civil-court evidence corroborates the truncated Instagram headline, without establishing that exact post date. Prior unresolved original-date observations remain retained in private review history. All prior tests, audits, age, URL, relevance and cache gates remain blocking. No controller/cron change or local routine catch-up; manual runs never count and maintenance continues after milestones."
       }
     },
     "41787570700:1": {
@@ -15669,11 +15685,11 @@
           },
           {
             "url": "https://mia2027.org/",
-            "observation": "Organizer confirms the agronomy meeting and March 8–10, 2027 event dates. Event dates are not substituted for the news publication date."
+            "observation": "Organizer confirms the agronomy meeting and March 8\u201310, 2027 event dates. Event dates are not substituted for the news publication date."
           },
           {
             "url": "https://noticias.vtv.com.uy/35-personas-y-un-mes-y-medio-de-trabajo-por-dentro-el-vehiculo-del-papa/",
-            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Mañana article date."
+            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Ma\u00f1ana article date."
           },
           {
             "url": "https://uv.cl/archivo-noticias-uv/29803-experiencia-de-la-uv-en-caleta-el-membrillo-llego-al-9-congreso-de-extension-universitaria-en-uruguay",
@@ -15688,19 +15704,19 @@
         "observedRejectedPlacements": [
           {
             "feed": "AR/culture",
-            "title": "Initiative Argentina: “Effie es una cultura dentro de la agencia y para con los clientes”"
+            "title": "Initiative Argentina: \u201cEffie es una cultura dentro de la agencia y para con los clientes\u201d"
           },
           {
             "feed": "UY/culture",
-            "title": "De una camioneta Fiat a “una obra de arte”: cómo se construyó en Uruguay el papamóvil que usará León XIV"
+            "title": "De una camioneta Fiat a \u201cuna obra de arte\u201d: c\u00f3mo se construy\u00f3 en Uruguay el papam\u00f3vil que usar\u00e1 Le\u00f3n XIV"
           },
           {
             "feed": "UY/politics",
-            "title": "Uruguay será sede del VII Congreso Mundial de Ingenieros Agrónomos"
+            "title": "Uruguay ser\u00e1 sede del VII Congreso Mundial de Ingenieros Agr\u00f3nomos"
           },
           {
             "feed": "UY/politics",
-            "title": "Experiencia de la UV en Caleta El Membrillo llegó al 9° Congreso de Extensión Universitaria en Uruguay"
+            "title": "Experiencia de la UV en Caleta El Membrillo lleg\u00f3 al 9\u00b0 Congreso de Extensi\u00f3n Universitaria en Uruguay"
           }
         ]
       }
@@ -16234,11 +16250,11 @@
           },
           {
             "url": "https://mia2027.org/",
-            "observation": "Organizer confirms the agronomy meeting and March 8–10, 2027 event dates. Event dates are not substituted for the news publication date."
+            "observation": "Organizer confirms the agronomy meeting and March 8\u201310, 2027 event dates. Event dates are not substituted for the news publication date."
           },
           {
             "url": "https://noticias.vtv.com.uy/35-personas-y-un-mes-y-medio-de-trabajo-por-dentro-el-vehiculo-del-papa/",
-            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Mañana article date."
+            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Ma\u00f1ana article date."
           },
           {
             "url": "https://uv.cl/archivo-noticias-uv/29803-experiencia-de-la-uv-en-caleta-el-membrillo-llego-al-9-congreso-de-extension-universitaria-en-uruguay",
@@ -16253,7 +16269,7 @@
         "observedRejectedPlacements": [
           {
             "feed": "UY/politics",
-            "title": "Experiencia de la UV en Caleta El Membrillo llegó al 9° Congreso de Extensión Universitaria en Uruguay"
+            "title": "Experiencia de la UV en Caleta El Membrillo lleg\u00f3 al 9\u00b0 Congreso de Extensi\u00f3n Universitaria en Uruguay"
           }
         ]
       }
@@ -16668,11 +16684,11 @@
           },
           {
             "url": "https://mia2027.org/",
-            "observation": "Organizer confirms the agronomy meeting and March 8–10, 2027 event dates. Event dates are not substituted for the news publication date."
+            "observation": "Organizer confirms the agronomy meeting and March 8\u201310, 2027 event dates. Event dates are not substituted for the news publication date."
           },
           {
             "url": "https://noticias.vtv.com.uy/35-personas-y-un-mes-y-medio-de-trabajo-por-dentro-el-vehiculo-del-papa/",
-            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Mañana article date."
+            "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Ma\u00f1ana article date."
           },
           {
             "url": "https://uv.cl/archivo-noticias-uv/29803-experiencia-de-la-uv-en-caleta-el-membrillo-llego-al-9-congreso-de-extension-universitaria-en-uruguay",
@@ -16687,7 +16703,7 @@
         "observedRejectedPlacements": [
           {
             "feed": "PE/business",
-            "title": "El Comercio presenta mural de 167 metros dedicado al papa León XIV en el Callao a días de su llegada al Perú"
+            "title": "El Comercio presenta mural de 167 metros dedicado al papa Le\u00f3n XIV en el Callao a d\u00edas de su llegada al Per\u00fa"
           }
         ]
       }
@@ -23278,25 +23294,25 @@
           {
             "country": "MX",
             "feed": "culture",
-            "title": "Ondas cortas y ondas largas en la cultura Fobaproa de México",
+            "title": "Ondas cortas y ondas largas en la cultura Fobaproa de M\u00e9xico",
             "reason": "Financial/political use of culture, without independent arts evidence; primary publisher classifies it as political opinion. Exact full body unavailable, no date invented."
           },
           {
             "country": "GY",
             "feed": "culture",
-            "title": "Protecting Guyana’s Natural Heritage",
+            "title": "Protecting Guyana\u2019s Natural Heritage",
             "reason": "Publisher e-paper identifies environmental conservation and biodiversity, not independent arts evidence. General coverage remains eligible."
           },
           {
             "country": "UY",
             "feed": "crime",
-            "title": "Justicia desestimó millonaria demanda de Luisana Lopilato por un comercial en Uruguay",
+            "title": "Justicia desestim\u00f3 millonaria demanda de Luisana Lopilato por un comercial en Uruguay",
             "reason": "Primary November 15 report identifies civil advertising/image-rights damages; not crime merely because it mentions justice."
           },
           {
             "country": "VE",
             "feed": "crime",
-            "title": "Primero Justicia aprovechó furor por estreno de GTA 6 para cuestionar los retrasos de obras públicas en Venezuela",
+            "title": "Primero Justicia aprovech\u00f3 furor por estreno de GTA 6 para cuestionar los retrasos de obras p\u00fablicas en Venezuela",
             "reason": "Primary article describes an opposition political party using a video-game release to criticize public works, not criminal allegations."
           }
         ]
@@ -28597,7 +28613,7 @@
         "observations": [
           {
             "file": "docs/api/countries/SV/category/crime.json",
-            "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+            "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
             "publishedAt": "2026-11-24T02:40:21.000Z",
             "reason": "Primary report describes football refereeing, not crime."
           }
@@ -29127,7 +29143,7 @@
         "observations": [
           {
             "file": "docs/api/countries/SV/category/crime.json",
-            "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+            "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
             "publishedAt": "2026-11-24T02:40:21.000Z",
             "reason": "Primary report describes football refereeing, not crime."
           },
@@ -30098,7 +30114,7 @@
         "observations": [
           {
             "file": "docs/api/countries/SV/category/crime.json",
-            "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+            "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
             "publishedAt": "2026-11-24T02:40:21.000Z",
             "reason": "Primary report describes football refereeing, not crime."
           },
@@ -51557,22 +51573,22 @@
       "primarySourceEvidence": {
         "originalDates": [
           {
-            "title": "CBN, Farmacop, Sofía, Embol y Tigo lideran el ranking de las empresas con mejor reputación de Bolivia en 2022",
+            "title": "CBN, Farmacop, Sof\u00eda, Embol y Tigo lideran el ranking de las empresas con mejor reputaci\u00f3n de Bolivia en 2022",
             "originalDate": "2023-07-06",
             "url": "https://www.economy.com.bo/articulo/business/cbn-farmacop-sofia-embol-coca-cola-tigo-lideran-ranking-empresas-mejor-reputacion-bolivia-2022/20230706110809010289.html"
           },
           {
-            "title": "Economy celebra siete años y se consolida como referente informativo del ecosistema empresarial boliviano",
+            "title": "Economy celebra siete a\u00f1os y se consolida como referente informativo del ecosistema empresarial boliviano",
             "originalDate": "2025-05-20",
             "url": "https://www.economy.com.bo/articulo/branding-y-rse/economy-celebra-siete-anos-como-referente-informativo-ecosistema-empresarial-boliviano/20250520115248018408.html"
           },
           {
-            "title": "Economy cumple 8 años consolidando el ecosistema de información económica y empresarial de mayor influencia en Bolivia",
+            "title": "Economy cumple 8 a\u00f1os consolidando el ecosistema de informaci\u00f3n econ\u00f3mica y empresarial de mayor influencia en Bolivia",
             "originalDate": "2026-05-19",
             "url": "https://www.economy.com.bo/articulo/branding-y-rse/economy-cumple-8-anos-consolidando-ecosistema-informacion-economica-empresarial-streaming-bolivia/20260519161211022513.amp.html"
           },
           {
-            "title": "Bolivia y Paraguay plantean corredor de 1.222 kilómetros para ampliar el comercio y la conexión con el Atlántico",
+            "title": "Bolivia y Paraguay plantean corredor de 1.222 kil\u00f3metros para ampliar el comercio y la conexi\u00f3n con el Atl\u00e1ntico",
             "originalDate": "2026-09-21",
             "url": "https://www.economy.com.bo/articulo/business/bolivia-paraguay-plantean-corredor-1222-kilometros-ampliar-comercio-conexion-atlantico/20260921100728024153.html"
           },
@@ -51602,7 +51618,7 @@
       "precedingSourceCommits": [
         "e5d937a4b3341f9d2049ddc8b7369361a1b635a3"
       ],
-      "reason": "Add the exact Economy Bolivia source alias to the existing publisher quarantine and exclude bounded TNT/FotMob database templates in live selection and cached recovery. No publisher-wide TNT/FotMob exclusion; substantive news stays eligible. TeCNIa exclusion remains precautionary, not an assertion of an old event. Reject the exact standalone Filtración TOBAGO TAXI DRIVER VIRAL VIDEO promotion; ordinary police reporting and Port of Rotterdam cooperation reporting remain eligible.",
+      "reason": "Add the exact Economy Bolivia source alias to the existing publisher quarantine and exclude bounded TNT/FotMob database templates in live selection and cached recovery. No publisher-wide TNT/FotMob exclusion; substantive news stays eligible. TeCNIa exclusion remains precautionary, not an assertion of an old event. Reject the exact standalone Filtraci\u00f3n TOBAGO TAXI DRIVER VIRAL VIDEO promotion; ordinary police reporting and Port of Rotterdam cooperation reporting remain eligible.",
       "previousCutoff": "2026-11-01T07:15:08Z",
       "cutoff": "2026-11-01T16:33:20Z",
       "regressionTestsAdded": 4,
@@ -51665,7 +51681,7 @@
         }
       ],
       "retainedPrimaryReviewedStory": {
-        "title": "Comisión de Educación y Cultura Senado de la Nación Argentina",
+        "title": "Comisi\u00f3n de Educaci\u00f3n y Cultura Senado de la Naci\u00f3n Argentina",
         "url": "https://revista.elarcondeclio.com.ar/comision-de-educacion-y-cultura-senado-de-la-nacion-argentina/",
         "originalPublicationDate": "2026-11-01",
         "finding": "The article substantively covers national heritage, museum preservation, musical instruments and traditions. Culture placement is supported; it was retained."
@@ -51677,7 +51693,7 @@
       "type": "source_classified_and_business_search_repair",
       "sourceCommit": "ce7f288eb67da77af9baa120d9b2430bd809d152",
       "precedingSourceCommits": [],
-      "reason": "Exclude the bounded Acuité optical-shop classified template in live selection and cache recovery; rotate singular entreprise into the existing bounded French business fallback and recognize the commercial phrase société d’événementiel without accepting société alone. All age, URL, relevance and cache guards retained.",
+      "reason": "Exclude the bounded Acuit\u00e9 optical-shop classified template in live selection and cache recovery; rotate singular entreprise into the existing bounded French business fallback and recognize the commercial phrase soci\u00e9t\u00e9 d\u2019\u00e9v\u00e9nementiel without accepting soci\u00e9t\u00e9 alone. All age, URL, relevance and cache guards retained.",
       "previousCutoff": "2026-11-01T16:33:20Z",
       "cutoff": "2026-11-02T02:40:14Z",
       "regressionTestsAdded": 2,
@@ -51738,7 +51754,7 @@
           "finding": "Current Surinamese national 3x3 basketball reporting. Historical 2023 reference does not establish an old publication."
         }
       ],
-      "limitations": "Bounded Acuité classified-template exclusion is not a publisher-wide ban and does not dispute the ad date. Société alone does not establish business; the commercial service-company phrase is bounded. Replacement RSS date is corroborated by a secondary listing; the full original publisher body was unavailable. No dates were invented and all age, URL, relevance, cache, test and audit gates remain blocking."
+      "limitations": "Bounded Acuit\u00e9 classified-template exclusion is not a publisher-wide ban and does not dispute the ad date. Soci\u00e9t\u00e9 alone does not establish business; the commercial service-company phrase is bounded. Replacement RSS date is corroborated by a secondary listing; the full original publisher body was unavailable. No dates were invented and all age, URL, relevance, cache, test and audit gates remain blocking."
     },
     {
       "recordedAt": "2026-11-02T16:36:50Z",
@@ -51963,13 +51979,13 @@
         {
           "url": "https://www.dimar.mil.co/print/pdf/node/7156",
           "publisherDate": "2026-02-23",
-          "title": "Colombia, Chile y Ecuador fortalecen la Cooperación Internacional en la Antártica",
+          "title": "Colombia, Chile y Ecuador fortalecen la Cooperaci\u00f3n Internacional en la Ant\u00e1rtica",
           "finding": "The primary PDF dates the Antarctic expedition article February 23, well outside the 14-day hard bound. RSS assigned October 30. This is an original-date defect, not simply an article aging after a valid publication."
         },
         {
           "url": "https://www.dimar.mil.co/colombia-y-ecuador-fortalecen-la-cooperacion-maritima-y-amplian-oportunidades-para-la-gente-de-mar",
           "publisherDate": "2026-10-23",
-          "title": "Colombia y Ecuador fortalecen la cooperación marítima y amplían oportunidades para la gente de mar",
+          "title": "Colombia y Ecuador fortalecen la cooperaci\u00f3n mar\u00edtima y ampl\u00edan oportunidades para la gente de mar",
           "finding": "Primary body and news listing date this agreement October 23, despite October 30 RSS date. It is current substantive cooperation, not proven old; quarantine is precautionary until production can verify original dates."
         },
         {
@@ -52176,7 +52192,7 @@
           "observation": "Tele13 Radio publisher podcast feed identifies the exact June 6 episode by guid 66619bd4b3a8e1659c433568 and pubDate Thu, 06 Jun 2024 11:17:24 GMT, contradicting the November 3 Google RSS timestamp. Only the exact episode is excluded; new reporting remains eligible."
         }
       ],
-      "limitations": "Bounded six-placement semantic and original-date review, not exhaustive proof. The exact Tele13 episode is primary-dated June 6, 2024; no dates are invented and no publisher-wide ban is added. Ecuador al Día credit and police-promotion exclusions use bounded headline evidence; their exact linked primary pages/dates remain unavailable. ANJ first-party civil-court evidence corroborates the truncated Instagram headline, without establishing that exact post date. Prior unresolved original-date observations remain retained in private review history. All prior tests, audits, age, URL, relevance and cache gates remain blocking. No controller/cron change or local routine catch-up; manual runs never count and maintenance continues after milestones."
+      "limitations": "Bounded six-placement semantic and original-date review, not exhaustive proof. The exact Tele13 episode is primary-dated June 6, 2024; no dates are invented and no publisher-wide ban is added. Ecuador al D\u00eda credit and police-promotion exclusions use bounded headline evidence; their exact linked primary pages/dates remain unavailable. ANJ first-party civil-court evidence corroborates the truncated Instagram headline, without establishing that exact post date. Prior unresolved original-date observations remain retained in private review history. All prior tests, audits, age, URL, relevance and cache gates remain blocking. No controller/cron change or local routine catch-up; manual runs never count and maintenance continues after milestones."
     },
     {
       "recordedAt": "2026-11-04T15:22:07Z",
@@ -52232,11 +52248,11 @@
         },
         {
           "url": "https://mia2027.org/",
-          "observation": "Organizer confirms the agronomy meeting and March 8–10, 2027 event dates. Event dates are not substituted for the news publication date."
+          "observation": "Organizer confirms the agronomy meeting and March 8\u201310, 2027 event dates. Event dates are not substituted for the news publication date."
         },
         {
           "url": "https://noticias.vtv.com.uy/35-personas-y-un-mes-y-medio-de-trabajo-por-dentro-el-vehiculo-del-papa/",
-          "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Mañana article date."
+          "observation": "November 3 VTV report describes mechanical conversion of a Fiat vehicle for the pope. A project engineer attributes the work-of-art characterization to the Vatican. This corroborates the metaphor; it does not establish the separate La Ma\u00f1ana article date."
         },
         {
           "url": "https://uv.cl/archivo-noticias-uv/29803-experiencia-de-la-uv-en-caleta-el-membrillo-llego-al-9-congreso-de-extension-universitaria-en-uruguay",
@@ -52837,7 +52853,7 @@
           "observations": [
             {
               "file": "docs/api/countries/SV/category/crime.json",
-              "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+              "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
               "publishedAt": "2026-11-24T02:40:21.000Z",
               "reason": "Primary report describes football refereeing, not crime."
             }
@@ -52849,7 +52865,7 @@
           "observations": [
             {
               "file": "docs/api/countries/SV/category/crime.json",
-              "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+              "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
               "publishedAt": "2026-11-24T02:40:21.000Z",
               "reason": "Primary report describes football refereeing, not crime."
             },
@@ -52867,7 +52883,7 @@
           "observations": [
             {
               "file": "docs/api/countries/SV/category/crime.json",
-              "title": "El salvadoreño Iván Barton llevó justicia en un partido de gran importancia en Egipto",
+              "title": "El salvadore\u00f1o Iv\u00e1n Barton llev\u00f3 justicia en un partido de gran importancia en Egipto",
               "publishedAt": "2026-11-24T02:40:21.000Z",
               "reason": "Primary report describes football refereeing, not crime."
             },
@@ -52943,7 +52959,7 @@
       },
       "independentPuertoRicoWorldCoverage": {
         "publishers": [
-          "Armada República Dominicana",
+          "Armada Rep\u00fablica Dominicana",
           "EH+ News"
         ],
         "articles": 2,
@@ -53034,17 +53050,17 @@
           "placements": [
             {
               "feed": "CL/sports",
-              "title": "Deportes Concepción vs U. de Chile: estadísticas previas y datos en directo | Liga Chilena 2026",
+              "title": "Deportes Concepci\u00f3n vs U. de Chile: estad\u00edsticas previas y datos en directo | Liga Chilena 2026",
               "reason": "AS Chile's match page is an undated score and statistics dashboard, not an individually dated news article."
             },
             {
               "feed": "GF/business",
-              "title": "Exxon lance la production pétrolière à Uaru, portant la capacité de la Guyane à 1,1 million de barils par jour",
+              "title": "Exxon lance la production p\u00e9troli\u00e8re \u00e0 Uaru, portant la capacit\u00e9 de la Guyane \u00e0 1,1 million de barils par jour",
               "reason": "ExxonMobil identifies Uaru as part of Guyana's Stabroek block. This translation into French is unrelated to French Guiana."
             },
             {
               "feed": "EC/tech",
-              "title": "Hasta dónde llegará la Selección Ecuatoriana en el Mundial Sub-17 según la IA",
+              "title": "Hasta d\u00f3nde llegar\u00e1 la Selecci\u00f3n Ecuatoriana en el Mundial Sub-17 seg\u00fan la IA",
               "reason": "The primary article predicts football results and does not report on technology development."
             }
           ]
@@ -53234,6 +53250,48 @@
         "unavailable": 0,
         "appFacingFilesMatched": 243,
         "publication": "57116ac1248f06ac774e2925fa128fe3c6d62783"
+      }
+    },
+    {
+      "recordedAt": "2026-12-28T15:48:27Z",
+      "type": "gf_world_territorial_representation",
+      "sourceCommit": "f894546273ab525864def319fb366d3d0ab9c24d",
+      "previousCutoff": "2026-12-11T14:58:35Z",
+      "cutoff": "2026-12-28T15:48:27Z",
+      "reason": "Require matching French Guiana territorial authority and foreign appointment evidence from France-Guyane with verified original publication time. Exclude ambiguous translated Guyana diplomacy without independent French Guiana evidence.",
+      "baselines": {
+        "backend": {
+          "id": 52328591828,
+          "source": "1987a30a7800218ba07d4496b19402a247097203",
+          "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52328591828",
+          "event": "workflow_dispatch"
+        },
+        "feeds": {
+          "id": 52327140777,
+          "source": "f894546273ab525864def319fb366d3d0ab9c24d",
+          "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52327140777",
+          "event": "workflow_dispatch"
+        },
+        "hosted": {
+          "id": 52329394718,
+          "source": "1987a30a7800218ba07d4496b19402a247097203",
+          "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52329394718",
+          "event": "workflow_dispatch"
+        }
+      },
+      "tests": {
+        "fullBackend": 387,
+        "staticFeeds": 365,
+        "hostedController": 91,
+        "productionAuditVulnerabilities": 0,
+        "staticFeedAuditVulnerabilities": 0
+      },
+      "productionCoverage": {
+        "refreshed": 240,
+        "cached": 0,
+        "unavailable": 0,
+        "appFacingFilesMatched": 243,
+        "publication": "1987a30a7800218ba07d4496b19402a247097203"
       }
     }
   ]
