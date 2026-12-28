@@ -479,6 +479,15 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
   if (reviewedParaguayDiplomacy || reviewedPuertoRicoBaseball || reviewedFibaResult) return true;
   if (reviewedSanJuanForum || reviewedIntercol || reviewedRegionalReport ||
       reviewedPuertoRicoAppointment || reviewedUruguayInvestment) return true;
+  // CTG is ambiguous. Require the territorial authority's full name in
+  // France-Guyane's section and the same foreign appointment in both the
+  // article slug and headline. Keep the normal country and world gates.
+  const territorialAppointment = country.id === "GF" && feed.key === "world" &&
+    article.sourceName === "franceguyane.fr" &&
+    /^(?:[a-z]+ ){2,6}devient representante? de la ctg au (?:bresil|suriname)$/.test(geographicTitle) &&
+    /^https:\/\/www\.franceguyane\.fr\/actualite\/politique\/elections-de-la-collectivite-territoriale-de-guyane\/([a-z-]+)-\d+\.php$/
+      .exec(article.url)?.[1] === geographicTitle.replaceAll(" ", "-");
+  if (territorialAppointment) countryTerms.push("CTG");
   if (!countryTerms.some(term => matches(geographicTitle, term))) return false;
   if (["top", "latest"].includes(feed.key)) return true;
   // Value added in a quantified company-output report is economic evidence;
@@ -617,6 +626,7 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     title = title.replace(/\bcongreso (?:mundial de ingenieros agronomos|de extension universitaria)\b/g, " ");
   }
   if (feed.key === "world") {
+    if (territorialAppointment) terms.push("représentant de la CTG au", "représentante de la CTG au");
     // EWAG reports on a cross-border network linking French Guiana, Brazil,
     // Guyana and Suriname, with plans for a memorandum. Amazonia by itself
     // does not establish international cooperation.

@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {publisherSourcesFor} from '../src/publisherSources.js';
 import {feedConfigs, isRelevantArticle, searchPlans} from '../src/feedSearch.js';
-import {fetchArticlesForFeed, generateFeeds, toArticle} from '../scripts/generate-static-feeds.mjs';
+import {fetchArticlesForFeed, fetchPublisherArticles, generateFeeds, toArticle} from '../scripts/generate-static-feeds.mjs';
 import {refreshFeeds} from '../scripts/refresh-static-feeds.mjs';
 import {checkCoverage} from '../scripts/check-feed-coverage.mjs';
 
@@ -81,4 +81,45 @@ test('aging Guyane world singleton recovers through the atomic pipeline without 
   assert.equal(status.state,'healthy');assert.equal(status.refreshedFeeds,10);assert.equal(status.cachedFeeds,0);
   const current=JSON.parse(await readFile(worldFile));assert.equal(current[0].publishedAt,originalDate);assert.equal(current[0].url,url);
   const horizon=await checkCoverage({destination,countries,now:fixtureNow+86400000});assert.deepEqual(horizon.issues,[]);
+});
+
+test('GF/world verifies foreign representation through the territorial section and original publication time', async t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-12-28T14:00:00Z')});
+  const title = 'François Ringuet devient représentant de la CTG au Brésil';
+  const url = 'https://www.franceguyane.fr/actualite/politique/elections-de-la-collectivite-territoriale-de-guyane/francois-ringuet-devient-representant-de-la-ctg-au-bresil-1104171.php';
+  const rss = 'https://www.franceguyane.fr/actualite/politique/rss.xml';
+  const original = '2026-12-24T15:22:41.000Z';
+  const discover = (published, headline = title) => fetchPublisherArticles(country, world, {
+    sleep: instant,
+    fetchImpl: async address => {
+      const href = String(address);
+      if (href === rss) return new Response(`<rss><channel><item><title>${title}</title><link>${url}</link><pubDate>Thu, 24 Dec 2026 13:04:18 -0300</pubDate></item></channel></rss>`);
+      if (href === url) return new Response(`<meta property="og:title" content="${headline}"><meta property="article:published_time" content="${published}">`);
+      return new Response('<rss><channel/></rss>');
+    }
+  });
+  const articles = await discover(original);
+  assert.equal(articles.length, 1);
+  const [report] = articles;
+  assert.equal(report.publishedAt, original);
+  assert.equal(report.url, url);
+  assert.equal(report.sourceName, 'franceguyane.fr');
+  assert.equal(report.id, '5b47b38a-ec34-6b7a-caa2-313607a32350');
+  assert.equal((await discover('2026-12-15T13:59:59Z')).length, 0);
+  assert.equal((await discover('2026-12-13T15:22:41Z')).length, 0);
+  assert.equal((await discover('')).length, 0);
+  assert.equal((await discover(original, 'Une autre nomination')).length, 0);
+  const other = {...report, title: 'Marie Dupont devient représentante de la CTG au Suriname',
+    url: url.replace('francois-ringuet-devient-representant-de-la-ctg-au-bresil-1104171', 'marie-dupont-devient-representante-de-la-ctg-au-suriname-1234567')};
+  assert.equal(isRelevantArticle(other, country, world, {lookbackDays: 13}), true);
+  assert.equal(isRelevantArticle({...other, title: other.title.replace('Suriname', 'festival'),
+    url: other.url.replace('suriname', 'festival')}, country, world, {lookbackDays: 13}), false);
+  for (const change of [
+    {sourceName: 'Other'}, {url: url.replace('franceguyane.fr', 'franceguyane.fr.example.org')},
+    {url: url.replace('territoriale-de-guyane', 'territoriale-de-martinique')},
+    {url: url.replace('au-bresil', 'au-suriname')}, {title: title.replace('Brésil', 'Suriname')},
+    {title: 'La CTG organise un tournoi au Brésil'}, {title: 'François Ringuet devient représentant de la CTG'}
+  ]) assert.equal(isRelevantArticle({...report, ...change}, country, world, {lookbackDays: 13}), false);
+  assert.equal(isRelevantArticle(report, country, feedConfigs.find(f => f.key === 'sports'), {lookbackDays: 13}), false);
+  assert.equal(isRelevantArticle(report, {id: 'GY', name: 'Guyana'}, world, {lookbackDays: 13}), false);
 });
