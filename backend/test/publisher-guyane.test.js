@@ -67,3 +67,56 @@ test('new publisher discovery preserves civil-justice and criminal-exporter cate
  assert.equal(relevant('AR','crime','Prosecutors charge Argentina exporter with murder'),true);
  assert.equal(relevant('AR','economy','Prosecutors investigate Argentina exporter as national exports fall'),true);
 });
+
+const business = feedConfigs.find(f => f.key === 'business');
+const producerAid = "Guyane : 3 millions d'euros pour les agriculteurs touchés par la sécheresse, annonce la ministre des Outre-mer";
+const aidURL = 'https://outremers360.com/bassin-atlantique-appli/guyane-3-millions-deuros-pour-les-agriculteurs-touches-par-la-secheresse-annonce-la-ministre-des-outre-mer';
+const utility = "Henri Mesplou, directeur d'EDF Guyane : On va construire une deuxième ligne vers l'Ouest pour 140 millions d'euros à l'horizon 2032";
+const businessSection = 'https://www.franceguyane.fr/actualite/economie-consommation/';
+const alliance = "La CTG et Maiaspace préparent une alliance en faveur de l'économie guyanaise";
+
+test('GF/business requires local producer financing, costed expansion or a specific economic partnership', () => {
+  const report = {title: producerAid, url: aidURL, sourceName: 'Outremers360', publishedAt: date(2)};
+  const matches = (changes, target = country) => isRelevantArticle({...report, ...changes}, target, business, {lookbackDays: 13});
+  assert.ok(matches({}));
+  assert.ok(matches({sourceName: 'KARIBINFO', title: 'Guyane. Sécheresse : 3 millions d’euros pour les agriculteurs',
+    url: 'https://www.karibinfo.com/news/guyane-secheresse-3-millions-deuros-pour-les-agriculteurs/'}));
+  assert.equal(matches({}, {id: 'GY', name: 'Guyana'}), false);
+  for (const changes of [
+    {title: 'Guyane : les agriculteurs touchés par la sécheresse'},
+    {title: 'Guyane : 3 millions d’euros pour les agriculteurs'},
+    {title: producerAid.replace('Guyane', 'Guadeloupe')},
+    {url: aidURL.replace('.com/', '.com.example.org/')}, {sourceName: 'Other'},
+    {publishedAt: date(13.1)}, {publishedAt: date(-2)}
+  ]) assert.equal(matches(changes), false);
+
+  const local = {sourceName: 'franceguyane.fr', url: businessSection + 'expansion-123.php'};
+  assert.ok(matches({...local, title: utility}));
+  assert.ok(matches({...local, title: alliance}));
+  for (const title of [utility.split(' pour ')[0], utility.replace('EDF Guyane', 'EDF Martinique'),
+    'EDF Guyane annonce une coupure', 'La CTG et MaiaSpace préparent un festival en Guyane'])
+    assert.equal(matches({...local, title}), false);
+  assert.equal(matches({...local, title: utility, url: local.url.replace('economie-consommation', 'sports')}), false);
+});
+
+test('GF/business verifies the original article after a singleton loses its 24-hour publication margin', async t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-12-29T14:00:00Z')});
+  const original = '2026-12-26T10:42:21.000Z';
+  const fetchDirect = (publishedAt, headline = producerAid) => fetchPublisherArticles(country, business, {
+    sleep: instant,
+    fetchImpl: async u => {
+      if (String(u) === 'https://api.outremers360.com/rss/fil-info.xml')
+        return new Response(rss(producerAid, aidURL, '2026-12-29T13:00:00Z'));
+      if (String(u) === aidURL) return new Response(`<meta property="og:title" content="${headline}"><meta property="article:published_time" content="${publishedAt}">`);
+      return new Response('', {status: 404});
+    }
+  });
+  const items = await fetchDirect(original);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].publishedAt, original);
+  assert.equal(items[0].id, '1939c936-dc0c-4dc9-8ec5-6463f7957c3d');
+  assert.equal((await fetchDirect('2026-12-16T09:51:23Z')).length, 0);
+  assert.equal((await fetchDirect('2026-12-14T10:00:00Z')).length, 0);
+  assert.equal((await fetchDirect(original, 'Un autre article')).length, 0);
+  assert.equal((await fetchDirect('')).length, 0);
+});

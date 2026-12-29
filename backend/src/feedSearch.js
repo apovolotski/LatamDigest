@@ -579,6 +579,27 @@ export function isRelevantArticle(article, country, feed, plan, now = Date.now()
     // The company title in a death notice does not make it business reporting.
     if (/^(?:murio|muere|fallecio|fallece)\b/.test(title))
       title = title.replace(/\bempresari[oa]s?\b/g, " ");
+    if (country.id === "GF") {
+      // These publishers describe operating aid calculated from farm output
+      // and losses. Require both the quantified allocation to producers and
+      // the drought context, never a weather report or an amount alone.
+      const farmReport =
+        (article.sourceName === "Outremers360" && /^https:\/\/outremers360\.com\/bassin-atlantique-appli\/guyane-[a-z0-9-]+$/.test(article.url)) ||
+        (article.sourceName === "KARIBINFO" && /^https:\/\/www\.karibinfo\.com\/news\/guyane-[a-z0-9-]+\/$/.test(article.url));
+      if (farmReport && /^guyane (?:secheresse )?\d+ millions? d euros pour les agriculteurs\b/.test(title) &&
+          /\b(?:guyane secheresse|agriculteurs touches par la secheresse)\b/.test(title))
+        terms.push("euros pour les agriculteurs");
+
+      // France-Guyane reports a costed EDF grid expansion and a territorial
+      // agreement with launch company MaiaSpace. Neither name alone suffices.
+      if (article.sourceName === "franceguyane.fr" &&
+          /^https:\/\/www\.franceguyane\.fr\/actualite\/economie-consommation\/[a-z0-9-]+-\d+\.php$/.test(article.url)) {
+        if (/\bedf guyane\b/.test(title) && /\bconstruire une (?:nouvelle|deuxieme) ligne\b.*\bpour \d+ millions? d euros\b/.test(title))
+          terms.push("EDF Guyane");
+        if (title === "la ctg et maiaspace preparent une alliance en faveur de l economie guyanaise")
+          terms.push("CTG et MaiaSpace");
+      }
+    }
     // This profile's reporting covers named firms, export markets and financing
     // in French Guiana's startup ecosystem, despite its short headline.
     if (country.id === "GF" && article.url === "https://www.ewag.fr/articles/le-coeur-de-linnovation-amazonienne/" &&
