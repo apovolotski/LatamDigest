@@ -52396,7 +52396,7 @@
   },
   "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-29T18:20:42.127Z",
+    "checkedAt": "2026-12-29T21:29:21.856Z",
     "workflows": {
       "feeds": {
         "due": "2026-12-29T18:17:00.000Z",
@@ -52412,7 +52412,7 @@
     "decisions": {
       "feeds": {
         "dispatch": false,
-        "reason": "schedule_grace",
+        "reason": "publication_current",
         "due": "2026-12-29T18:17:00.000Z"
       },
       "backend": {
@@ -52459,7 +52459,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-29T18:20:42.127Z",
+  "checkedAt": "2026-12-29T21:29:21.856Z",
   "activeAlerts": [],
   "repairs": [
     {
