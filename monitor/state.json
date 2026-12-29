@@ -556,12 +556,17 @@
     },
     "feeds": {
       "runIds": [
-        52338248554
+        52338248554,
+        52428014680
       ],
       "attempts": {
         "52338248554:1": {
           "conclusion": "success",
           "verifiedAt": "2026-12-28T16:42:43.017Z"
+        },
+        "52428014680:1": {
+          "conclusion": "success",
+          "verifiedAt": "2026-12-29T01:55:32.209Z"
         }
       },
       "history": [
@@ -50152,6 +50157,105 @@
           "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
         }
       }
+    },
+    "52428014680:1": {
+      "id": 52428014680,
+      "attempt": 1,
+      "event": "schedule",
+      "createdAt": "2026-12-29T01:48:21Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "715c041a3b7cf91a2b1791fbe21bb35c333e0234",
+      "conclusion": "success",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52428014680",
+      "verifiedAt": "2026-12-29T01:55:32.209Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "refresh",
+          "conclusion": "success",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "5a856f583383848c7f04f020b89a1f61be895c3ab7bc80290e39160b107e94d4",
+      "completeLogLines": 2747,
+      "jobLogs": [
+        {
+          "id": 162180251548,
+          "name": "security-repair / check",
+          "sha256": "40452bd38510497838736151f913820db427b6daae4d2083c155bdcf149eac1f",
+          "lines": 212
+        },
+        {
+          "id": 162180333840,
+          "name": "refresh",
+          "sha256": "923f082decabfb2e9c9663ecd678db093ebbd6dfb5a381ccbfda96ff237b3af6",
+          "lines": 2533
+        }
+      ],
+      "valid": true,
+      "issues": [],
+      "tests": {
+        "refresh": 365
+      },
+      "testEvidence": {
+        "refresh:7": {
+          "jobId": 162180333840,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "923f082decabfb2e9c9663ecd678db093ebbd6dfb5a381ccbfda96ff237b3af6",
+          "jobLogLines": 2533,
+          "command": "npm run check --workspace=@latam-digest/static-feeds\nnpm test --workspace=@latam-digest/static-feeds\nnpm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false",
+          "minimum": 145,
+          "summary": {
+            "tests": 365,
+            "pass": 365,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "isolation": true
+        }
+      },
+      "audits": {
+        "refresh": 0
+      },
+      "auditEvidence": {
+        "refresh": {
+          "jobId": 162180333840,
+          "stepNumber": 7,
+          "source": "github-step-and-original-log",
+          "jobLogSha256": "923f082decabfb2e9c9663ecd678db093ebbd6dfb5a381ccbfda96ff237b3af6",
+          "jobLogLines": 2533,
+          "command": "npm audit --omit=dev --workspace=@latam-digest/static-feeds --include-workspace-root=false"
+        }
+      },
+      "productionSource": "715c041a3b7cf91a2b1791fbe21bb35c333e0234",
+      "publicationCommit": "16d93e86d463dafdb9352ad547ab56be3dfb1a29",
+      "productionEvidence": {
+        "jobId": 162180333840,
+        "stepNumber": 8,
+        "source": "github-step-and-original-log",
+        "jobLogSha256": "923f082decabfb2e9c9663ecd678db093ebbd6dfb5a381ccbfda96ff237b3af6",
+        "jobLogLines": 2533,
+        "startedAt": "2026-12-29T01:50:35.000Z",
+        "completedAt": "2026-12-29T01:54:41.000Z"
+      }
     }
   },
   "receipts": {
@@ -51506,10 +51610,10 @@
   },
   "status": "healthy",
   "latest": {
-    "checkedAt": "2026-12-28T22:55:15.853Z",
+    "checkedAt": "2026-12-29T01:55:32.209Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-28T18:17:00.000Z",
+        "due": "2026-12-29T00:17:00.000Z",
         "state": "active",
         "active": []
       },
@@ -51523,7 +51627,7 @@
       "feeds": {
         "dispatch": false,
         "reason": "publication_current",
-        "due": "2026-12-28T18:17:00.000Z"
+        "due": "2026-12-29T00:17:00.000Z"
       },
       "backend": {
         "dispatch": false,
@@ -51533,13 +51637,13 @@
     },
     "problems": [],
     "publication": {
-      "commit": "715c041a3b7cf91a2b1791fbe21bb35c333e0234",
+      "commit": "16d93e86d463dafdb9352ad547ab56be3dfb1a29",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2026-12-28T16:41:55.281Z",
-        "lastSuccessfulRefreshAt": "2026-12-28T16:37:57.598Z",
+        "checkedAt": "2026-12-29T01:54:40.182Z",
+        "lastSuccessfulRefreshAt": "2026-12-29T01:50:35.376Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -51553,22 +51657,23 @@
         "populated": 240,
         "stale": 0,
         "unavailable": 0,
-        "sparse": 4,
+        "sparse": 5,
         "fallback": 21,
         "issues": [],
         "warnings": [
           "PR/world: only 2 relevant articles.",
           "SR/sports: only 2 relevant articles.",
           "GF/business: only 1 relevant articles.",
-          "GF/world: only 1 relevant articles."
+          "GF/economy: only 2 relevant articles.",
+          "GF/world: only 2 relevant articles."
         ]
       },
       "issues": [],
-      "expiresAt": "2026-12-29T16:37:58.273Z",
+      "expiresAt": "2026-12-30T01:50:36.001Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-28T22:55:15.853Z",
+  "checkedAt": "2026-12-29T01:55:32.209Z",
   "activeAlerts": [],
   "repairs": [
     {
