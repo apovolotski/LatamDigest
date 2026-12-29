@@ -50256,6 +50256,63 @@
         "startedAt": "2026-12-29T01:50:35.000Z",
         "completedAt": "2026-12-29T01:54:41.000Z"
       }
+    },
+    "52535207915:1": {
+      "id": 52535207915,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "createdAt": "2026-12-29T13:53:54Z",
+      "inspectionVersion": 6,
+      "completeLogFormat": "github-run-archive-v1",
+      "source": "16d93e86d463dafdb9352ad547ab56be3dfb1a29",
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52535207915",
+      "verifiedAt": "2026-12-29T14:50:08.307Z",
+      "jobs": [
+        {
+          "name": "security-repair / check",
+          "conclusion": "success",
+          "stepMetadataCount": 15
+        },
+        {
+          "name": "refresh",
+          "conclusion": "failure",
+          "stepMetadataCount": 13
+        },
+        {
+          "name": "security-repair / publish-security-update",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        },
+        {
+          "name": "security-repair / static-feeds",
+          "conclusion": "skipped",
+          "stepMetadataCount": 0
+        }
+      ],
+      "completeLogSha256": "02273438db82ac2b5d788c25ca0695f0c59a9199d6dc5780d9eb1a68edeadc30",
+      "completeLogLines": 2726,
+      "jobLogs": [
+        {
+          "id": 162538626021,
+          "name": "security-repair / check",
+          "sha256": "912081331a8928adb57c43893144a9c9c200f8ea82678be91b855df9af1b46f9",
+          "lines": 213
+        },
+        {
+          "id": 162538786406,
+          "name": "refresh",
+          "sha256": "c0e5f12dca3a9d7e3e3a55ae70a645f178230e6dd92bed44247513870ae565e2",
+          "lines": 2511
+        }
+      ],
+      "maintenanceKey": "feeds-20261229121700000",
+      "valid": false,
+      "issues": [
+        "Workflow failed; inspect its complete logs and annotations.",
+        "Failure annotations remain.",
+        "A required job did not pass."
+      ]
     }
   },
   "receipts": {
@@ -51575,8 +51632,12 @@
       "due": "2026-12-29T12:17:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2026-12-29T13:53:44.090Z",
-      "status": "dispatched",
-      "dispatchOutcome": "accepted"
+      "status": "completed",
+      "dispatchOutcome": "accepted",
+      "runId": 52535207915,
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/apovolotski/LatamDigest/actions/runs/52535207915"
     },
     "backend-20261229104300000": {
       "dispatch": true,
@@ -51630,12 +51691,14 @@
   },
   "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-29T13:53:44.090Z",
+    "checkedAt": "2026-12-29T14:50:08.307Z",
     "workflows": {
       "feeds": {
         "due": "2026-12-29T12:17:00.000Z",
         "state": "active",
-        "active": []
+        "active": [
+          52544657002
+        ]
       },
       "backend": {
         "due": "2026-12-29T10:43:00.000Z",
@@ -51645,18 +51708,15 @@
     },
     "decisions": {
       "feeds": {
-        "dispatch": true,
+        "dispatch": false,
+        "reason": "already_reserved",
         "key": "feeds-20261229121700000",
-        "kind": "feeds",
-        "due": "2026-12-29T12:17:00.000Z",
-        "reason": "late_schedule"
+        "due": "2026-12-29T12:17:00.000Z"
       },
       "backend": {
-        "dispatch": true,
-        "key": "backend-20261229104300000",
-        "kind": "backend",
-        "due": "2026-12-29T10:43:00.000Z",
-        "reason": "late_schedule"
+        "dispatch": false,
+        "reason": "daily_check_covered",
+        "due": "2026-12-29T10:43:00.000Z"
       }
     },
     "problems": [],
@@ -51697,7 +51757,7 @@
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-29T13:53:44.090Z",
+  "checkedAt": "2026-12-29T14:50:08.307Z",
   "activeAlerts": [],
   "repairs": [
     {
