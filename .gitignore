@@ -12,3 +12,22 @@ build/
 node_modules/
 .DS_Store
 xcuserdata/
+
+# Mobile development is separate. Preserve the one public catalogue input.
+/LatamDigest/*
+!/LatamDigest/Resources/
+/LatamDigest/Resources/*
+!/LatamDigest/Resources/Countries.json
+/*.xcodeproj/
+/*DigestTests/
+/*DigestUITests/
+/android/
+/android-japan/
+/release/
+*.swift
+*.kt
+*.java
+*.apk
+*.aab
+*.jks
+*.keystore
