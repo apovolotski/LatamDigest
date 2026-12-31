@@ -53285,17 +53285,17 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2026-12-31T07:11:31.139Z",
+    "checkedAt": "2026-12-31T14:32:05.761Z",
     "workflows": {
       "feeds": {
-        "due": "2026-12-31T06:17:00.000Z",
+        "due": "2026-12-31T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2026-12-30T10:43:00.000Z",
+        "due": "2026-12-31T10:43:00.000Z",
         "state": "active",
         "active": []
       }
@@ -53303,24 +53303,26 @@
     "decisions": {
       "feeds": {
         "dispatch": false,
-        "reason": "schedule_grace",
-        "due": "2026-12-31T06:17:00.000Z"
+        "reason": "publication_current",
+        "due": "2026-12-31T12:17:00.000Z"
       },
       "backend": {
-        "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2026-12-30T10:43:00.000Z"
+        "dispatch": true,
+        "key": "backend-20261231104300000",
+        "kind": "backend",
+        "due": "2026-12-31T10:43:00.000Z",
+        "reason": "late_schedule"
       }
     },
     "problems": [],
     "publication": {
-      "commit": "f699457f825c6f995206407b20d48a175c847bfd",
+      "commit": "bcf7a6d5c1bdccc638c6e702267d09f60823c2d6",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2026-12-31T06:14:34.333Z",
-        "lastSuccessfulRefreshAt": "2026-12-31T06:10:53.664Z",
+        "checkedAt": "2026-12-31T14:31:21.190Z",
+        "lastSuccessfulRefreshAt": "2026-12-31T14:27:09.853Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -53334,22 +53336,21 @@
         "populated": 240,
         "stale": 0,
         "unavailable": 0,
-        "sparse": 3,
-        "fallback": 22,
+        "sparse": 2,
+        "fallback": 21,
         "issues": [],
         "warnings": [
-          "BO/top: additional fallback search unavailable.",
-          "PR/world: only 1 relevant articles.",
-          "SR/sports: only 2 relevant articles.",
+          "PR/world: only 2 relevant articles.",
+          "GF/world: additional fallback search unavailable.",
           "GF/world: only 1 relevant articles."
         ]
       },
       "issues": [],
-      "expiresAt": "2027-01-01T06:10:54.145Z",
+      "expiresAt": "2027-01-01T14:27:10.452Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2026-12-31T07:11:31.139Z",
+  "checkedAt": "2026-12-31T14:32:05.761Z",
   "activeAlerts": [],
   "repairs": [
     {
