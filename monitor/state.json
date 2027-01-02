@@ -54251,7 +54251,8 @@
       "due": "2027-01-02T10:43:00.000Z",
       "reason": "late_schedule",
       "reservedAt": "2027-01-02T13:41:21.948Z",
-      "status": "reserved"
+      "status": "dispatched",
+      "dispatchOutcome": "accepted"
     }
   },
   "alerts": {
