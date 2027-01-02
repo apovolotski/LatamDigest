@@ -54294,17 +54294,17 @@
       ]
     }
   },
-  "status": "healthy",
+  "status": "recovery_pending",
   "latest": {
-    "checkedAt": "2027-01-02T08:24:10.344Z",
+    "checkedAt": "2027-01-02T13:41:21.948Z",
     "workflows": {
       "feeds": {
-        "due": "2027-01-02T06:17:00.000Z",
+        "due": "2027-01-02T12:17:00.000Z",
         "state": "active",
         "active": []
       },
       "backend": {
-        "due": "2027-01-01T10:43:00.000Z",
+        "due": "2027-01-02T10:43:00.000Z",
         "state": "active",
         "active": []
       }
@@ -54312,24 +54312,26 @@
     "decisions": {
       "feeds": {
         "dispatch": false,
-        "reason": "publication_current",
-        "due": "2027-01-02T06:17:00.000Z"
+        "reason": "schedule_grace",
+        "due": "2027-01-02T12:17:00.000Z"
       },
       "backend": {
-        "dispatch": false,
-        "reason": "daily_check_covered",
-        "due": "2027-01-01T10:43:00.000Z"
+        "dispatch": true,
+        "key": "backend-20270102104300000",
+        "kind": "backend",
+        "due": "2027-01-02T10:43:00.000Z",
+        "reason": "late_schedule"
       }
     },
     "problems": [],
     "publication": {
-      "commit": "cf8e86012e906663337938e5630d38b1abc9df8e",
+      "commit": "8c92eff67ce5362b836df17bff715fdda942a5f8",
       "valid": true,
       "health": {
         "state": "healthy",
         "mode": "refreshed",
-        "checkedAt": "2027-01-02T06:07:03.035Z",
-        "lastSuccessfulRefreshAt": "2027-01-02T06:01:13.291Z",
+        "checkedAt": "2027-01-02T13:40:39.404Z",
+        "lastSuccessfulRefreshAt": "2027-01-02T13:36:42.587Z",
         "publicationSafetyHours": 24,
         "cacheLimitHours": 24,
         "totalFeeds": 240,
@@ -54344,7 +54346,7 @@
         "stale": 0,
         "unavailable": 0,
         "sparse": 2,
-        "fallback": 19,
+        "fallback": 20,
         "issues": [],
         "warnings": [
           "PR/world: only 2 relevant articles.",
@@ -54352,11 +54354,11 @@
         ]
       },
       "issues": [],
-      "expiresAt": "2027-01-03T06:01:13.946Z",
+      "expiresAt": "2027-01-03T13:36:43.146Z",
       "appFacingFilesMatched": 243
     }
   },
-  "checkedAt": "2027-01-02T08:24:10.344Z",
+  "checkedAt": "2027-01-02T13:41:21.948Z",
   "activeAlerts": [],
   "repairs": [
     {
